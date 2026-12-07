@@ -1,0 +1,20 @@
+{
+  "name": "የመስመር ላይ መገበያያ",
+  "short_name": "መገበያያ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#1976d2",
+  "icons": [
+    {
+      "src": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=192",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=512",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
