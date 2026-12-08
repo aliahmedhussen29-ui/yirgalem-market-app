@@ -14,7 +14,7 @@
       margin: 0;
       background: #f8fafc;
       color: #0f172a;
-      padding: 14px 14px 92px;
+      padding: 14px 14px 96px;
     }
     .app {
       max-width: 560px;
@@ -27,7 +27,7 @@
       padding: 6px 2px 10px;
     }
     .brand-title {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 800;
       color: #065f46;
       margin: 0;
@@ -129,7 +129,6 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
       flex-shrink: 0;
       cursor: pointer;
-      position: relative;
     }
     .offer-img-box {
       width: 100%;
@@ -175,7 +174,7 @@
       cursor: pointer;
     }
 
-    /* 2-Column Grid for All Products (Vertically scrollable page) */
+    /* 2-Column Grid for All Products */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -262,7 +261,7 @@
       justify-content: center;
     }
 
-    /* Product Detail Page Modal (Large Photo + Benefits Below) */
+    /* Product Detail Page Modal */
     .detail-modal {
       display: none;
       position: fixed;
@@ -493,6 +492,18 @@
       color: #ffffff;
       cursor: pointer;
     }
+    .secondary-btn {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #0f172a;
+      cursor: pointer;
+      margin-top: 8px;
+    }
     .danger-btn {
       width: 100%;
       border: 1px solid #fecaca;
@@ -512,6 +523,35 @@
       margin-top: 8px;
       text-align: center;
       min-height: 18px;
+    }
+    .ok-text {
+      color: #059669;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 8px;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    /* Admin Manage Product List */
+    .admin-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.9rem;
+    }
+    .del-small-btn {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* Orders History Cards */
@@ -561,6 +601,30 @@
       border-radius: 10px;
       object-fit: cover;
       border: 1px solid #cbd5e1;
+    }
+
+    /* App Lock Screen */
+    .lock-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #065f46;
+      z-index: 9500;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lock-overlay.open {
+      display: flex;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
 
     /* Bottom Navigation Bar */
@@ -655,35 +719,35 @@
 <body>
   <div class="app">
     <div class="top-header">
-      <h1 class="brand-title">🌿 የመስመር ላይ መገበያያ</h1>
+      <h1 id="appBrandTitle" class="brand-title">🌿 የመስመር ላይ መገበያያ</h1>
       <span class="badge-pill" id="activeTabLabel">Home</span>
     </div>
 
     <!-- HOME VIEW -->
     <div id="view-home" class="view-section active">
       <div class="section-head">
-        <h2 class="section-title">Categories</h2>
-        <span style="font-size:0.82rem; color:#059669; font-weight:700;">ምድብ ይምረጡ</span>
+        <h2 id="lblCategories" class="section-title">Categories</h2>
+        <span id="lblSelectCat" style="font-size:0.82rem; color:#059669; font-weight:700;">ምድብ ይምረጡ</span>
       </div>
 
       <div class="cat-row">
         <div class="cat-item active" data-cat="clothes">
           <div class="cat-circle">👕</div>
-          <div class="cat-label">ልብስ</div>
+          <div id="catTextClothes" class="cat-label">ልብስ</div>
         </div>
         <div class="cat-item" data-cat="sports">
           <div class="cat-circle">⚽</div>
-          <div class="cat-label">ስፖርት</div>
+          <div id="catTextSports" class="cat-label">ስፖርት</div>
         </div>
         <div class="cat-item" data-cat="cosmetics">
           <div class="cat-circle">💄</div>
-          <div class="cat-label">ኮስሜቲክስ</div>
+          <div id="catTextCosmetics" class="cat-label">ኮስሜቲክስ</div>
         </div>
       </div>
 
       <div class="section-head">
-        <h2 class="section-title">Special Offers</h2>
-        <span style="font-size:0.82rem; color:#059669; font-weight:700;">እቃውን ይንኩ</span>
+        <h2 id="lblOffers" class="section-title">Special Offers</h2>
+        <span id="lblTapItem" style="font-size:0.82rem; color:#059669; font-weight:700;">እቃውን ይንኩ</span>
       </div>
 
       <div class="offer-strip">
@@ -691,7 +755,7 @@
       </div>
 
       <div class="section-head">
-        <h2 class="section-title" id="allProductsHeading">All Products</h2>
+        <h2 id="allProductsHeading" class="section-title">All Products</h2>
         <button type="button" id="filterBtn" class="filter-pill-btn">Filter</button>
       </div>
 
@@ -701,32 +765,32 @@
     <!-- CART & CHECKOUT VIEW -->
     <div id="view-cart" class="view-section">
       <div class="section-head">
-        <h2 class="section-title">🛒 የተመረጡ እቃዎች (Cart)</h2>
+        <h2 id="lblCartTitle" class="section-title">🛒 የተመረጡ እቃዎች (Cart)</h2>
         <span id="cartItemsSummary" style="font-size:0.84rem; color:#059669; font-weight:700;">0 እቃ</span>
       </div>
 
       <div class="box-card">
         <div id="cartItemsContainer"></div>
         <div class="total-line">
-          <span>ጠቅላላ ድምር:</span>
+          <span id="lblTotal">ጠቅላላ ድምር:</span>
           <span id="cartTotalPrice">0 ብር</span>
         </div>
 
         <form id="orderForm">
           <div class="field">
-            <label for="custName">ሙሉ ስም</label>
+            <label id="lblName" for="custName">ሙሉ ስም</label>
             <input type="text" id="custName" placeholder="ስምዎን ያስገቡ" required />
           </div>
           <div class="field">
-            <label for="custPhone">ስልክ ቁጥር</label>
+            <label id="lblPhone" for="custPhone">ስልክ ቁጥር</label>
             <input type="tel" id="custPhone" placeholder="09..." required />
           </div>
           <div class="field">
-            <label for="custAddress">አድራሻ / ከተማ</label>
+            <label id="lblAddress" for="custAddress">አድራሻ / ከተማ</label>
             <input type="text" id="custAddress" placeholder="ለምሳሌ፡ ይርጋለም" required />
           </div>
 
-          <button type="submit" class="primary-btn">ትዕዛዝ አስገባ & በቴሌግራም ላክ</button>
+          <button type="submit" id="submitOrderBtn" class="primary-btn">ትዕዛዝ አስገባ & በቴሌግራም ላክ</button>
           <div id="orderErr" class="err-text"></div>
         </form>
       </div>
@@ -735,28 +799,63 @@
     <!-- ORDERS VIEW -->
     <div id="view-orders" class="view-section">
       <div class="section-head">
-        <h2 class="section-title">🧾 የታዘዙ እቃዎች (Orders)</h2>
+        <h2 id="lblOrdersTitle" class="section-title">🧾 የታዘዙ እቃዎች (Orders)</h2>
         <span id="ordersCountText" style="font-size:0.84rem; color:#059669; font-weight:700;">0 ትዕዛዝ</span>
       </div>
       <div id="ordersListContainer"></div>
       <button type="button" id="clearOrdersBtn" class="danger-btn">የትዕዛዝ ታሪክ አጽዳ</button>
     </div>
 
-    <!-- PROFILE & ADMIN VIEW -->
+    <!-- PROFILE & SETTINGS VIEW (Customer Settings + Hidden Admin for Owner Only) -->
     <div id="view-profile" class="view-section">
       <div class="section-head">
-        <h2 class="section-title">👤 መገለጫ እና አስተዳዳሪ (Admin)</h2>
+        <h2 id="lblProfileTitle" class="section-title">👤 Profile & Settings</h2>
       </div>
 
+      <!-- Language Settings -->
       <div class="box-card">
-        <div class="field">
-          <label for="pinInput">የአስተዳዳሪ PIN ያስገቡ (ለምሳሌ፡ 1234)</label>
-          <input type="text" id="pinInput" placeholder="1234" />
+        <h3 style="margin:0 0 10px; color:#065f46; font-size:1rem;">🌐 ቋንቋ / Language / Afaan</h3>
+        <div class="field" style="margin-bottom:0;">
+          <label for="langSelect">ቋንቋ ይምረጡ</label>
+          <select id="langSelect">
+            <option value="am">አማርኛ (Amharic)</option>
+            <option value="en">English</option>
+            <option value="sid">Sidaamu Afoo (ሲዳማኛ)</option>
+          </select>
         </div>
-        <button type="button" id="openAdminBtn" class="primary-btn">አስተዳዳሪ ፓነል ክፈት</button>
       </div>
 
-      <div id="adminPanel" class="box-card" style="display:none; border: 2px solid #10b981;">
+      <!-- Customer App Password Lock & Change Password -->
+      <div class="box-card">
+        <h3 style="margin:0 0 10px; color:#065f46; font-size:1rem;">🔐 የመተግበሪያ Password (Lock & Change)</h3>
+        <p id="passStatusNote" style="margin:0 0 12px; font-size:0.86rem; color:#475569;"></p>
+
+        <div class="field">
+          <label id="lblOldPass" for="oldPassInput">የመጀመሪያ Password (Old Password)</label>
+          <input type="password" id="oldPassInput" placeholder="የአሁን / የመጀመሪያ password" />
+        </div>
+        <div class="field">
+          <label id="lblNewPass" for="newPassInput">አዲስ Password (New Password)</label>
+          <input type="password" id="newPassInput" placeholder="አዲስ password ያስገቡ" />
+        </div>
+
+        <button type="button" id="saveOrChangePassBtn" class="primary-btn">Password አስቀምጥ / ቀይር</button>
+        <button type="button" id="lockAppNowBtn" class="secondary-btn">🔒 አሁኑኑ ቆልፍ (Lock App)</button>
+        <button type="button" id="removePassBtn" class="danger-btn">Password አጥፋ (Remove Lock)</button>
+        <div id="passFeedback" class="ok-text"></div>
+      </div>
+
+      <!-- Owner Admin Access (PIN 1234 required to show product add/remove) -->
+      <div class="box-card">
+        <h3 style="margin:0 0 8px; color:#334155; font-size:0.95rem;">⚙️ የባለቤት መቆጣጠሪያ (Owner Only)</h3>
+        <div class="field">
+          <label for="ownerPinInput">Owner PIN</label>
+          <input type="password" id="ownerPinInput" placeholder="PIN" />
+        </div>
+        <button type="button" id="unlockOwnerBtn" class="secondary-btn" style="margin-top:0;">ክፈት</button>
+      </div>
+
+      <div id="ownerAdminPanel" class="box-card" style="display:none; border: 2px solid #10b981;">
         <h3 style="margin:0 0 12px; color:#065f46;">አዲስ እቃ መጨመሪያ</h3>
         <div class="field">
           <label for="newCat">ምድብ</label>
@@ -768,15 +867,15 @@
         </div>
         <div class="field">
           <label for="newName">የእቃው ስም</label>
-          <input type="text" id="newName" placeholder="ለምሳሌ፡ የቤት ጽዳት ጥቅል" />
+          <input type="text" id="newName" placeholder="ለምሳሌ፡ ኳስ" />
         </div>
         <div class="field">
           <label for="newPrice">ዋጋ (ብር)</label>
-          <input type="number" id="newPrice" placeholder="ለምሳሌ፡ 2899" min="1" />
+          <input type="number" id="newPrice" placeholder="ለምሳሌ፡ 2500" min="1" />
         </div>
         <div class="field">
           <label for="newBenefits">ጥቅማቸው / Benefits</label>
-          <textarea id="newBenefits" rows="3" placeholder="የእቃውን ጥቅሞች እና አጭር መግለጫ ይጻፉ..."></textarea>
+          <textarea id="newBenefits" rows="3" placeholder="የእቃውን ጥቅሞች ይጻፉ..."></textarea>
         </div>
         <div class="field">
           <label for="newPhoto">የእቃው ፎቶ (ከስልክ ይምረጡ)</label>
@@ -791,12 +890,30 @@
           <input type="text" id="newIcon" value="🛍️" />
         </div>
         <button type="button" id="addProductBtn" class="primary-btn">እቃ ጨምር</button>
+
+        <h4 style="margin:18px 0 8px; color:#0f172a;">ያሉ እቃዎች (ማጥፋት / ማውረድ)</h4>
+        <div id="ownerManageList"></div>
+
         <button type="button" id="resetProductsBtn" class="danger-btn">ወደ መጀመሪያው እቃዎች መልስ</button>
       </div>
     </div>
   </div>
 
-  <!-- Product Detail Modal (Large Photo + Benefits Below) -->
+  <!-- Lock Screen Overlay -->
+  <div id="lockOverlay" class="lock-overlay">
+    <div class="lock-card">
+      <div style="font-size:2.4rem; margin-bottom:8px;">🔒</div>
+      <h2 style="margin:0 0 6px; color:#065f46;">መተግበሪያው ተቆልፏል</h2>
+      <p style="margin:0 0 14px; font-size:0.88rem; color:#475569;">ለመክፈት Password ያስገቡ</p>
+      <div class="field">
+        <input type="password" id="unlockPassInput" placeholder="Password ያስገቡ" />
+      </div>
+      <button type="button" id="unlockPassBtn" class="primary-btn">ክፈት (Unlock)</button>
+      <div id="unlockErr" class="err-text"></div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
   <div id="detailModal" class="detail-modal" aria-hidden="true">
     <div class="detail-inner">
       <div class="detail-topbar">
@@ -819,7 +936,7 @@
         </div>
         <div id="detailPrice" class="detail-price"></div>
 
-        <div class="detail-section-label">ጥቅማቸው / Benefits</div>
+        <div id="lblBenefitsHeading" class="detail-section-label">ጥቅማቸው / Benefits</div>
         <p id="detailBenefits" class="detail-body-text"></p>
       </div>
     </div>
@@ -837,19 +954,19 @@
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" data-view="home">
       <span class="nav-icon">🏠</span>
-      <span>Home</span>
+      <span id="navTextHome">Home</span>
     </button>
     <button type="button" class="nav-btn" data-view="cart">
       <span class="nav-icon">🛒</span>
-      <span>Cart <span id="navCartBadge" class="cart-count-badge">0</span></span>
+      <span><span id="navTextCart">Cart</span> <span id="navCartBadge" class="cart-count-badge">0</span></span>
     </button>
     <button type="button" class="nav-btn" data-view="orders">
       <span class="nav-icon">🧾</span>
-      <span>Orders</span>
+      <span id="navTextOrders">Orders</span>
     </button>
     <button type="button" class="nav-btn" data-view="profile">
       <span class="nav-icon">👤</span>
-      <span>Profile</span>
+      <span id="navTextProfile">Profile</span>
     </button>
   </nav>
 
@@ -861,14 +978,59 @@
   </div>
 
   <script>
+    const OWNER_PIN = "1234";
     const TELEGRAM_USERNAME = "Yrgalem_market";
-    const PRODUCTS_KEY = "yirgalem_store_products_v7";
-    const ORDERS_KEY = "yirgalem_store_orders_v7";
+    const PRODUCTS_KEY = "yirgalem_store_products_v8";
+    const ORDERS_KEY = "yirgalem_store_orders_v8";
+    const PASS_KEY = "yirgalem_user_pass_v8";
+    const LANG_KEY = "yirgalem_user_lang_v8";
 
-    const catNamesAm = {
-      clothes: "ልብስ",
-      sports: "ስፖርት",
-      cosmetics: "ኮስሜቲክስ"
+    const translations = {
+      am: {
+        brand: "🌿 የመስመር ላይ መገበያያ",
+        categories: "Categories",
+        selectCat: "ምድብ ይምረጡ",
+        clothes: "ልብስ",
+        sports: "ስፖርት",
+        cosmetics: "ኮስሜቲክስ",
+        offers: "Special Offers",
+        tapItem: "እቃውን ይንኩ",
+        allProducts: "All Products",
+        navHome: "Home",
+        navCart: "Cart",
+        navOrders: "Orders",
+        navProfile: "Profile"
+      },
+      en: {
+        brand: "🌿 Online Marketplace",
+        categories: "Categories",
+        selectCat: "Choose category",
+        clothes: "Clothes",
+        sports: "Sports",
+        cosmetics: "Cosmetics",
+        offers: "Special Offers",
+        tapItem: "Tap item",
+        allProducts: "All Products",
+        navHome: "Home",
+        navCart: "Cart",
+        navOrders: "Orders",
+        navProfile: "Profile"
+      },
+      sid: {
+        brand: "🌿 Suqii Onlaayine",
+        categories: "Gosa Waanuwwa",
+        selectCat: "Gosa doori",
+        clothes: "Uffata",
+        sports: "Ispoota",
+        cosmetics: "Meexxeela",
+        offers: "Addaa / Qixxeessa",
+        tapItem: "Waanu cuqaasi",
+        allProducts: "Waanuwwa Baay'ee",
+        navHome: "Mine",
+        navCart: "Qarshii/Cart",
+        navOrders: "Ajaja",
+        navProfile: "Profaayila"
+      }
     };
 
     const defaultProducts = {
@@ -909,6 +1071,8 @@
 
     let products = loadJSON(PRODUCTS_KEY, defaultProducts);
     let orders = loadJSON(ORDERS_KEY, []);
+    let savedPass = localStorage.getItem(PASS_KEY) || "";
+    let currentLang = localStorage.getItem(LANG_KEY) || "am";
     let currentCat = "clothes";
     let filterByCurrentCat = false;
     let favorites = {};
@@ -942,6 +1106,106 @@
     const lightboxCloseEl = document.getElementById("lightboxClose");
     const lightboxBodyEl = document.getElementById("lightboxBody");
     const lightboxCaptionEl = document.getElementById("lightboxCaption");
+
+    const lockOverlayEl = document.getElementById("lockOverlay");
+    const unlockPassInputEl = document.getElementById("unlockPassInput");
+    const unlockErrEl = document.getElementById("unlockErr");
+
+    function applyLanguage() {
+      const t = translations[currentLang] || translations.am;
+      document.getElementById("appBrandTitle").textContent = t.brand;
+      document.getElementById("lblCategories").textContent = t.categories;
+      document.getElementById("lblSelectCat").textContent = t.selectCat;
+      document.getElementById("catTextClothes").textContent = t.clothes;
+      document.getElementById("catTextSports").textContent = t.sports;
+      document.getElementById("catTextCosmetics").textContent = t.cosmetics;
+      document.getElementById("lblOffers").textContent = t.offers;
+      document.getElementById("lblTapItem").textContent = t.tapItem;
+      document.getElementById("navTextHome").textContent = t.navHome;
+      document.getElementById("navTextCart").textContent = t.navCart;
+      document.getElementById("navTextOrders").textContent = t.navOrders;
+      document.getElementById("navTextProfile").textContent = t.navProfile;
+      document.getElementById("langSelect").value = currentLang;
+      renderAllProductsGrid();
+    }
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      currentLang = e.target.value;
+      localStorage.setItem(LANG_KEY, currentLang);
+      applyLanguage();
+    });
+
+    function updatePassStatusNote() {
+      const noteEl = document.getElementById("passStatusNote");
+      if (savedPass) {
+        noteEl.textContent = "ሁኔታ፡ Password ተቀምጧል። ለመቀየር የመጀመሪያ Password እና አዲስ Password ያስገቡ።";
+      } else {
+        noteEl.textContent = "ሁኔታ፡ እስካሁን Password አልተቀመጠም። አዲስ Password አስገብተው ያስቀምጡ።";
+      }
+    }
+
+    document.getElementById("saveOrChangePassBtn").addEventListener("click", () => {
+      const oldP = document.getElementById("oldPassInput").value.trim();
+      const newP = document.getElementById("newPassInput").value.trim();
+      const fbEl = document.getElementById("passFeedback");
+      fbEl.style.color = "#059669";
+
+      if (!newP || newP.length < 3) {
+        fbEl.style.color = "#dc2626";
+        fbEl.textContent = "እባክዎ ቢያንስ 3 ፊደል/ቁጥር ያለው አዲስ Password ያስገቡ።";
+        return;
+      }
+
+      if (savedPass && oldP !== savedPass) {
+        fbEl.style.color = "#dc2626";
+        fbEl.textContent = "የመጀመሪያው Password ትክክል አይደለም!";
+        return;
+      }
+
+      savedPass = newP;
+      localStorage.setItem(PASS_KEY, savedPass);
+      document.getElementById("oldPassInput").value = "";
+      document.getElementById("newPassInput").value = "";
+      updatePassStatusNote();
+      fbEl.textContent = "Password በተሳካ ሁኔታ ተቀምጧል / ተቀይሯል!";
+    });
+
+    document.getElementById("lockAppNowBtn").addEventListener("click", () => {
+      const fbEl = document.getElementById("passFeedback");
+      if (!savedPass) {
+        fbEl.style.color = "#dc2626";
+        fbEl.textContent = "መጀመሪያ Password ያስቀምጡና ከዚያ ይቆልፉ።";
+        return;
+      }
+      unlockPassInputEl.value = "";
+      unlockErrEl.textContent = "";
+      lockOverlayEl.classList.add("open");
+    });
+
+    document.getElementById("removePassBtn").addEventListener("click", () => {
+      const oldP = document.getElementById("oldPassInput").value.trim();
+      const fbEl = document.getElementById("passFeedback");
+      if (savedPass && oldP !== savedPass) {
+        fbEl.style.color = "#dc2626";
+        fbEl.textContent = "Password ለማጥፋት የመጀመሪያ Password ያስገቡ።";
+        return;
+      }
+      savedPass = "";
+      localStorage.removeItem(PASS_KEY);
+      document.getElementById("oldPassInput").value = "";
+      updatePassStatusNote();
+      fbEl.style.color = "#059669";
+      fbEl.textContent = "Password ተወግዷል።";
+    });
+
+    document.getElementById("unlockPassBtn").addEventListener("click", () => {
+      if (unlockPassInputEl.value.trim() === savedPass) {
+        lockOverlayEl.classList.remove("open");
+        unlockErrEl.textContent = "";
+      } else {
+        unlockErrEl.textContent = "የተሳሳተ Password ነው!";
+      }
+    });
 
     function getAllItemsList() {
       const list = [];
@@ -1062,14 +1326,15 @@
     }
 
     function renderAllProductsGrid() {
+      const t = translations[currentLang] || translations.am;
       const allItems = getAllItemsList();
       const shown = filterByCurrentCat
         ? allItems.filter((item) => item.catKey === currentCat)
         : allItems;
 
       allProductsHeadingEl.textContent = filterByCurrentCat
-        ? `All Products — ${catNamesAm[currentCat] || currentCat}`
-        : "All Products";
+        ? `${t.allProducts} — ${t[currentCat] || currentCat}`
+        : t.allProducts;
 
       filterBtnEl.classList.toggle("active", filterByCurrentCat);
       productGridEl.innerHTML = "";
@@ -1098,6 +1363,26 @@
       });
 
       updateCartSummary();
+      renderOwnerManageList();
+    }
+
+    function renderOwnerManageList() {
+      const container = document.getElementById("ownerManageList");
+      const allItems = getAllItemsList();
+      if (allItems.length === 0) {
+        container.innerHTML = `<p style="color:#64748b; font-size:0.86rem;">ምንም እቃ የለም።</p>`;
+        return;
+      }
+      container.innerHTML = allItems
+        .map(
+          (item) => `
+          <div class="admin-item-row">
+            <span><strong>${item.name}</strong> (${Number(item.price).toLocaleString()} ብር)</span>
+            <button type="button" class="del-small-btn" data-cat="${item.catKey}" data-id="${item.id}">አውርድ / አጥፋ</button>
+          </div>
+        `
+        )
+        .join("");
     }
 
     function updateCartSummary() {
@@ -1167,6 +1452,18 @@
     }
 
     document.addEventListener("click", (e) => {
+      const delBtn = e.target.closest(".del-small-btn");
+      if (delBtn) {
+        const cat = delBtn.dataset.cat;
+        const id = delBtn.dataset.id;
+        products[cat] = (products[cat] || []).filter((p) => p.id !== id);
+        delete quantities[id];
+        saveJSON(PRODUCTS_KEY, products);
+        renderSpecialOffers();
+        renderAllProductsGrid();
+        return;
+      }
+
       const favBtn = e.target.closest(".fav-heart-btn");
       if (favBtn) {
         e.stopPropagation();
@@ -1297,12 +1594,13 @@
       renderOrdersView();
     });
 
-    document.getElementById("openAdminBtn").addEventListener("click", () => {
-      const pinVal = document.getElementById("pinInput").value.trim();
-      if (pinVal.length > 0) {
-        document.getElementById("adminPanel").style.display = "block";
+    document.getElementById("unlockOwnerBtn").addEventListener("click", () => {
+      const pinVal = document.getElementById("ownerPinInput").value.trim();
+      if (pinVal === OWNER_PIN) {
+        document.getElementById("ownerAdminPanel").style.display = "block";
+        renderOwnerManageList();
       } else {
-        alert("እባክዎ PIN ያስገቡ (ለምሳሌ፡ 1234)።");
+        alert("የተሳሳተ Owner PIN ነው!");
       }
     });
 
@@ -1397,8 +1695,9 @@
       alert("ወደ መጀመሪያው እቃዎች ተመልሷል።");
     });
 
+    updatePassStatusNote();
     renderSpecialOffers();
-    renderAllProductsGrid();
+    applyLanguage();
     renderOrdersView();
   </script>
 </body>
