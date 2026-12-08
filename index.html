@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#10b981" />
-  <title>የመስመር ላይ መገበያያ</title>
+  <title>ይርጋለም ማርኬት</title>
   <style>
     * {
       box-sizing: border-box;
@@ -615,7 +615,7 @@
       border: 1px solid #cbd5e1;
     }
 
-    /* App Lock Screen (Blocks entry until unlocked) */
+    /* App Lock Screen */
     .lock-overlay {
       display: none;
       position: fixed;
@@ -742,7 +742,7 @@
 <body>
   <div class="app">
     <div class="top-header">
-      <h1 id="appBrandTitle" class="brand-title">🌿 የመስመር ላይ መገበያያ</h1>
+      <h1 id="appBrandTitle" class="brand-title">🌿 ይርጋለም ማርኬት</h1>
       <span class="badge-pill" id="activeTabLabel">Home</span>
     </div>
 
@@ -926,11 +926,11 @@
     </div>
   </div>
 
-  <!-- Lock Screen Overlay (Blocks App Until Password or Email Code Unlock) -->
+  <!-- Lock Screen Overlay -->
   <div id="lockOverlay" class="lock-overlay">
     <div class="lock-card">
       <div style="font-size:2.4rem; margin-bottom:8px;">🔒</div>
-      <h2 style="margin:0 0 6px; color:#065f46;">መተግበሪያው ተቆልፏል</h2>
+      <h2 style="margin:0 0 6px; color:#065f46;">ይርጋለም ማርኬት ተቆልፏል</h2>
       <p style="margin:0 0 14px; font-size:0.88rem; color:#475569;">ለመግባት Password ያስገቡ</p>
 
       <div id="normalUnlockBox">
@@ -1036,20 +1036,20 @@
     const OWNER_PIN = "1234";
     const TELEGRAM_USERNAME = "Yrgalem_market";
 
-    // Optional EmailJS config (leave empty if using local recovery code prompt)
+    // Optional EmailJS config
     const EMAILJS_SERVICE_ID = "";
     const EMAILJS_TEMPLATE_ID = "";
     const EMAILJS_PUBLIC_KEY = "";
 
-    const PRODUCTS_KEY = "yirgalem_store_products_v9";
-    const ORDERS_KEY = "yirgalem_store_orders_v9";
-    const PASS_KEY = "yirgalem_user_pass_v9";
-    const EMAIL_KEY = "yirgalem_user_email_v9";
-    const LANG_KEY = "yirgalem_user_lang_v9";
+    const PRODUCTS_KEY = "yirgalem_market_products_v10";
+    const ORDERS_KEY = "yirgalem_market_orders_v10";
+    const PASS_KEY = "yirgalem_market_pass_v10";
+    const EMAIL_KEY = "yirgalem_market_email_v10";
+    const LANG_KEY = "yirgalem_market_lang_v10";
 
     const translations = {
       am: {
-        brand: "🌿 የመስመር ላይ መገበያያ",
+        brand: "🌿 ይርጋለም ማርኬት",
         categories: "Categories",
         selectCat: "ምድብ ይምረጡ",
         clothes: "ልብስ",
@@ -1064,7 +1064,7 @@
         navProfile: "Profile"
       },
       en: {
-        brand: "🌿 Online Marketplace",
+        brand: "🌿 Yirgalem Market",
         categories: "Categories",
         selectCat: "Choose category",
         clothes: "Clothes",
@@ -1079,7 +1079,7 @@
         navProfile: "Profile"
       },
       sid: {
-        brand: "🌿 Suqii Onlaayine",
+        brand: "🌿 Yirgalem Market",
         categories: "Gosa Waanuwwa",
         selectCat: "Gosa doori",
         clothes: "Uffata",
@@ -1866,7 +1866,6 @@
     applyLanguage();
     renderOrdersView();
 
-    // Auto-lock on app open if user has set a password
     if (savedPass) {
       openLockScreen();
     }
