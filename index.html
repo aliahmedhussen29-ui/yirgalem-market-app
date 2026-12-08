@@ -240,7 +240,7 @@
       font-weight: 800;
     }
 
-    /* Product Detail Page Modal (Like Buy Now screen) */
+    /* Product Detail Page Modal */
     .detail-modal {
       display: none;
       position: fixed;
@@ -747,7 +747,7 @@
     </div>
   </div>
 
-  <!-- Product Detail Modal (with Buy Now & Add to Cart) -->
+  <!-- Product Detail Modal -->
   <div id="detailModal" class="detail-modal" aria-hidden="true">
     <div class="detail-inner">
       <div class="detail-topbar">
@@ -812,8 +812,9 @@
   </div>
 
   <script>
-    const PRODUCTS_KEY = "yirgalem_store_products_v5";
-    const ORDERS_KEY = "yirgalem_store_orders_v5";
+    const TELEGRAM_USERNAME = "Yrgalem_market";
+    const PRODUCTS_KEY = "yirgalem_store_products_v6";
+    const ORDERS_KEY = "yirgalem_store_orders_v6";
 
     const catNamesAm = {
       clothes: "ልብስ",
@@ -1201,7 +1202,7 @@
       renderOrdersView();
 
       const tgMessage =
-        `🛍️ አዲስ ትዕዛዝ (የመስመር ላይ መገበያያ)\n` +
+        `🛍️ አዲስ ትዕዛዝ (@${TELEGRAM_USERNAME})\n` +
         `------------------------\n` +
         `${itemsText}\n` +
         `------------------------\n` +
@@ -1210,7 +1211,7 @@
         `📞 ስልክ: ${phone}\n` +
         `📍 አድራሻ: ${address}`;
 
-      const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(" ")}&text=${encodeURIComponent(tgMessage)}`;
+      const tgUrl = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(tgMessage)}`;
       window.open(tgUrl, "_blank");
 
       document.querySelector('.nav-btn[data-view="orders"]').click();
