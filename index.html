@@ -3,142 +3,323 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>የመስመር ላይ ሱቅ</title>   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#1976d2" />
+  <meta name="theme-color" content="#1d6fd8" />
+  <title>የመስመር ላይ መገበያያ</title>
+  <link rel="manifest" href="manifest.json" />
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; padding: 16px; background: #f4f6f8; color: #222; }
-    h2 { margin-top: 0; text-align: center; }
-    .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
-    .tab-btn { flex: 1; padding: 10px 6px; border: none; border-radius: 8px; background: #e0e4e8; font-weight: bold; font-size: 14px; cursor: pointer; }
-    .tab-btn.active { background: #1976d2; color: #fff; }
-    .product { background: #fff; padding: 12px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.06); }
-    .prod-img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; background: #eee; flex-shrink: 0; }
-    .info { flex: 1; }
-    .name { font-weight: bold; font-size: 15px; }
-    .price { color: #0a7d32; font-weight: bold; margin-top: 4px; font-size: 14px; }
-    .qty-box { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    button.qty-btn { width: 32px; height: 32px; font-size: 18px; border: none; border-radius: 6px; background: #1976d2; color: #fff; cursor: pointer; }
-    .qty-num { min-width: 20px; text-align: center; font-weight: bold; }
-    .form-box { background: #fff; padding: 14px; border-radius: 10px; margin-top: 16px; box-shadow: 0 2px 5px rgba(0,0,0,0.06); }
-    input { width: 100%; box-sizing: border-box; padding: 10px; margin-top: 8px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
-    .total { font-size: 18px; font-weight: bold; margin: 14px 0; text-align: right; color: #000; }
-    .order-btn { width: 100%; padding: 14px; font-size: 17px; font-weight: bold; background: #0088cc; color: #fff; border: none; border-radius: 10px; cursor: pointer; }
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: #f4f6f9;
+      color: #1a202c;
+      padding: 16px 14px 48px;
+    }
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.5rem;
+      margin: 8px 0 18px;
+      color: #111827;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #e5e7eb;
+      color: #1f2937;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn.active {
+      background: #1d6fd8;
+      color: #ffffff;
+    }
+    .product-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .product-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      background: #eef2f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    .product-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .product-price {
+      color: #15803d;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .qty-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: none;
+      background: #1d6fd8;
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .qty-value {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .form-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-top: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .form-card h2 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      color: #111827;
+    }
+    .input-field {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      background: #ffffff;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 10px 0 16px;
+      color: #111827;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: #15803d;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1d6fd8;
+      min-height: 20px;
+    }
   </style>
 </head>
 <body>
+  <div class="container">
+    <h1>🛍️ የመስመር ላይ መገበያያ</h1>
 
-  <h2>🛍️ የመስመር ላይ መገበያያ</h2>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-category="clothes">👕 ልብሶች</button>
+      <button type="button" class="tab-btn" data-category="sports">⚽ የስፖርት ዕቃዎች</button>
+      <button type="button" class="tab-btn" data-category="cosmetics">🧴 የኮስሞቲክስ</button>
+    </div>
 
-  <div class="tabs">
-    <button class="tab-btn active" onclick="filterCategory('ልብሶች', this)">👕 ልብሶች</button>
-    <button class="tab-btn" onclick="filterCategory('የስፖርት ዕቃዎች', this)">⚽ የስፖርት ዕቃዎች</button>
-    <button class="tab-btn" onclick="filterCategory('የኮስሞቲክስ', this)">🧴 የኮስሞቲክስ</button>
-  </div>
+    <div id="product-list"></div>
 
-  <div id="products-list"></div>
+    <form class="form-card" id="order-form">
+      <h2>የደንበኛ መረጃ</h2>
+      <input type="text" class="input-field" id="customer-name" placeholder="ሙሉ ስም" required />
+      <input type="tel" class="input-field" id="customer-phone" placeholder="ስልክ ቁጥር (ለምሳሌ 09...)" required />
+      <input type="text" class="input-field" id="customer-address" placeholder="አድራሻ (ከተማ / ቀበሌ / ቦታ)" required />
 
-  <div class="form-box">
-    <h3>የደንበኛ መረጃ</h3>
-    <input type="text" id="cust-name" placeholder="ሙሉ ስም" />
-    <input type="tel" id="cust-phone" placeholder="ስልክ ቁጥር (ለምሳሌ 09...)" />
-    <input type="text" id="cust-address" placeholder="አድራሻ (ከተማ / ቀበሌ / ቦታ)" />
+      <div class="total-row">
+        <span>ጠቅላላ ዋጋ:</span>
+        <span id="total-price">0 ብር</span>
+      </div>
 
-    <div class="total">ጠቅላላ ዋጋ: <span id="total-price">0</span> ብር</div>
-    <button class="order-btn" onclick="sendToTelegram()">በቴሌግራም እዘዝ</button>
+      <button type="submit" class="submit-btn">ትዕዛዝ ያስገቡ</button>
+      <div class="status-msg" id="status-msg"></div>
+    </form>
   </div>
 
   <script>
-    const TELEGRAM_USERNAME = "Yirgalem_market";
-    let currentCategory = "ልብሶች";
+    const TELEGRAM_USERNAME = 'Yrgalem_market';
 
-    const products = [
-      { id: 1, category: "ልብሶች", name: "ቲሸርት", price: 650, qty: 0, img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200" },
-      { id: 2, category: "ልብሶች", name: "ጂንስ ሱሪ", price: 1400, qty: 0, img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=200" },
-      { id: 3, category: "ልብሶች", name: "ጃኬት", price: 2200, qty: 0, img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" },
+    const catalog = {
+      clothes: [
+        { id: 'tshirt', name: 'ቲሸርት', price: 650, icon: '👕' },
+        { id: 'jeans', name: 'ጂንስ ሱሪ', price: 1400, icon: '👖' },
+        { id: 'jacket', name: 'ጃኬት', price: 2200, icon: '🧥' }
+      ],
+      sports: [
+        { id: 'ball', name: 'የእግር ኳስ', price: 1200, icon: '⚽' },
+        { id: 'shoes', name: 'የስፖርት ጫማ', price: 2800, icon: '👟' },
+        { id: 'bag', name: 'የስፖርት ቦርሳ', price: 950, icon: '🎒' }
+      ],
+      cosmetics: [
+        { id: 'lotion', name: 'ሎሽን', price: 550, icon: '🧴' },
+        { id: 'perfume', name: 'ሽቶ', price: 1100, icon: '✨' },
+        { id: 'cream', name: 'ክሬም', price: 480, icon: '🧼' }
+      ]
+    };
 
-      { id: 4, category: "የስፖርት ዕቃዎች", name: "የሩጫ ስፖርት ጫማ", price: 2500, qty: 0, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200" },
-      { id: 5, category: "የስፖርት ዕቃዎች", name: "የስልጠና ጫማ", price: 3200, qty: 0, img: "https://images.unsplash.com/photo-1608231387042-66d1773070a8?w=200" },
-      { id: 6, category: "የስፖርት ዕቃዎች", name: "የእግር ኳስ", price: 1200, qty: 0, img: "https://images.unsplash.com/photo-1614632537423-1e6c2e7e0aab?w=200" },
+    let activeCategory = 'clothes';
+    const quantities = {};
 
-      { id: 7, category: "የኮስሞቲክስ", name: "የፊት ክሬም", price: 550, qty: 0, img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=200" },
-      { id: 8, category: "የኮስሞቲክስ", name: "የፀጉር ቅባት", price: 450, qty: 0, img: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=200" },
-      { id: 9, category: "የኮስሞቲክስ", name: "ሽቶ", price: 1100, qty: 0, img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=200" }
-    ];
+    Object.values(catalog).flat().forEach((item) => {
+      quantities[item.id] = 0;
+    });
 
-    function filterCategory(category, btnElement) {
-      currentCategory = category;
-      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
-      if (btnElement) btnElement.classList.add("active");
-      renderProducts();
-    }
-
-    function changeQty(id, delta) {
-      const item = products.find(p => p.id === id);
-      if (!item) return;
-      item.qty = Math.max(0, item.qty + delta);
-      renderProducts();
-      updateTotal();
+    function formatBirr(amount) {
+      return `${amount.toLocaleString('en-US')} ብር`;
     }
 
     function updateTotal() {
-      const total = products.reduce((sum, p) => sum + (p.price * p.qty), 0);
-      document.getElementById("total-price").textContent = total.toLocaleString();
+      let total = 0;
+      Object.values(catalog).flat().forEach((item) => {
+        total += item.price * (quantities[item.id] || 0);
+      });
+      document.getElementById('total-price').textContent = formatBirr(total);
     }
 
     function renderProducts() {
-      const container = document.getElementById("products-list");
-      const filtered = products.filter(p => p.category === currentCategory);
+      const listEl = document.getElementById('product-list');
+      listEl.innerHTML = '';
 
-      container.innerHTML = filtered.map(p => `
-        <div class="product">
-          <img class="prod-img" src="${p.img}" alt="${p.name}" />
-          <div class="info">
-            <div class="name">${p.name}</div>
-            <div class="price">${p.price.toLocaleString()} ብር</div>
+      catalog[activeCategory].forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+
+        card.innerHTML = `
+          <div class="product-info">
+            <div class="thumb">${item.icon}</div>
+            <div>
+              <div class="product-title">${item.name}</div>
+              <div class="product-price">${formatBirr(item.price)}</div>
+            </div>
           </div>
-          <div class="qty-box">
-            <button class="qty-btn" onclick="changeQty(${p.id}, -1)">-</button>
-            <span class="qty-num">${p.qty}</span>
-            <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" data-action="dec" data-id="${item.id}">-</button>
+            <span class="qty-value" id="qty-${item.id}">${quantities[item.id]}</span>
+            <button type="button" class="qty-btn" data-action="inc" data-id="${item.id}">+</button>
           </div>
-        </div>
-      `).join("");
-    }
+        `;
 
-    function sendToTelegram() {
-      const name = document.getElementById("cust-name").value.trim();
-      const phone = document.getElementById("cust-phone").value.trim();
-      const address = document.getElementById("cust-address").value.trim();
-      const selected = products.filter(p => p.qty > 0);
-      const total = products.reduce((sum, p) => sum + (p.price * p.qty), 0);
-
-      if (selected.length === 0) {
-        alert("እባክዎ መጀመሪያ የሚፈልጉትን ዕቃ ይምረጡ።");
-        return;
-      }
-      if (!name || !phone || !address) {
-        alert("እባክዎ ስም፣ ስልክ ቁጥር እና አድራሻ ይሙሉ።");
-        return;
-      }
-
-      let message = "🆕 አዲስ ትዕዛዝ\n\n";
-      message += "👤 ስም: " + name + "\n";
-      message += "📞 ስልክ: " + phone + "\n";
-      message += "📍 አድራሻ: " + address + "\n\n";
-      message += "📦 የተመረጡ ዕቃዎች:\n";
-
-      selected.forEach(p => {
-        message += `- [${p.category}] ${p.name} x ${p.qty} (${(p.price * p.qty).toLocaleString()} ብር)\n`;
+        listEl.appendChild(card);
       });
-
-      message += "\n💰 ጠቅላላ ዋጋ: " + total.toLocaleString() + " ብር";
-
-      const url = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank");
     }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.category;
+        renderProducts();
+      });
+    });
+
+    document.getElementById('product-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('.qty-btn');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+
+      if (action === 'inc') {
+        quantities[id] = (quantities[id] || 0) + 1;
+      } else if (action === 'dec' && (quantities[id] || 0) > 0) {
+        quantities[id] -= 1;
+      }
+
+      document.getElementById(`qty-${id}`).textContent = quantities[id];
+      updateTotal();
+    });
+
+    document.getElementById('order-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('customer-name').value.trim();
+      const phone = document.getElementById('customer-phone').value.trim();
+      const address = document.getElementById('customer-address').value.trim();
+      const statusEl = document.getElementById('status-msg');
+
+      let total = 0;
+      const selectedItems = Object.values(catalog)
+        .flat()
+        .filter((item) => quantities[item.id] > 0)
+        .map((item) => {
+          total += item.price * quantities[item.id];
+          return `${item.name} (${quantities[item.id]})`;
+        });
+
+      if (selectedItems.length === 0) {
+        statusEl.textContent = 'እባክዎ መጀመሪያ ቢያንስ አንድ ዕቃ ይምረጡ።';
+        return;
+      }
+
+      const message =
+        `🛍️ አዲስ ትዕዛዝ\n` +
+        `ስም: ${name}\n` +
+        `ስልክ: ${phone}\n` +
+        `አድራሻ: ${address}\n` +
+        `ዕቃዎች: ${selectedItems.join(', ')}\n` +
+        `ጠቅላላ ዋጋ: ${formatBirr(total)}`;
+
+      const telegramUrl = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(message)}`;
+      window.location.href = telegramUrl;
+    });
 
     renderProducts();
     updateTotal();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
