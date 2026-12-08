@@ -1,14 +1,19 @@
 {
-  "name": "የመስመር ላይ መገበያያ",
-  "short_name": "መገበያያ",
+  "name": "ይርጋለም ማርኬት",
+  "short_name": "ይርጋለም ማርኬት",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f6f8",
-  "theme_color": "#1976d2",
+  "background_color": "#f8fafc",
+  "theme_color": "#10b981",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3081/3081559.png",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
