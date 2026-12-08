@@ -532,6 +532,18 @@
       text-align: center;
       min-height: 18px;
     }
+    .code-box {
+      background: #ecfdf5;
+      border: 1px dashed #10b981;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #065f46;
+      text-align: center;
+      display: none;
+    }
 
     /* Admin Manage Product List */
     .admin-item-row {
@@ -603,7 +615,7 @@
       border: 1px solid #cbd5e1;
     }
 
-    /* App Lock Screen */
+    /* App Lock Screen (Blocks entry until unlocked) */
     .lock-overlay {
       display: none;
       position: fixed;
@@ -612,19 +624,30 @@
       z-index: 9500;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
+      overflow-y: auto;
     }
     .lock-overlay.open {
       display: flex;
     }
     .lock-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 410px;
       background: #ffffff;
       border-radius: 20px;
-      padding: 22px 18px;
+      padding: 20px 18px;
       text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: #059669;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 10px;
     }
 
     /* Bottom Navigation Bar */
@@ -765,32 +788,32 @@
     <!-- CART & CHECKOUT VIEW -->
     <div id="view-cart" class="view-section">
       <div class="section-head">
-        <h2 id="lblCartTitle" class="section-title">🛒 የተመረጡ እቃዎች (Cart)</h2>
+        <h2 class="section-title">🛒 የተመረጡ እቃዎች (Cart)</h2>
         <span id="cartItemsSummary" style="font-size:0.84rem; color:#059669; font-weight:700;">0 እቃ</span>
       </div>
 
       <div class="box-card">
         <div id="cartItemsContainer"></div>
         <div class="total-line">
-          <span id="lblTotal">ጠቅላላ ድምር:</span>
+          <span>ጠቅላላ ድምር:</span>
           <span id="cartTotalPrice">0 ብር</span>
         </div>
 
         <form id="orderForm">
           <div class="field">
-            <label id="lblName" for="custName">ሙሉ ስም</label>
+            <label for="custName">ሙሉ ስም</label>
             <input type="text" id="custName" placeholder="ስምዎን ያስገቡ" required />
           </div>
           <div class="field">
-            <label id="lblPhone" for="custPhone">ስልክ ቁጥር</label>
+            <label for="custPhone">ስልክ ቁጥር</label>
             <input type="tel" id="custPhone" placeholder="09..." required />
           </div>
           <div class="field">
-            <label id="lblAddress" for="custAddress">አድራሻ / ከተማ</label>
+            <label for="custAddress">አድራሻ / ከተማ</label>
             <input type="text" id="custAddress" placeholder="ለምሳሌ፡ ይርጋለም" required />
           </div>
 
-          <button type="submit" id="submitOrderBtn" class="primary-btn">ትዕዛዝ አስገባ & በቴሌግራም ላክ</button>
+          <button type="submit" class="primary-btn">ትዕዛዝ አስገባ & በቴሌግራም ላክ</button>
           <div id="orderErr" class="err-text"></div>
         </form>
       </div>
@@ -799,17 +822,17 @@
     <!-- ORDERS VIEW -->
     <div id="view-orders" class="view-section">
       <div class="section-head">
-        <h2 id="lblOrdersTitle" class="section-title">🧾 የታዘዙ እቃዎች (Orders)</h2>
+        <h2 class="section-title">🧾 የታዘዙ እቃዎች (Orders)</h2>
         <span id="ordersCountText" style="font-size:0.84rem; color:#059669; font-weight:700;">0 ትዕዛዝ</span>
       </div>
       <div id="ordersListContainer"></div>
       <button type="button" id="clearOrdersBtn" class="danger-btn">የትዕዛዝ ታሪክ አጽዳ</button>
     </div>
 
-    <!-- PROFILE & SETTINGS VIEW (Customer Settings + Hidden Admin for Owner Only) -->
+    <!-- PROFILE & SETTINGS VIEW -->
     <div id="view-profile" class="view-section">
       <div class="section-head">
-        <h2 id="lblProfileTitle" class="section-title">👤 Profile & Settings</h2>
+        <h2 class="section-title">👤 Profile & Settings</h2>
       </div>
 
       <!-- Language Settings -->
@@ -825,32 +848,36 @@
         </div>
       </div>
 
-      <!-- Customer App Password Lock & Change Password -->
+      <!-- Customer App Password Lock, Recovery Email & Change Password -->
       <div class="box-card">
-        <h3 style="margin:0 0 10px; color:#065f46; font-size:1rem;">🔐 የመተግበሪያ Password (Lock & Change)</h3>
+        <h3 style="margin:0 0 10px; color:#065f46; font-size:1rem;">🔐 የመተግበሪያ Password & ኢሜል መልሶ ማግኛ</h3>
         <p id="passStatusNote" style="margin:0 0 12px; font-size:0.86rem; color:#475569;"></p>
 
         <div class="field">
-          <label id="lblOldPass" for="oldPassInput">የመጀመሪያ Password (Old Password)</label>
+          <label for="recoveryEmailInput">የመልሶ ማግኛ ኢሜል (Recovery Email)</label>
+          <input type="email" id="recoveryEmailInput" placeholder="example@gmail.com" />
+        </div>
+        <div class="field">
+          <label for="oldPassInput">የመጀመሪያ Password (Old Password)</label>
           <input type="password" id="oldPassInput" placeholder="የአሁን / የመጀመሪያ password" />
         </div>
         <div class="field">
-          <label id="lblNewPass" for="newPassInput">አዲስ Password (New Password)</label>
+          <label for="newPassInput">አዲስ Password (New Password)</label>
           <input type="password" id="newPassInput" placeholder="አዲስ password ያስገቡ" />
         </div>
 
-        <button type="button" id="saveOrChangePassBtn" class="primary-btn">Password አስቀምጥ / ቀይር</button>
+        <button type="button" id="saveOrChangePassBtn" class="primary-btn">Password & ኢሜል አስቀምጥ / ቀይር</button>
         <button type="button" id="lockAppNowBtn" class="secondary-btn">🔒 አሁኑኑ ቆልፍ (Lock App)</button>
         <button type="button" id="removePassBtn" class="danger-btn">Password አጥፋ (Remove Lock)</button>
         <div id="passFeedback" class="ok-text"></div>
       </div>
 
-      <!-- Owner Admin Access (PIN 1234 required to show product add/remove) -->
+      <!-- Owner Admin Access (PIN 1234 required) -->
       <div class="box-card">
         <h3 style="margin:0 0 8px; color:#334155; font-size:0.95rem;">⚙️ የባለቤት መቆጣጠሪያ (Owner Only)</h3>
         <div class="field">
           <label for="ownerPinInput">Owner PIN</label>
-          <input type="password" id="ownerPinInput" placeholder="PIN" />
+          <input type="password" id="ownerPinInput" placeholder="1234" />
         </div>
         <button type="button" id="unlockOwnerBtn" class="secondary-btn" style="margin-top:0;">ክፈት</button>
       </div>
@@ -899,17 +926,45 @@
     </div>
   </div>
 
-  <!-- Lock Screen Overlay -->
+  <!-- Lock Screen Overlay (Blocks App Until Password or Email Code Unlock) -->
   <div id="lockOverlay" class="lock-overlay">
     <div class="lock-card">
       <div style="font-size:2.4rem; margin-bottom:8px;">🔒</div>
       <h2 style="margin:0 0 6px; color:#065f46;">መተግበሪያው ተቆልፏል</h2>
-      <p style="margin:0 0 14px; font-size:0.88rem; color:#475569;">ለመክፈት Password ያስገቡ</p>
-      <div class="field">
-        <input type="password" id="unlockPassInput" placeholder="Password ያስገቡ" />
+      <p style="margin:0 0 14px; font-size:0.88rem; color:#475569;">ለመግባት Password ያስገቡ</p>
+
+      <div id="normalUnlockBox">
+        <div class="field">
+          <input type="password" id="unlockPassInput" placeholder="Password ያስገቡ" />
+        </div>
+        <button type="button" id="unlockPassBtn" class="primary-btn">ክፈት (Unlock)</button>
+        <div id="unlockErr" class="err-text"></div>
+        <button type="button" id="showForgotPassBtn" class="link-btn">Password ረሱ / ተሳሳቱ? በኢሜል ይክፈቱ</button>
       </div>
-      <button type="button" id="unlockPassBtn" class="primary-btn">ክፈት (Unlock)</button>
-      <div id="unlockErr" class="err-text"></div>
+
+      <div id="forgotPassBox" style="display:none; text-align:left; margin-top:10px;">
+        <p style="margin:0 0 10px; font-size:0.84rem; color:#334155;">የተቀመጠውን ኢሜል አድሬስ ያስገቡና የመልሶ ማግኛ ኮድ ይላኩ።</p>
+        <div class="field">
+          <label for="forgotEmailInput">ኢሜል አድሬስ</label>
+          <input type="email" id="forgotEmailInput" placeholder="example@gmail.com" />
+        </div>
+        <button type="button" id="sendRecoveryCodeBtn" class="secondary-btn" style="margin-top:0;">የመልሶ ማግኛ ኮድ በኢሜል ላክ</button>
+        <div id="demoCodeDisplay" class="code-box"></div>
+
+        <div class="field" style="margin-top:10px;">
+          <label for="recoveryCodeInput">የተላከውን ኮድ ያስገቡ</label>
+          <input type="text" id="recoveryCodeInput" placeholder="6-digit code" />
+        </div>
+        <div class="field">
+          <label for="resetNewPassInput">አዲስ Password ያስገቡ</label>
+          <input type="password" id="resetNewPassInput" placeholder="አዲስ Password" />
+        </div>
+        <button type="button" id="verifyAndUnlockBtn" class="primary-btn">ኮድ አረጋግጥና ክፈት</button>
+        <div id="forgotErr" class="err-text"></div>
+        <div style="text-align:center;">
+          <button type="button" id="backToNormalUnlockBtn" class="link-btn">ወደ Password መግቢያ ተመለስ</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -936,7 +991,7 @@
         </div>
         <div id="detailPrice" class="detail-price"></div>
 
-        <div id="lblBenefitsHeading" class="detail-section-label">ጥቅማቸው / Benefits</div>
+        <div class="detail-section-label">ጥቅማቸው / Benefits</div>
         <p id="detailBenefits" class="detail-body-text"></p>
       </div>
     </div>
@@ -980,10 +1035,17 @@
   <script>
     const OWNER_PIN = "1234";
     const TELEGRAM_USERNAME = "Yrgalem_market";
-    const PRODUCTS_KEY = "yirgalem_store_products_v8";
-    const ORDERS_KEY = "yirgalem_store_orders_v8";
-    const PASS_KEY = "yirgalem_user_pass_v8";
-    const LANG_KEY = "yirgalem_user_lang_v8";
+
+    // Optional EmailJS config (leave empty if using local recovery code prompt)
+    const EMAILJS_SERVICE_ID = "";
+    const EMAILJS_TEMPLATE_ID = "";
+    const EMAILJS_PUBLIC_KEY = "";
+
+    const PRODUCTS_KEY = "yirgalem_store_products_v9";
+    const ORDERS_KEY = "yirgalem_store_orders_v9";
+    const PASS_KEY = "yirgalem_user_pass_v9";
+    const EMAIL_KEY = "yirgalem_user_email_v9";
+    const LANG_KEY = "yirgalem_user_lang_v9";
 
     const translations = {
       am: {
@@ -1072,7 +1134,10 @@
     let products = loadJSON(PRODUCTS_KEY, defaultProducts);
     let orders = loadJSON(ORDERS_KEY, []);
     let savedPass = localStorage.getItem(PASS_KEY) || "";
+    let savedEmail = localStorage.getItem(EMAIL_KEY) || "";
     let currentLang = localStorage.getItem(LANG_KEY) || "am";
+    let generatedRecoveryCode = "";
+
     let currentCat = "clothes";
     let filterByCurrentCat = false;
     let favorites = {};
@@ -1137,37 +1202,48 @@
 
     function updatePassStatusNote() {
       const noteEl = document.getElementById("passStatusNote");
+      const emailField = document.getElementById("recoveryEmailInput");
+      if (savedEmail && !emailField.value) {
+        emailField.value = savedEmail;
+      }
       if (savedPass) {
-        noteEl.textContent = "ሁኔታ፡ Password ተቀምጧል። ለመቀየር የመጀመሪያ Password እና አዲስ Password ያስገቡ።";
+        noteEl.textContent = `ሁኔታ፡ Password ተቀምጧል። መተግበሪያው ሲከፈት Password ይጠይቃል።${savedEmail ? " ኢሜል፡ " + savedEmail : ""}`;
       } else {
-        noteEl.textContent = "ሁኔታ፡ እስካሁን Password አልተቀመጠም። አዲስ Password አስገብተው ያስቀምጡ።";
+        noteEl.textContent = "ሁኔታ፡ እስካሁን Password አልተቀመጠም። አዲስ Password እና ኢሜል አስገብተው ያስቀምጡ።";
       }
     }
 
     document.getElementById("saveOrChangePassBtn").addEventListener("click", () => {
+      const emailVal = document.getElementById("recoveryEmailInput").value.trim();
       const oldP = document.getElementById("oldPassInput").value.trim();
       const newP = document.getElementById("newPassInput").value.trim();
       const fbEl = document.getElementById("passFeedback");
       fbEl.style.color = "#059669";
 
-      if (!newP || newP.length < 3) {
-        fbEl.style.color = "#dc2626";
-        fbEl.textContent = "እባክዎ ቢያንስ 3 ፊደል/ቁጥር ያለው አዲስ Password ያስገቡ።";
-        return;
+      if (emailVal) {
+        savedEmail = emailVal;
+        localStorage.setItem(EMAIL_KEY, savedEmail);
       }
 
-      if (savedPass && oldP !== savedPass) {
-        fbEl.style.color = "#dc2626";
-        fbEl.textContent = "የመጀመሪያው Password ትክክል አይደለም!";
-        return;
+      if (newP) {
+        if (newP.length < 3) {
+          fbEl.style.color = "#dc2626";
+          fbEl.textContent = "እባክዎ ቢያንስ 3 ፊደል/ቁጥር ያለው አዲስ Password ያስገቡ።";
+          return;
+        }
+        if (savedPass && oldP !== savedPass) {
+          fbEl.style.color = "#dc2626";
+          fbEl.textContent = "የመጀመሪያው Password ትክክል አይደለም!";
+          return;
+        }
+        savedPass = newP;
+        localStorage.setItem(PASS_KEY, savedPass);
+        document.getElementById("oldPassInput").value = "";
+        document.getElementById("newPassInput").value = "";
       }
 
-      savedPass = newP;
-      localStorage.setItem(PASS_KEY, savedPass);
-      document.getElementById("oldPassInput").value = "";
-      document.getElementById("newPassInput").value = "";
       updatePassStatusNote();
-      fbEl.textContent = "Password በተሳካ ሁኔታ ተቀምጧል / ተቀይሯል!";
+      fbEl.textContent = "Password እና ኢሜል በተሳካ ሁኔታ ተቀምጠዋል!";
     });
 
     document.getElementById("lockAppNowBtn").addEventListener("click", () => {
@@ -1177,9 +1253,7 @@
         fbEl.textContent = "መጀመሪያ Password ያስቀምጡና ከዚያ ይቆልፉ።";
         return;
       }
-      unlockPassInputEl.value = "";
-      unlockErrEl.textContent = "";
-      lockOverlayEl.classList.add("open");
+      openLockScreen();
     });
 
     document.getElementById("removePassBtn").addEventListener("click", () => {
@@ -1198,13 +1272,105 @@
       fbEl.textContent = "Password ተወግዷል።";
     });
 
+    function openLockScreen() {
+      document.getElementById("normalUnlockBox").style.display = "block";
+      document.getElementById("forgotPassBox").style.display = "none";
+      document.getElementById("demoCodeDisplay").style.display = "none";
+      unlockPassInputEl.value = "";
+      unlockErrEl.textContent = "";
+      lockOverlayEl.classList.add("open");
+    }
+
     document.getElementById("unlockPassBtn").addEventListener("click", () => {
       if (unlockPassInputEl.value.trim() === savedPass) {
         lockOverlayEl.classList.remove("open");
         unlockErrEl.textContent = "";
       } else {
-        unlockErrEl.textContent = "የተሳሳተ Password ነው!";
+        unlockErrEl.textContent = "የተሳሳተ Password ነው! እንደገና ይሞክሩ ወይም በኢሜል ይክፈቱ።";
       }
+    });
+
+    document.getElementById("showForgotPassBtn").addEventListener("click", () => {
+      document.getElementById("normalUnlockBox").style.display = "none";
+      document.getElementById("forgotPassBox").style.display = "block";
+      document.getElementById("forgotErr").textContent = "";
+      if (savedEmail) {
+        document.getElementById("forgotEmailInput").value = savedEmail;
+      }
+    });
+
+    document.getElementById("backToNormalUnlockBtn").addEventListener("click", () => {
+      document.getElementById("forgotPassBox").style.display = "none";
+      document.getElementById("normalUnlockBox").style.display = "block";
+      unlockErrEl.textContent = "";
+    });
+
+    document.getElementById("sendRecoveryCodeBtn").addEventListener("click", async () => {
+      const enteredEmail = document.getElementById("forgotEmailInput").value.trim().toLowerCase();
+      const forgotErrEl = document.getElementById("forgotErr");
+      const codeBoxEl = document.getElementById("demoCodeDisplay");
+      forgotErrEl.textContent = "";
+      codeBoxEl.style.display = "none";
+
+      if (!enteredEmail || !enteredEmail.includes("@")) {
+        forgotErrEl.textContent = "እባክዎ ትክክለኛ ኢሜል አድሬስ ያስገቡ።";
+        return;
+      }
+
+      if (savedEmail && enteredEmail !== savedEmail.toLowerCase()) {
+        forgotErrEl.textContent = "ያስገቡት ኢሜል ከተቀመጠው ኢሜል ጋር አይመሳሰልም!";
+        return;
+      }
+
+      generatedRecoveryCode = String(Math.floor(100000 + Math.random() * 900000));
+      localStorage.setItem(EMAIL_KEY, enteredEmail);
+      savedEmail = enteredEmail;
+
+      if (EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY) {
+        try {
+          await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              service_id: EMAILJS_SERVICE_ID,
+              template_id: EMAILJS_TEMPLATE_ID,
+              user_id: EMAILJS_PUBLIC_KEY,
+              template_params: {
+                to_email: enteredEmail,
+                recovery_code: generatedRecoveryCode
+              }
+            })
+          });
+          codeBoxEl.textContent = `የማረጋገጫ ኮድ ወደ ${enteredEmail} ተልኳል።`;
+          codeBoxEl.style.display = "block";
+          return;
+        } catch (err) {}
+      }
+
+      codeBoxEl.textContent = `የመልሶ ማግኛ ኮድ (${enteredEmail}): ${generatedRecoveryCode}`;
+      codeBoxEl.style.display = "block";
+    });
+
+    document.getElementById("verifyAndUnlockBtn").addEventListener("click", () => {
+      const codeInput = document.getElementById("recoveryCodeInput").value.trim();
+      const newPassVal = document.getElementById("resetNewPassInput").value.trim();
+      const forgotErrEl = document.getElementById("forgotErr");
+
+      if (!generatedRecoveryCode || codeInput !== generatedRecoveryCode) {
+        forgotErrEl.textContent = "የተሳሳተ የመልሶ ማግኛ ኮድ ነው!";
+        return;
+      }
+
+      if (newPassVal && newPassVal.length >= 3) {
+        savedPass = newPassVal;
+        localStorage.setItem(PASS_KEY, savedPass);
+        updatePassStatusNote();
+      }
+
+      generatedRecoveryCode = "";
+      document.getElementById("recoveryCodeInput").value = "";
+      document.getElementById("resetNewPassInput").value = "";
+      lockOverlayEl.classList.remove("open");
     });
 
     function getAllItemsList() {
@@ -1699,6 +1865,11 @@
     renderSpecialOffers();
     applyLanguage();
     renderOrdersView();
+
+    // Auto-lock on app open if user has set a password
+    if (savedPass) {
+      openLockScreen();
+    }
   </script>
 </body>
 </html>
