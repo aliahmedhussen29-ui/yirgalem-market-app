@@ -14,7 +14,7 @@
       margin: 0;
       background: #f8fafc;
       color: #0f172a;
-      padding: 14px 14px 86px;
+      padding: 14px 14px 88px;
     }
     .app {
       max-width: 540px;
@@ -119,6 +119,7 @@
       padding: 10px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
       flex-shrink: 0;
+      cursor: pointer;
     }
     .offer-img-box {
       width: 100%;
@@ -130,7 +131,6 @@
       justify-content: center;
       font-size: 3rem;
       overflow: hidden;
-      cursor: zoom-in;
     }
     .offer-img-box img {
       width: 100%;
@@ -176,6 +176,7 @@
       justify-content: space-between;
       gap: 10px;
       box-shadow: 0 2px 7px rgba(0, 0, 0, 0.04);
+      cursor: pointer;
     }
     .product-left {
       display: flex;
@@ -195,7 +196,6 @@
       font-size: 1.8rem;
       overflow: hidden;
       flex-shrink: 0;
-      cursor: zoom-in;
     }
     .thumb img {
       width: 100%;
@@ -240,6 +240,151 @@
       font-weight: 800;
     }
 
+    /* Product Detail Page Modal (Like Buy Now screen) */
+    .detail-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #f8fafc;
+      z-index: 2000;
+      overflow-y: auto;
+      padding: 14px 14px 104px;
+    }
+    .detail-modal.open {
+      display: block;
+    }
+    .detail-inner {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .detail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .back-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .detail-hero {
+      width: 100%;
+      height: 270px;
+      border-radius: 18px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+      cursor: zoom-in;
+      position: relative;
+    }
+    .detail-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .detail-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .detail-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .detail-name {
+      margin: 0;
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .detail-price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #10b981;
+      margin-top: 8px;
+    }
+    .detail-desc-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin: 14px 0 6px;
+      color: #1e293b;
+    }
+    .detail-desc-text {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #475569;
+    }
+    .detail-action-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 10px 14px 14px;
+      z-index: 2100;
+      display: none;
+    }
+    .detail-action-bar.open {
+      display: block;
+    }
+    .detail-action-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .add-cart-outline-btn {
+      border: 1.5px solid #10b981;
+      background: #ffffff;
+      color: #059669;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .buy-now-solid-btn {
+      border: none;
+      background: #10b981;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     /* Panels / Views */
     .view-section {
       display: none;
@@ -280,7 +425,7 @@
       margin-bottom: 4px;
       color: #334155;
     }
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
@@ -298,18 +443,6 @@
       background: #10b981;
       color: #ffffff;
       cursor: pointer;
-    }
-    .secondary-btn {
-      width: 100%;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 11px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      background: #f8fafc;
-      color: #1e293b;
-      cursor: pointer;
-      margin-top: 8px;
     }
     .danger-btn {
       width: 100%;
@@ -381,7 +514,7 @@
       border: 1px solid #cbd5e1;
     }
 
-    /* Bottom Navigation Bar (Home / Cart / Orders / Profile) */
+    /* Bottom Navigation Bar */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -406,7 +539,6 @@
       font-weight: 700;
       color: #64748b;
       cursor: pointer;
-      position: relative;
     }
     .nav-btn.active {
       color: #059669;
@@ -429,7 +561,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(0, 0, 0, 0.94);
       z-index: 9999;
       align-items: center;
       justify-content: center;
@@ -502,7 +634,7 @@
 
       <div class="section-head">
         <h2 class="section-title">Special Offers</h2>
-        <span class="section-sub">ልዩ ቅናሽ / ምርጥ እቃዎች</span>
+        <span class="section-sub">እቃውን ይንኩ</span>
       </div>
 
       <div class="offer-strip">
@@ -511,7 +643,7 @@
 
       <div class="section-head">
         <h2 class="section-title" id="currentCatHeading">New Arrival — ልብስ</h2>
-        <span class="section-sub">ፎቶውን ይንኩ</span>
+        <span class="section-sub">Buy Now ለማየት ይንኩ</span>
       </div>
 
       <div id="productList"></div>
@@ -551,7 +683,7 @@
       </div>
     </div>
 
-    <!-- ORDERS VIEW (Shows placed orders clearly) -->
+    <!-- ORDERS VIEW -->
     <div id="view-orders" class="view-section">
       <div class="section-head">
         <h2 class="section-title">🧾 የታዘዙ እቃዎች (Orders)</h2>
@@ -587,11 +719,15 @@
         </div>
         <div class="field">
           <label for="newName">የእቃው ስም</label>
-          <input type="text" id="newName" placeholder="ለምሳሌ፡ ኳስ" />
+          <input type="text" id="newName" placeholder="ለምሳሌ፡ የቤት ጽዳት ጥቅል" />
         </div>
         <div class="field">
           <label for="newPrice">ዋጋ (ብር)</label>
-          <input type="number" id="newPrice" placeholder="ለምሳሌ፡ 1500" min="1" />
+          <input type="number" id="newPrice" placeholder="ለምሳሌ፡ 2899" min="1" />
+        </div>
+        <div class="field">
+          <label for="newDesc">መግለጫ (Description)</label>
+          <textarea id="newDesc" rows="2" placeholder="ስለ እቃው አጭር መግለጫ ይጻፉ..."></textarea>
         </div>
         <div class="field">
           <label for="newPhoto">የእቃው ፎቶ (ከስልክ ይምረጡ)</label>
@@ -608,6 +744,43 @@
         <button type="button" id="addProductBtn" class="primary-btn">እቃ ጨምር</button>
         <button type="button" id="resetProductsBtn" class="danger-btn">ወደ መጀመሪያው እቃዎች መልስ</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal (with Buy Now & Add to Cart) -->
+  <div id="detailModal" class="detail-modal" aria-hidden="true">
+    <div class="detail-inner">
+      <div class="detail-topbar">
+        <button type="button" id="closeDetailBtn" class="back-circle-btn">←</button>
+        <span class="badge-pill">የእቃ ዝርዝር</span>
+      </div>
+
+      <div id="detailHero" class="detail-hero">
+        <span class="zoom-hint">🔍 ሙሉ ለማየት ይንኩ</span>
+      </div>
+
+      <div class="detail-card">
+        <div class="detail-title-row">
+          <h2 id="detailName" class="detail-name"></h2>
+          <div class="qty-controls">
+            <button type="button" id="detailMinusBtn" class="qty-btn minus">-</button>
+            <span id="detailQtyVal" class="qty-num">1</span>
+            <button type="button" id="detailPlusBtn" class="qty-btn plus">+</button>
+          </div>
+        </div>
+        <div id="detailPrice" class="detail-price"></div>
+
+        <div class="detail-desc-title">Description</div>
+        <p id="detailDesc" class="detail-desc-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom Buy Now / Add to Cart Bar inside Detail View -->
+  <div id="detailActionBar" class="detail-action-bar">
+    <div class="detail-action-inner">
+      <button type="button" id="detailAddCartBtn" class="add-cart-outline-btn">Add to cart</button>
+      <button type="button" id="detailBuyNowBtn" class="buy-now-solid-btn">Buy Now</button>
     </div>
   </div>
 
@@ -639,8 +812,8 @@
   </div>
 
   <script>
-    const PRODUCTS_KEY = "yirgalem_store_products_v4";
-    const ORDERS_KEY = "yirgalem_store_orders_v4";
+    const PRODUCTS_KEY = "yirgalem_store_products_v5";
+    const ORDERS_KEY = "yirgalem_store_orders_v5";
 
     const catNamesAm = {
       clothes: "ልብስ",
@@ -650,19 +823,19 @@
 
     const defaultProducts = {
       clothes: [
-        { id: "c1", name: "ቲሸርት", price: 650, icon: "👕", image: "" },
-        { id: "c2", name: "ጂንስ ሱሪ", price: 1400, icon: "👖", image: "" },
-        { id: "c3", name: "ጃኬት", price: 2200, icon: "🧥", image: "" }
+        { id: "c1", name: "ቲሸርት", price: 650, icon: "👕", image: "", desc: "ምቹ እና ጥራት ያለው የዕለት ተዕለት ቲሸርት።" },
+        { id: "c2", name: "ጂንስ ሱሪ", price: 1400, icon: "👖", image: "", desc: "ጠንካራ እና ዘመናዊ ጂንስ ሱሪ።" },
+        { id: "c3", name: "ጃኬት", price: 2200, icon: "🧥", image: "", desc: "ለቀዝቃዛ ቀናት ተስማሚ ሞቃታማ ጃኬት።" }
       ],
       sports: [
-        { id: "s1", name: "የእግር ኳስ ጫማ", price: 2500, icon: "👟", image: "" },
-        { id: "s2", name: "ስፖርት ትራክ", price: 1850, icon: "🏃", image: "" },
-        { id: "s3", name: "የውሃ መያዣ (Bottle)", price: 450, icon: "🥤", image: "" }
+        { id: "s1", name: "የእግር ኳስ ጫማ", price: 2500, icon: "👟", image: "", desc: "ለሜዳ እና ለልምምድ ምቹ የስፖርት ጫማ።" },
+        { id: "s2", name: "ስፖርት ትራክ", price: 1850, icon: "🏃", image: "", desc: "ቀላል እና ላብ የሚስብ የስፖርት ትራክ።" },
+        { id: "s3", name: "የውሃ መያዣ (Bottle)", price: 450, icon: "🥤", image: "", desc: "በቀላሉ የሚያዝ የውሃ መያዣ ቦትል።" }
       ],
       cosmetics: [
-        { id: "m1", name: "የፊት ክሬም", price: 750, icon: "🧴", image: "" },
-        { id: "m2", name: "ሽቶ", price: 1200, icon: "✨", image: "" },
-        { id: "m3", name: "የከንፈር ቀለም", price: 400, icon: "💄", image: "" }
+        { id: "m1", name: "የፊት ክሬም", price: 750, icon: "🧴", image: "", desc: "ቆዳን ለስላሳ እና እርጥበት ያለው የሚያደርግ ክሬም።" },
+        { id: "m2", name: "ሽቶ", price: 1200, icon: "✨", image: "", desc: "ለረጅም ሰዓት የሚቆይ መዓዛ ያለው ሽቶ።" },
+        { id: "m3", name: "የከንፈር ቀለም", price: 400, icon: "💄", image: "", desc: "ደማቅ እና ተፈጥሯዊ እይታ ያለው የከንፈር ቀለም።" }
       ]
     };
 
@@ -689,6 +862,8 @@
     let currentCat = "clothes";
     let quantities = {};
     let selectedPhotoUrl = "";
+    let activeDetailItem = null;
+    let detailQty = 1;
 
     const productListEl = document.getElementById("productList");
     const specialOffersListEl = document.getElementById("specialOffersList");
@@ -701,6 +876,14 @@
     const ordersListContainerEl = document.getElementById("ordersListContainer");
     const ordersCountTextEl = document.getElementById("ordersCountText");
     const orderErrEl = document.getElementById("orderErr");
+
+    const detailModalEl = document.getElementById("detailModal");
+    const detailActionBarEl = document.getElementById("detailActionBar");
+    const detailHeroEl = document.getElementById("detailHero");
+    const detailNameEl = document.getElementById("detailName");
+    const detailPriceEl = document.getElementById("detailPrice");
+    const detailDescEl = document.getElementById("detailDesc");
+    const detailQtyValEl = document.getElementById("detailQtyVal");
 
     const lightboxEl = document.getElementById("lightbox");
     const lightboxCloseEl = document.getElementById("lightboxClose");
@@ -738,11 +921,66 @@
       }
     });
 
+    function openDetailModal(item) {
+      activeDetailItem = item;
+      detailQty = Math.max(1, quantities[item.id] || 1);
+      detailQtyValEl.textContent = String(detailQty);
+      detailNameEl.textContent = item.name;
+      detailPriceEl.textContent = `${Number(item.price).toLocaleString()} Br`;
+      detailDescEl.textContent = item.desc || "ጥራት ያለው የመገበያያ እቃ።";
+
+      if (item.image) {
+        detailHeroEl.innerHTML = `<img src="${item.image}" alt="${item.name}" /><span class="zoom-hint">🔍 ሙሉ ለማየት ይንኩ</span>`;
+      } else {
+        detailHeroEl.innerHTML = `<span>${item.icon || "🛍️"}</span><span class="zoom-hint">🔍 ሙሉ ለማየት ይንኩ</span>`;
+      }
+
+      detailModalEl.classList.add("open");
+      detailActionBarEl.classList.add("open");
+    }
+
+    function closeDetailModal() {
+      detailModalEl.classList.remove("open");
+      detailActionBarEl.classList.remove("open");
+      activeDetailItem = null;
+    }
+
+    document.getElementById("closeDetailBtn").addEventListener("click", closeDetailModal);
+
+    detailHeroEl.addEventListener("click", () => {
+      if (activeDetailItem) openLightbox(activeDetailItem);
+    });
+
+    document.getElementById("detailMinusBtn").addEventListener("click", () => {
+      detailQty = Math.max(1, detailQty - 1);
+      detailQtyValEl.textContent = String(detailQty);
+    });
+
+    document.getElementById("detailPlusBtn").addEventListener("click", () => {
+      detailQty += 1;
+      detailQtyValEl.textContent = String(detailQty);
+    });
+
+    document.getElementById("detailAddCartBtn").addEventListener("click", () => {
+      if (!activeDetailItem) return;
+      quantities[activeDetailItem.id] = (quantities[activeDetailItem.id] || 0) + detailQty;
+      renderProducts();
+      closeDetailModal();
+    });
+
+    document.getElementById("detailBuyNowBtn").addEventListener("click", () => {
+      if (!activeDetailItem) return;
+      quantities[activeDetailItem.id] = detailQty;
+      renderProducts();
+      closeDetailModal();
+      document.querySelector('.nav-btn[data-view="cart"]').click();
+    });
+
     function thumbMarkup(item, cls = "thumb") {
       if (item.image) {
-        return `<div class="${cls} zoom-item" data-id="${item.id}"><img src="${item.image}" alt="${item.name}" /></div>`;
+        return `<div class="${cls}"><img src="${item.image}" alt="${item.name}" /></div>`;
       }
-      return `<div class="${cls} zoom-item" data-id="${item.id}">${item.icon || "🛍️"}</div>`;
+      return `<div class="${cls}">${item.icon || "🛍️"}</div>`;
     }
 
     function renderSpecialOffers() {
@@ -755,12 +993,13 @@
       allItems.slice(0, 6).forEach((item) => {
         const card = document.createElement("div");
         card.className = "offer-card";
+        card.dataset.id = item.id;
         card.innerHTML = `
           ${thumbMarkup(item, "offer-img-box")}
           <div class="offer-name">${item.name}</div>
           <div class="offer-bottom">
-            <span class="price-now">${Number(item.price).toLocaleString()} ብር</span>
-            <button type="button" class="add-mini-btn" data-id="${item.id}">+ ጨምር</button>
+            <span class="price-now">${Number(item.price).toLocaleString()} Br</span>
+            <button type="button" class="add-mini-btn" data-id="${item.id}">Buy Now</button>
           </div>
         `;
         specialOffersListEl.appendChild(card);
@@ -776,12 +1015,13 @@
         const qty = quantities[item.id] || 0;
         const card = document.createElement("div");
         card.className = "product-card";
+        card.dataset.id = item.id;
         card.innerHTML = `
           <div class="product-left">
             ${thumbMarkup(item, "thumb")}
             <div>
               <div class="p-title">${item.name}</div>
-              <div class="p-price">${Number(item.price).toLocaleString()} ብር</div>
+              <div class="p-price">${Number(item.price).toLocaleString()} Br</div>
             </div>
           </div>
           <div class="qty-controls">
@@ -819,7 +1059,7 @@
       const entries = Object.entries(quantities).filter(([id, qty]) => qty > 0 && map[id]);
 
       if (entries.length === 0) {
-        cartItemsContainerEl.innerHTML = `<p style="color:#64748b; margin:0; font-size:0.92rem;">እስካሁን የተመረጠ እቃ የለም። ከ Home ወይም Special Offers ላይ እቃ ይጨምሩ።</p>`;
+        cartItemsContainerEl.innerHTML = `<p style="color:#64748b; margin:0; font-size:0.92rem;">እስካሁን የተመረጠ እቃ የለም። እቃውን ነክተው Buy Now ይበሉ።</p>`;
         return;
       }
 
@@ -869,22 +1109,25 @@
     }
 
     document.addEventListener("click", (e) => {
-      const zoomEl = e.target.closest(".zoom-item");
-      if (zoomEl) {
-        const item = getAllMap()[zoomEl.dataset.id];
-        if (item) openLightbox(item);
-        return;
-      }
-
-      const miniAdd = e.target.closest(".add-mini-btn");
-      if (miniAdd) {
-        changeQty(miniAdd.dataset.id, 1);
+      const miniBtn = e.target.closest(".add-mini-btn");
+      if (miniBtn) {
+        e.stopPropagation();
+        const item = getAllMap()[miniBtn.dataset.id];
+        if (item) openDetailModal(item);
         return;
       }
 
       const qtyBtn = e.target.closest(".qty-btn");
       if (qtyBtn) {
+        e.stopPropagation();
         changeQty(qtyBtn.dataset.id, qtyBtn.classList.contains("plus") ? 1 : -1);
+        return;
+      }
+
+      const card = e.target.closest(".product-card, .offer-card");
+      if (card && card.dataset.id) {
+        const item = getAllMap()[card.dataset.id];
+        if (item) openDetailModal(item);
       }
     });
 
@@ -899,6 +1142,7 @@
 
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        closeDetailModal();
         const targetView = btn.dataset.view;
         document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
@@ -1033,6 +1277,7 @@
       const cat = document.getElementById("newCat").value;
       const name = document.getElementById("newName").value.trim();
       const price = Number(document.getElementById("newPrice").value);
+      const desc = document.getElementById("newDesc").value.trim();
       const icon = document.getElementById("newIcon").value.trim() || "🛍️";
 
       if (!name || !price || price <= 0) {
@@ -1044,6 +1289,7 @@
         id: "p_" + Date.now(),
         name,
         price,
+        desc: desc || "ጥራት ያለው የመገበያያ እቃ።",
         icon,
         image: selectedPhotoUrl
       });
@@ -1051,6 +1297,7 @@
       if (saveJSON(PRODUCTS_KEY, products)) {
         document.getElementById("newName").value = "";
         document.getElementById("newPrice").value = "";
+        document.getElementById("newDesc").value = "";
         newPhotoEl.value = "";
         selectedPhotoUrl = "";
         photoPreviewBoxEl.classList.remove("show");
