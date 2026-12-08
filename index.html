@@ -47,10 +47,50 @@
       white-space: nowrap;
     }
 
+    .search-wrap {
+      padding: 10px 14px 4px;
+      background: #fff;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 38px 10px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 15px;
+      background: #f9fafb;
+      color: #111827;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: #16a34a;
+      background: #fff;
+    }
+    .clear-search-btn {
+      position: absolute;
+      right: 8px;
+      background: #e5e7eb;
+      color: #374151;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
     .categories {
       display: flex;
       gap: 8px;
-      padding: 12px 14px;
+      padding: 10px 14px 12px;
       overflow-x: auto;
       background: #fff;
       border-bottom: 1px solid #e5e7eb;
@@ -77,6 +117,15 @@
       grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
       gap: 12px;
       padding: 14px;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      color: #4b5563;
+      background: #fff;
+      border-radius: 14px;
+      font-size: 14px;
     }
     .card {
       background: #fff;
@@ -216,6 +265,19 @@
     <button type="button" onclick="openRegisterModal(true)">ቀይር</button>
   </div>
 
+  <div class="search-wrap">
+    <div class="search-box">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="ምርት ይፈልጉ (ለምሳሌ፡ ጫማ፣ ሸሚዝ፣ ክሬም)..."
+        oninput="handleSearchInput()"
+      />
+      <button type="button" id="clearSearchBtn" class="clear-search-btn" onclick="clearSearch()" title="አጥፋ">✕</button>
+    </div>
+  </div>
+
   <div class="categories" id="categoryTabs">
     <button class="cat-btn active" data-cat="all" onclick="filterCategory('all', this)">ሁሉም</button>
     <button class="cat-btn" data-cat="clothing" onclick="filterCategory('clothing', this)">አልባሳት</button>
@@ -258,7 +320,6 @@
     const TELEGRAM_BOT_USERNAME = "YOUR_TELEGRAM_BOT_USERNAME";
     const CUSTOMER_STORAGE_KEY = "yirgalem_market_customer_v1";
 
-    // የምርት ዝርዝር (ምርት መጨመር ወይም ዋጋ/ፎቶ መቀየር ከፈለጉ እዚህ ያስተካክሉ)
     const PRODUCTS = [
       { id: 1, name: "የወንድ ሸሚዝ", category: "clothing", catLabel: "አልባሳት", price: 850, emoji: "👕", img: "" },
       { id: 2, name: "የሴት ቀሚስ", category: "clothing", catLabel: "አልባሳት", price: 1200, emoji: "👗", img: "" },
@@ -269,7 +330,8 @@
     ];
 
     let activeCategory = "all";
-    const cart = {}; // { productId: qty }
+    let searchQuery = "";
+    const cart = {};
 
     function getSavedCustomer() {
       try {
@@ -317,6 +379,23 @@
       if (modal) modal.style.display = "none";
     }
 
+    function handleSearchInput() {
+      const input = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      searchQuery = (input.value || "").trim().toLowerCase();
+      clearBtn.style.display = searchQuery ? "flex" : "none";
+      renderProducts();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("searchInput");
+      input.value = "";
+      searchQuery = "";
+      document.getElementById("clearSearchBtn").style.display = "none";
+      renderProducts();
+      input.focus();
+    }
+
     function filterCategory(cat, btnEl) {
       activeCategory = cat;
       document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
@@ -337,9 +416,19 @@
 
     function renderProducts() {
       const grid = document.getElementById("productGrid");
-      const list = activeCategory === "all"
-        ? PRODUCTS
-        : PRODUCTS.filter(p => p.category === activeCategory);
+      const list = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        const matchSearch = !searchQuery ||
+          p.name.toLowerCase().includes(searchQuery) ||
+          p.catLabel.toLowerCase().includes(searchQuery) ||
+          String(p.price).includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state">"${searchQuery}" የሚል ምርት አልተገኘም። ሌላ ቃል ይሞክሩ ወይም "ሁሉም" ይጫኑ።</div>`;
+        return;
+      }
 
       grid.innerHTML = list.map(p => {
         const qty = cart[p.id] || 0;
