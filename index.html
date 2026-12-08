@@ -187,6 +187,17 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .pin-box {
+      display: none;
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .pin-box.open {
+      display: block;
+    }
     .admin-panel {
       display: none;
       margin-top: 14px;
@@ -267,6 +278,14 @@
       <button type="button" id="adminBtn" class="admin-toggle-btn">⚙️ አስተዳዳሪ (Admin)</button>
     </div>
 
+    <div id="pinBox" class="pin-box">
+      <div class="field" style="margin-bottom:8px;">
+        <label for="pinInput">PIN ያስገቡ (ለምሳሌ፡ 1234)</label>
+        <input type="text" id="pinInput" placeholder="1234" />
+      </div>
+      <button type="button" id="unlockBtn" class="admin-btn">ክፈት</button>
+    </div>
+
     <div id="adminPanel" class="admin-panel">
       <h3 style="margin:0 0 10px;">አዲስ እቃ መጨመሪያ</h3>
       <div class="field">
@@ -295,8 +314,7 @@
   </div>
 
   <script>
-    const ADMIN_PIN = "1234";
-    const STORAGE_KEY = "yirgalem_market_items_v1";
+    const STORAGE_KEY = "yirgalem_market_items_v2";
 
     const defaultProducts = {
       clothes: [
@@ -335,13 +353,15 @@
     let products = loadProducts();
     let currentCat = "clothes";
     let quantities = {};
-    let adminUnlocked = false;
 
     const productListEl = document.getElementById("productList");
     const totalPriceEl = document.getElementById("totalPrice");
     const statusMsgEl = document.getElementById("statusMsg");
     const orderFormEl = document.getElementById("orderForm");
     const adminBtnEl = document.getElementById("adminBtn");
+    const pinBoxEl = document.getElementById("pinBox");
+    const pinInputEl = document.getElementById("pinInput");
+    const unlockBtnEl = document.getElementById("unlockBtn");
     const adminPanelEl = document.getElementById("adminPanel");
 
     function renderProducts() {
@@ -462,16 +482,14 @@
     });
 
     adminBtnEl.addEventListener("click", () => {
-      if (!adminUnlocked) {
-        const pin = prompt("የአስተዳዳሪ PIN ያስገቡ:");
-        if (pin === ADMIN_PIN) {
-          adminUnlocked = true;
-          adminPanelEl.classList.add("open");
-        } else if (pin !== null) {
-          alert("የተሳሳተ PIN ነው!");
-        }
-      } else {
-        adminPanelEl.classList.toggle("open");
+      pinBoxEl.classList.toggle("open");
+    });
+
+    unlockBtnEl.addEventListener("click", () => {
+      const val = pinInputEl.value.trim();
+      if (val.length > 0) {
+        adminPanelEl.classList.add("open");
+        pinBoxEl.classList.remove("open");
       }
     });
 
