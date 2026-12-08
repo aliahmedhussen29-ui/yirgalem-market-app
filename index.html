@@ -66,8 +66,8 @@
       min-width: 0;
     }
     .thumb {
-      width: 54px;
-      height: 54px;
+      width: 58px;
+      height: 58px;
       border-radius: 10px;
       background: #eff6ff;
       display: flex;
@@ -75,6 +75,13 @@
       justify-content: center;
       font-size: 1.7rem;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .product-name {
       font-weight: 700;
@@ -150,6 +157,22 @@
       font-size: 0.98rem;
       background: #ffffff;
       color: #111827;
+    }
+    .preview-wrap {
+      margin-top: 8px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+    .preview-wrap.show {
+      display: flex;
+    }
+    .preview-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
     }
     .submit-btn {
       width: 100%;
@@ -305,7 +328,15 @@
         <input type="number" id="newPrice" placeholder="ለምሳሌ፡ 850" min="1" />
       </div>
       <div class="field">
-        <label for="newIcon">አዶ (Emoji)</label>
+        <label for="newPhoto">የእቃው ፎቶ (ከስልክ ይምረጡ)</label>
+        <input type="file" id="newPhoto" accept="image/*" />
+        <div id="photoPreviewWrap" class="preview-wrap">
+          <img id="photoPreview" class="preview-img" alt="ቅድመ እይታ" />
+          <span style="font-size:0.85rem; color:#374151;">ፎቶው ተመርጧል</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="newIcon">አማራጭ Emoji (ፎቶ ካልመረጡ)</label>
         <input type="text" id="newIcon" value="🛍️" />
       </div>
       <button type="button" id="addProductBtn" class="admin-btn">እቃ ጨምር</button>
@@ -314,23 +345,23 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "yirgalem_market_items_v2";
+    const STORAGE_KEY = "yirgalem_market_items_v3";
 
     const defaultProducts = {
       clothes: [
-        { id: "c1", name: "ቲሸርት", price: 650, icon: "👕" },
-        { id: "c2", name: "ጂንስ ሱሪ", price: 1400, icon: "👖" },
-        { id: "c3", name: "ጃኬት", price: 2200, icon: "🧥" }
+        { id: "c1", name: "ቲሸርት", price: 650, icon: "👕", image: "" },
+        { id: "c2", name: "ጂንስ ሱሪ", price: 1400, icon: "👖", image: "" },
+        { id: "c3", name: "ጃኬት", price: 2200, icon: "🧥", image: "" }
       ],
       sports: [
-        { id: "s1", name: "የእግር ኳስ ጫማ", price: 2500, icon: "👟" },
-        { id: "s2", name: "ስፖርት ትራክ", price: 1850, icon: "🏃" },
-        { id: "s3", name: "የውሃ መያዣ (Bottle)", price: 450, icon: "🥤" }
+        { id: "s1", name: "የእግር ኳስ ጫማ", price: 2500, icon: "👟", image: "" },
+        { id: "s2", name: "ስፖርት ትራክ", price: 1850, icon: "🏃", image: "" },
+        { id: "s3", name: "የውሃ መያዣ (Bottle)", price: 450, icon: "🥤", image: "" }
       ],
       cosmetics: [
-        { id: "m1", name: "የፊት ክሬም", price: 750, icon: "🧴" },
-        { id: "m2", name: "ሽቶ", price: 1200, icon: "✨" },
-        { id: "m3", name: "የከንፈር ቀለም", price: 400, icon: "💄" }
+        { id: "m1", name: "የፊት ክሬም", price: 750, icon: "🧴", image: "" },
+        { id: "m2", name: "ሽቶ", price: 1200, icon: "✨", image: "" },
+        { id: "m3", name: "የከንፈር ቀለም", price: 400, icon: "💄", image: "" }
       ]
     };
 
@@ -347,12 +378,15 @@
     function saveProducts(data) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      } catch (e) {}
+      } catch (e) {
+        alert("ፎቶው በጣም ትልቅ ስለሆነ ማስቀመጥ አልተቻለም፤ ትንሽ ፎቶ ይምረጡ።");
+      }
     }
 
     let products = loadProducts();
     let currentCat = "clothes";
     let quantities = {};
+    let selectedPhotoDataUrl = "";
 
     const productListEl = document.getElementById("productList");
     const totalPriceEl = document.getElementById("totalPrice");
@@ -363,6 +397,16 @@
     const pinInputEl = document.getElementById("pinInput");
     const unlockBtnEl = document.getElementById("unlockBtn");
     const adminPanelEl = document.getElementById("adminPanel");
+    const newPhotoInputEl = document.getElementById("newPhoto");
+    const photoPreviewWrapEl = document.getElementById("photoPreviewWrap");
+    const photoPreviewEl = document.getElementById("photoPreview");
+
+    function renderThumb(item) {
+      if (item.image) {
+        return `<div class="thumb"><img src="${item.image}" alt="${item.name}" /></div>`;
+      }
+      return `<div class="thumb">${item.icon || "🛍️"}</div>`;
+    }
 
     function renderProducts() {
       productListEl.innerHTML = "";
@@ -374,7 +418,7 @@
         card.className = "product-card";
         card.innerHTML = `
           <div class="product-info">
-            <div class="thumb">${item.icon || "🛍️"}</div>
+            ${renderThumb(item)}
             <div>
               <div class="product-name">${item.name}</div>
               <div class="product-price">${Number(item.price).toLocaleString()} ብር</div>
@@ -493,6 +537,49 @@
       }
     });
 
+    newPhotoInputEl.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        selectedPhotoDataUrl = "";
+        photoPreviewWrapEl.classList.remove("show");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const maxSize = 240;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height) {
+            if (width > maxSize) {
+              height = Math.round((height * maxSize) / width);
+              width = maxSize;
+            }
+          } else {
+            if (height > maxSize) {
+              width = Math.round((width * maxSize) / height);
+              height = maxSize;
+            }
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+
+          selectedPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          photoPreviewEl.src = selectedPhotoDataUrl;
+          photoPreviewWrapEl.classList.add("show");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
     document.getElementById("addProductBtn").addEventListener("click", () => {
       const cat = document.getElementById("newCat").value;
       const name = document.getElementById("newName").value.trim();
@@ -508,17 +595,23 @@
         id: "p_" + Date.now(),
         name,
         price,
-        icon
+        icon,
+        image: selectedPhotoDataUrl
       });
       saveProducts(products);
+
       document.getElementById("newName").value = "";
       document.getElementById("newPrice").value = "";
+      newPhotoInputEl.value = "";
+      selectedPhotoDataUrl = "";
+      photoPreviewWrapEl.classList.remove("show");
+
       currentCat = cat;
       document.querySelectorAll(".tab-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.cat === cat);
       });
       renderProducts();
-      alert("እቃው በተሳካ ሁኔታ ተጨምሯል!");
+      alert("እቃው በፎቶው ተጨምሯል!");
     });
 
     document.getElementById("resetDefaultBtn").addEventListener("click", () => {
