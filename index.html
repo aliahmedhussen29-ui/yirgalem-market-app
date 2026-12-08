@@ -76,6 +76,7 @@
       font-size: 1.7rem;
       flex-shrink: 0;
       overflow: hidden;
+      cursor: zoom-in;
     }
     .thumb img {
       width: 100%;
@@ -256,6 +257,57 @@
       cursor: pointer;
       margin-top: 10px;
     }
+
+    /* Fullscreen Photo Zoom Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-img {
+      max-width: 95vw;
+      max-height: 78vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-emoji {
+      font-size: 7rem;
+      line-height: 1;
+    }
+    .lightbox-caption {
+      margin-top: 14px;
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -344,6 +396,13 @@
     </div>
   </div>
 
+  <!-- Fullscreen Zoom Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="ዝጋ">×</button>
+    <div id="lightboxContent"></div>
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+
   <script>
     const STORAGE_KEY = "yirgalem_market_items_v3";
 
@@ -401,11 +460,39 @@
     const photoPreviewWrapEl = document.getElementById("photoPreviewWrap");
     const photoPreviewEl = document.getElementById("photoPreview");
 
+    const lightboxEl = document.getElementById("lightbox");
+    const lightboxCloseEl = document.getElementById("lightboxClose");
+    const lightboxContentEl = document.getElementById("lightboxContent");
+    const lightboxCaptionEl = document.getElementById("lightboxCaption");
+
+    function openLightbox(item) {
+      if (item.image) {
+        lightboxContentEl.innerHTML = `<img src="${item.image}" alt="${item.name}" class="lightbox-img" />`;
+      } else {
+        lightboxContentEl.innerHTML = `<div class="lightbox-emoji">${item.icon || "🛍️"}</div>`;
+      }
+      lightboxCaptionEl.textContent = `${item.name} — ${Number(item.price).toLocaleString()} ብር`;
+      lightboxEl.classList.add("open");
+      lightboxEl.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove("open");
+      lightboxEl.setAttribute("aria-hidden", "true");
+    }
+
+    lightboxCloseEl.addEventListener("click", closeLightbox);
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl || e.target.closest("#lightboxContent")) {
+        closeLightbox();
+      }
+    });
+
     function renderThumb(item) {
       if (item.image) {
-        return `<div class="thumb"><img src="${item.image}" alt="${item.name}" /></div>`;
+        return `<div class="thumb zoom-trigger" data-id="${item.id}" title="ለማስፋት ይንኩ"><img src="${item.image}" alt="${item.name}" /></div>`;
       }
-      return `<div class="thumb">${item.icon || "🛍️"}</div>`;
+      return `<div class="thumb zoom-trigger" data-id="${item.id}" title="ለማስፋት ይንኩ">${item.icon || "🛍️"}</div>`;
     }
 
     function renderProducts() {
@@ -459,6 +546,14 @@
     }
 
     productListEl.addEventListener("click", (e) => {
+      const zoomEl = e.target.closest(".zoom-trigger");
+      if (zoomEl) {
+        const map = getAllProductsMap();
+        const item = map[zoomEl.dataset.id];
+        if (item) openLightbox(item);
+        return;
+      }
+
       const btn = e.target.closest(".qty-btn");
       if (!btn) return;
       const id = btn.dataset.id;
