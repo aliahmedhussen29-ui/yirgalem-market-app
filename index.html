@@ -752,7 +752,7 @@
     </div>
   </div>
 
-  <!-- PRODUCT DETAIL MODAL (እቃውን ስትነካው የሚሰፋ + ሳይዝ መምረጫ + ትዕዛዝ) -->
+  <!-- PRODUCT DETAIL MODAL -->
   <div id="productDetailModal" class="overlay-modal">
     <div class="modal-box">
       <div class="detail-hero" id="detailHero"></div>
@@ -840,7 +840,7 @@
     const TELEGRAM_BOT_USERNAME = "Yrgalem_market";
     const STORAGE_KEY = "yirgalem_market_customer_v2";
     const INQUIRIES_KEY = "yirgalem_market_inquiries_v1";
-    const PRODUCTS_KEY = "yirgalem_market_products_v2";
+    const PRODUCTS_KEY = "yirgalem_market_products_v3";
     const ADMIN_PASS_KEY = "yirgalem_market_admin_pass_v1";
 
     const CATEGORY_META = {
@@ -854,19 +854,14 @@
 
     const PRESET_SIZES = ["S", "M", "L", "XL", "XXL", "Standard"];
 
-    // 10ሩ ማሊያዎች — ሁሉም በስፖርት (sports) ምድብ እና ዋጋቸው 1,000 ብር
-    // በ GitHub ሪፖዚቶሪህ ውስጥ የተሰቀሉትን 10 የፎቶ ፋይል ስሞች በ img: ውስጥ ያሉትን ከፋይሎቹ ጋር አመሳስል
+    // 6ቱ ማሊያዎች ብቻ (M1.jpg - M6.jpg) — ሁሉም በስፖርት (sports) ምድብ እና ዋጋቸው 1,000 ብር
     const DEFAULT_PRODUCTS = [
-      { id: 101, name: "ማሊያ 1", category: "sports", price: 1000, emoji: "⚽", offer: true, img: "IMG_88d587c7-6791-4b04-b588-bacb45.jpg" },
-      { id: 102, name: "ማሊያ 2", category: "sports", price: 1000, emoji: "⚽", offer: true, img: "IMG_148a13bd-e032-4fa5-a010-f392c2b.jpg" },
-      { id: 103, name: "ማሊያ 3", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_9e91866a-e11e-489d-b2c2-9c5aa1.jpg" },
-      { id: 104, name: "ማሊያ 4", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_24f87381-4d66-45dd-95ec-517ddc.jpg" },
-      { id: 105, name: "ማሊያ 5", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_c8a03d7f-d83a-45f7-9505-4f2deec.jpg" },
-      { id: 106, name: "ማሊያ 6", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_a3e167f7-79ac-4c60-b69a-285139f.jpg" },
-      { id: 107, name: "ማሊያ 7", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_6fd2914b-3b05-49b1-b26c-8378c0.jpg" },
-      { id: 108, name: "ማሊያ 8", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_8b9abc20-f3ab-49ec-9904-3ecda9.jpg" },
-      { id: 109, name: "ማሊያ 9", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_3266247d-7243-4dbe-befa-27f14c2.jpg" },
-      { id: 110, name: "ማሊያ 10", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_a60db5fe-c17c-47a2-9da9-2e164f3.jpg" }
+      { id: 101, name: "ማሊያ 1", category: "sports", price: 1000, emoji: "⚽", offer: true, img: "M1.jpg" },
+      { id: 102, name: "ማሊያ 2", category: "sports", price: 1000, emoji: "⚽", offer: true, img: "M2.jpg" },
+      { id: 103, name: "ማሊያ 3", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "M3.jpg" },
+      { id: 104, name: "ማሊያ 4", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "M4.jpg" },
+      { id: 105, name: "ማሊያ 5", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "M5.jpg" },
+      { id: 106, name: "ማሊያ 6", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "M6.jpg" }
     ];
 
     let selectedCategory = "all";
