@@ -545,7 +545,7 @@
         type="search"
         id="searchInput"
         class="search-input"
-        placeholder="ምርት ይፈልጉ (ቲሸርት፣ ኤሌክትሮኒክስ፣ ጌጣጌጥ፣ የቤት ዕቃ)..."
+        placeholder="ምርት ይፈልጉ (ማሊያ፣ ቲሸርት፣ ኤሌክትሮኒክስ፣ ጌጣጌጥ፣ የቤት ዕቃ)..."
         oninput="onSearchChange()"
       />
       <button type="button" id="clearSearchBtn" class="clear-btn" onclick="resetSearch()">✕</button>
@@ -662,14 +662,14 @@
       <form id="addProductForm">
         <div class="field-group">
           <label for="prodNameInput">የእቃው ስም</label>
-          <input type="text" id="prodNameInput" required placeholder="ለምሳሌ፡ ታኬታ፣ ስልክ ቻርጀር፣ የአንገት ሀብል" />
+          <input type="text" id="prodNameInput" required placeholder="ለምሳሌ፡ ማሊያ፣ ስፖርት ጫማ፣ ቀለበት" />
         </div>
 
         <div class="field-group">
           <label for="prodCatInput">ምድብ (Category)</label>
           <select id="prodCatInput">
+            <option value="sports" selected>ስፖርት</option>
             <option value="clothing">አልባሳት</option>
-            <option value="sports">ስፖርት</option>
             <option value="cosmetics">ኮስሜቲክስ</option>
             <option value="electronics">Electronics (ኤሌክትሮኒክስ)</option>
             <option value="jewelry">ጌጣጌጥ</option>
@@ -679,7 +679,7 @@
 
         <div class="field-group">
           <label for="prodPriceInput">ዋጋ (ብር)</label>
-          <input type="number" id="prodPriceInput" required min="1" placeholder="ለምሳሌ፡ 3000" />
+          <input type="number" id="prodPriceInput" required min="1" value="1000" placeholder="ለምሳሌ፡ 1000" />
         </div>
 
         <div class="field-group">
@@ -716,8 +716,8 @@
       <span>Home</span>
     </button>
     <button type="button" class="nav-btn" id="nav-cart" onclick="switchTab('cart')">
-      <span>🛒 <span>Cart</span> <span class="cart-badge" id="cartBadge">0</span></span>
-      <span>ጋሪ</span>
+      <span>🛒 <span class="cart-badge" id="cartBadge">0</span></span>
+      <span>Cart</span>
     </button>
     <button type="button" class="nav-btn" id="nav-orders" onclick="switchTab('orders')">
       <span>🧾</span>
@@ -762,7 +762,7 @@
 
       <label>ሳይዝ ይምረጡ (Size)</label>
       <div class="size-chips" id="detailSizeChips"></div>
-      <input type="text" id="detailCustomSize" placeholder="ሌላ ሳይዝ ካለ እዚህ ይጻፉ (ለምሳሌ፡ 42, XL, Standard)" />
+      <input type="text" id="detailCustomSize" placeholder="ሌላ ሳይዝ ካለ እዚህ ይጻፉ (ለምሳሌ፡ S, M, L, XL)" />
 
       <div class="qty-controls" style="margin-bottom:14px;">
         <span style="font-size:13.5px; font-weight:700;">ብዛት፦</span>
@@ -796,7 +796,7 @@
         <textarea
           id="questionText"
           required
-          placeholder="ለምሳሌ፡ ሌላ ቀለም ወይም ሳይዝ አለው ወይ? ዋጋው ድርድር አለው?"
+          placeholder="ለምሳሌ፡ ሳይዝ L አለው ወይ? ዋጋው ድርድር አለው?"
         ></textarea>
         <button type="submit" class="primary-btn">ጥያቄውን በ Telegram ላክ</button>
         <button type="button" class="secondary-btn" onclick="closeQuestionModal()">ዝጋ</button>
@@ -840,7 +840,7 @@
     const TELEGRAM_BOT_USERNAME = "Yrgalem_market";
     const STORAGE_KEY = "yirgalem_market_customer_v2";
     const INQUIRIES_KEY = "yirgalem_market_inquiries_v1";
-    const PRODUCTS_KEY = "yirgalem_market_products_v1";
+    const PRODUCTS_KEY = "yirgalem_market_products_v2";
     const ADMIN_PASS_KEY = "yirgalem_market_admin_pass_v1";
 
     const CATEGORY_META = {
@@ -852,29 +852,32 @@
       homeware: { label: "የቤት ዕቃዎች", emoji: "🏠" }
     };
 
-    const PRESET_SIZES = ["S", "M", "L", "XL", "39", "40", "41", "42", "Standard"];
+    const PRESET_SIZES = ["S", "M", "L", "XL", "XXL", "Standard"];
 
+    // 10ሩ ማሊያዎች — ሁሉም በስፖርት (sports) ምድብ እና ዋጋቸው 1,000 ብር
+    // በ GitHub ሪፖዚቶሪህ ውስጥ የተሰቀሉትን 10 የፎቶ ፋይል ስሞች በ img: ውስጥ ያሉትን ከፋይሎቹ ጋር አመሳስል
     const DEFAULT_PRODUCTS = [
-      { id: 1, name: "ቲሸርት", category: "clothing", price: 650, emoji: "👕", offer: true, img: "" },
-      { id: 2, name: "ጂንስ ሱሪ", category: "clothing", price: 1400, emoji: "👖", offer: true, img: "" },
-      { id: 3, name: "የስፖርት ኳስ", category: "sports", price: 950, emoji: "⚽", offer: false, img: "" },
-      { id: 4, name: "የስፖርት ጫማ", category: "sports", price: 1650, emoji: "👟", offer: true, img: "" },
-      { id: 5, name: "የፊት ሎሽን / ክሬም", category: "cosmetics", price: 550, emoji: "🧴", offer: false, img: "" },
-      { id: 6, name: "ሊፕስቲክ እና ኮስሜቲክስ", category: "cosmetics", price: 450, emoji: "💄", offer: false, img: "" },
-      { id: 7, name: "የጆሮ ማዳመጫ (Earphones)", category: "electronics", price: 850, emoji: "🎧", offer: true, img: "" },
-      { id: 8, name: "የአንገት ሀብል / ጌጣጌጥ", category: "jewelry", price: 750, emoji: "💍", offer: false, img: "" },
-      { id: 9, name: "የቤት ዕቃ / ቴርሞስ", category: "homeware", price: 1200, emoji: "🏠", offer: false, img: "" }
+      { id: 101, name: "ማሊያ 1", category: "sports", price: 1000, emoji: "⚽", offer: true, img: "IMG_88d587c7-6791-4b04-b588-bacb45.jpg" },
+      { id: 102, name: "ማሊያ 2", category: "sports", price: 1000, emoji: "⚽", offer: true, img: "IMG_148a13bd-e032-4fa5-a010-f392c2b.jpg" },
+      { id: 103, name: "ማሊያ 3", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_9e91866a-e11e-489d-b2c2-9c5aa1.jpg" },
+      { id: 104, name: "ማሊያ 4", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_24f87381-4d66-45dd-95ec-517ddc.jpg" },
+      { id: 105, name: "ማሊያ 5", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_c8a03d7f-d83a-45f7-9505-4f2deec.jpg" },
+      { id: 106, name: "ማሊያ 6", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_a3e167f7-79ac-4c60-b69a-285139f.jpg" },
+      { id: 107, name: "ማሊያ 7", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_6fd2914b-3b05-49b1-b26c-8378c0.jpg" },
+      { id: 108, name: "ማሊያ 8", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_8b9abc20-f3ab-49ec-9904-3ecda9.jpg" },
+      { id: 109, name: "ማሊያ 9", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_3266247d-7243-4dbe-befa-27f14c2.jpg" },
+      { id: 110, name: "ማሊያ 10", category: "sports", price: 1000, emoji: "⚽", offer: false, img: "IMG_a60db5fe-c17c-47a2-9da9-2e164f3.jpg" }
     ];
 
     let selectedCategory = "all";
     let searchTerm = "";
     let activeQuestionProduct = null;
     let activeDetailProduct = null;
-    let selectedDetailSize = "";
+    let selectedDetailSize = "M";
     let detailQty = 1;
     let adminUnlocked = false;
     let passModalMode = "login";
-    const cart = {}; // key: `${id}__${size}` -> { productId, name, price, size, qty }
+    const cart = {};
     const favorites = {};
 
     function loadProducts() {
@@ -1031,18 +1034,26 @@
       document.getElementById("registerModal").style.display = "none";
     }
 
+    function renderThumb(p, cls) {
+      const fallbackEmoji = p.emoji || (CATEGORY_META[p.category] && CATEGORY_META[p.category].emoji) || "⚽";
+      if (p.img) {
+        return `<div class="${cls}" onclick="openProductDetail(${p.id})"><img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'; this.parentElement.textContent='${fallbackEmoji}';" /></div>`;
+      }
+      return `<div class="${cls}" onclick="openProductDetail(${p.id})">${fallbackEmoji}</div>`;
+    }
+
     function openProductDetail(productId) {
       const prod = PRODUCTS.find(p => p.id === productId);
       if (!prod) return;
       activeDetailProduct = prod;
       detailQty = 1;
-      selectedDetailSize = "Standard";
+      selectedDetailSize = "M";
 
-      const fallbackEmoji = prod.emoji || (CATEGORY_META[prod.category] && CATEGORY_META[prod.category].emoji) || "🛍️";
+      const fallbackEmoji = prod.emoji || (CATEGORY_META[prod.category] && CATEGORY_META[prod.category].emoji) || "⚽";
       const catLabel = (CATEGORY_META[prod.category] && CATEGORY_META[prod.category].label) || prod.category;
 
       document.getElementById("detailHero").innerHTML = prod.img
-        ? `<img src="${prod.img}" alt="${prod.name}" />`
+        ? `<img src="${prod.img}" alt="${prod.name}" onerror="this.style.display='none'; this.parentElement.textContent='${fallbackEmoji}';" />`
         : fallbackEmoji;
       document.getElementById("detailTitle").textContent = prod.name;
       document.getElementById("detailMeta").textContent = `ምድብ፡ ${catLabel}`;
@@ -1074,7 +1085,7 @@
 
     function getChosenSize() {
       const custom = (document.getElementById("detailCustomSize").value || "").trim();
-      return custom || selectedDetailSize || "Standard";
+      return custom || selectedDetailSize || "M";
     }
 
     function changeDetailQty(delta) {
@@ -1083,7 +1094,7 @@
     }
 
     function addToCartItem(prod, qty, size) {
-      const cleanSize = size || "Standard";
+      const cleanSize = size || "M";
       const key = `${prod.id}__${cleanSize}`;
       if (!cart[key]) {
         cart[key] = {
@@ -1231,7 +1242,7 @@
     function changeQty(id, delta) {
       const prod = PRODUCTS.find(p => p.id === id);
       if (!prod) return;
-      const key = `${id}__Standard`;
+      const key = `${id}__M`;
       const current = cart[key] ? cart[key].qty : 0;
       const next = current + delta;
       if (next <= 0) {
@@ -1241,7 +1252,7 @@
           productId: prod.id,
           name: prod.name,
           price: Number(prod.price),
-          size: "Standard",
+          size: "M",
           qty: next
         };
       }
@@ -1265,12 +1276,6 @@
       let count = 0;
       for (const k in cart) count += cart[k].qty;
       document.getElementById("cartBadge").textContent = count;
-    }
-
-    function renderThumb(p, cls) {
-      const fallbackEmoji = p.emoji || (CATEGORY_META[p.category] && CATEGORY_META[p.category].emoji) || "🛍️";
-      if (p.img) return `<div class="${cls}" onclick="openProductDetail(${p.id})"><img src="${p.img}" alt="${p.name}" /></div>`;
-      return `<div class="${cls}" onclick="openProductDetail(${p.id})">${fallbackEmoji}</div>`;
     }
 
     function renderOffers() {
@@ -1304,8 +1309,10 @@
       grid.innerHTML = filtered.map(p => {
         const qty = getProductCartQty(p.id);
         const favActive = favorites[p.id] ? "active" : "";
-        const fallbackEmoji = p.emoji || (CATEGORY_META[p.category] && CATEGORY_META[p.category].emoji) || "🛍️";
-        const imgHtml = p.img ? `<img src="${p.img}" alt="${p.name}" />` : fallbackEmoji;
+        const fallbackEmoji = p.emoji || (CATEGORY_META[p.category] && CATEGORY_META[p.category].emoji) || "⚽";
+        const imgHtml = p.img
+          ? `<img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'; this.parentElement.insertAdjacentText('afterbegin', '${fallbackEmoji}');" />`
+          : fallbackEmoji;
         return `
           <div class="prod-card">
             <div>
@@ -1547,7 +1554,7 @@ ${question}`;
           imgData = await readImageFile(fileInput.files[0]);
         }
 
-        const catEmoji = (CATEGORY_META[category] && CATEGORY_META[category].emoji) || "🛍️";
+        const catEmoji = (CATEGORY_META[category] && CATEGORY_META[category].emoji) || "⚽";
         const newProd = {
           id: Date.now(),
           name,
