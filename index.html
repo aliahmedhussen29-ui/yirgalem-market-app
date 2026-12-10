@@ -937,7 +937,14 @@
       localStorage.setItem("ym_inquiries", JSON.stringify(inquiries));
     }
 
+    function copyToClipboardSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+    }
+
     function openTelegramLink(username, text) {
+      copyToClipboardSafe(text);
       const url = "https://t.me/" + username + "?text=" + encodeURIComponent(text);
       window.location.href = url;
     }
@@ -1382,17 +1389,17 @@
       isSendingSurprise = true;
 
       try {
-        const recipient = (prompt("ለማን ነው? (ለምሳሌ፡ ፍቅረኛ፣ ባል፣ ሚስት፣ ጓደኛ)", "") || "").trim();
-        const schedule = (prompt("የሚደርስበት ቀን እና ሰዓት?", "") || "").trim();
-        const note = (prompt("የሰርፕራይዝ መልዕክት ወይም ማስታወሻ?", "") || "").trim();
+        const recipient = (prompt("ለማን ነው? (ለምሳሌ፡ ፍቅረኛ፣ ባል፣ ሚስት፣ ጓደኛ)", "") || "").trim() || "አልተጠቀሰም";
+        const schedule = (prompt("የሚደርስበት ቀን እና ሰዓት?", "") || "").trim() || "አልተጠቀሰም";
+        const note = (prompt("የሰርፕራይዝ መልዕክት ወይም ማስታወሻ?", "") || "").trim() || "የለም";
 
         const parts = [
           "የርጋለም ሰርፕራይዝ ዴሊቨሪ ትዕዛዝ",
-          "ፓኬጅ: " + packageSummary
+          "ፓኬጅ: " + packageSummary,
+          "ለማን: " + recipient,
+          "ቀን/ሰዓት: " + schedule,
+          "መልዕክት: " + note
         ];
-        if (recipient) parts.push("ለማን: " + recipient);
-        if (schedule) parts.push("ቀን/ሰዓት: " + schedule);
-        if (note) parts.push("መልዕክት: " + note);
 
         openTelegramLink(SURPRISE_TELEGRAM_USERNAME, parts.join(" | "));
       } finally {
