@@ -377,6 +377,18 @@
       color: #fff;
     }
     .qty-count { font-size: 14px; font-weight: 800; }
+    .direct-order-btn {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 9px;
+      border: none;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
     .ask-btn {
       width: 100%;
       padding: 7px 8px;
@@ -889,6 +901,7 @@
         <button type="button" class="size-chip" onclick="selectSize(this, 'L')">L</button>
         <button type="button" class="size-chip" onclick="selectSize(this, 'XL')">XL</button>
       </div>
+      <button type="button" class="primary-btn" id="detailDirectOrderBtn" style="margin-bottom:8px;">አሁኑኑ እዘዝ (ለዚያው እቃ ብቻ)</button>
       <button type="button" class="primary-btn" id="detailAddCartBtn">ወደ ቅርጫት ጨምር</button>
       <button type="button" class="secondary-btn" onclick="closeDetailModal()">ተመለስ</button>
     </div>
@@ -1049,6 +1062,31 @@
       return parts;
     }
 
+    function orderSingleItemNow(productId, size = "M") {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+
+      const qty = Math.max(1, getCartQty(productId));
+      const unitPrice = Number(prod.price);
+      const lineTotal = unitPrice * qty;
+      const photoUrl = getProductPhotoUrl(prod.id);
+
+      const lines = [
+        "ቀጥታ የእቃ ትዕዛዝ (አንድ እቃ)",
+        `${prod.name} | ሳይዝ: ${size} | ብዛት: ${qty} | ዋጋ: ${lineTotal.toLocaleString()} Br`
+      ];
+      if (photoUrl) {
+        lines.push(`ፎቶ: ${photoUrl}`);
+      }
+
+      const custParts = getCustomerSummaryParts();
+      if (custParts.length > 0) {
+        lines.push(custParts.join(" | "));
+      }
+
+      openTelegramLink(TELEGRAM_USERNAME, lines.join("\n"));
+    }
+
     function openSellRequestModal() {
       document.getElementById("sellItemName").value = "";
       document.getElementById("sellItemPrice").value = "";
@@ -1202,7 +1240,7 @@
           <div class="offer-title" onclick="openDetailModal(${p.id})">${p.name}</div>
           <div class="offer-bottom">
             <span class="price-text">${Number(p.price).toLocaleString()} Br</span>
-            <button type="button" class="buy-now-btn" onclick="quickAdd(${p.id})">ጨምር</button>
+            <button type="button" class="buy-now-btn" onclick="orderSingleItemNow(${p.id}, 'M')">እዘዝ</button>
           </div>
         </div>
       `).join("");
@@ -1249,6 +1287,7 @@
               <span class="qty-count">${qty}</span>
               <button type="button" class="qty-btn add" onclick="changeQty(${p.id}, 1)">+</button>
             </div>
+            <button type="button" class="direct-order-btn" onclick="orderSingleItemNow(${p.id}, 'M')">አሁኑኑ እዘዝ</button>
             <button type="button" class="ask-btn" onclick="openQuestionModal(${p.id})">ስለ እቃው ጠይቅ</button>
           </div>
         `;
@@ -1312,11 +1351,6 @@
       saveCart();
       renderProductsGrid();
       renderCartView();
-    }
-
-    function quickAdd(productId) {
-      changeQty(productId, 1, "M");
-      switchTab("cart");
     }
 
     function updateCartBadge() {
@@ -1393,6 +1427,9 @@
       document.getElementById("detailHero").innerHTML = renderMediaContent(prod, meta.emoji);
       document.getElementById("detailTitle").textContent = prod.name;
       document.getElementById("detailPrice").textContent = `${Number(prod.price).toLocaleString()} Br`;
+      document.getElementById("detailDirectOrderBtn").onclick = function () {
+        orderSingleItemNow(detailProductId, selectedSize);
+      };
       document.getElementById("detailAddCartBtn").onclick = function () {
         changeQty(detailProductId, 1, selectedSize);
         closeDetailModal();
