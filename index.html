@@ -771,6 +771,14 @@
           </div>
           <div class="cat-name">ሰርፕራይዝ ዴሊቨሪ</div>
         </div>
+        <div class="cat-card" id="cat-sell-item" onclick="openSellRequestModal()">
+          <div class="cat-icon">🏷️</div>
+          <div class="cat-name">እቃ ሽጥ</div>
+        </div>
+        <div class="cat-card" id="cat-request-item" onclick="openMissingItemModal()">
+          <div class="cat-icon">📩</div>
+          <div class="cat-name">የሌለ እቃ እዘዝ</div>
+        </div>
       </div>
     </section>
 
@@ -921,6 +929,34 @@
         <button type="submit" class="primary-btn">አስቀምጥ</button>
         <button type="button" class="secondary-btn" onclick="closeRegisterModal()">ዝጋ</button>
       </form>
+    </div>
+  </div>
+
+  <!-- SELL REQUEST MODAL (እቃ ሽጥ) -->
+  <div class="overlay-modal" id="sellRequestModal">
+    <div class="modal-box">
+      <h3>🏷️ እቃ ሽጥ / ለማስለጠፍ ያመልክቱ</h3>
+      <p>የሚሸጡትን እቃ ስም፣ የሚፈልጉትን ዋጋ እና ዝርዝር ይጻፉ፤ በቀጥታ በ Telegram ይላካል።</p>
+      <label for="sellItemName">የእቃው ስም</label>
+      <input type="text" id="sellItemName" placeholder="ለምሳሌ፡ የእጅ ስራ ቦርሳ፣ ቀሚስ፣ ጫማ..." />
+      <label for="sellItemPrice">የሚፈልጉት ዋጋ (Br)</label>
+      <input type="text" id="sellItemPrice" placeholder="ለምሳሌ፡ 1,500 Br" />
+      <label for="sellItemNote">ተጨማሪ ዝርዝር / ሁኔታ</label>
+      <textarea id="sellItemNote" placeholder="የእቃውን ሁኔታ፣ ብዛት ወይም ሌላ ማብራሪያ ይጻፉ..."></textarea>
+      <button type="button" class="primary-btn" onclick="submitSellRequest()">በ Telegram ላክ</button>
+      <button type="button" class="secondary-btn" onclick="closeSellRequestModal()">ሰርዝ</button>
+    </div>
+  </div>
+
+  <!-- MISSING ITEM REQUEST MODAL (የሌለ እቃ እዘዝ) -->
+  <div class="overlay-modal" id="missingItemModal">
+    <div class="modal-box">
+      <h3>📩 የሌለ እቃ እዘዝ</h3>
+      <p>በአፕሊኬሽኑ ውስጥ ያላገኙትን ወይም እንዲመጣልዎ የሚፈልጉትን እቃ ይጻፉና ከእኛ ጋር በቀጥታ ያውሩ።</p>
+      <label for="missingItemText">የሚፈልጉት እቃ ዝርዝር</label>
+      <textarea id="missingItemText" placeholder="ለምሳሌ፡ ይህን ዓይነት ጫማ ወይም እቃ እንዲመጣልኝ እፈልጋለሁ..."></textarea>
+      <button type="button" class="primary-btn" onclick="submitMissingItemRequest()">በ Telegram አውራ / ላክ</button>
+      <button type="button" class="secondary-btn" onclick="closeMissingItemModal()">ሰርዝ</button>
     </div>
   </div>
 
@@ -1099,6 +1135,73 @@
       if (customer.kebele) parts.push("ቀበሌ: " + customer.kebele);
       if (customer.country) parts.push("አገር/ከተማ: " + customer.country);
       return parts;
+    }
+
+    function openSellRequestModal() {
+      document.getElementById("sellItemName").value = "";
+      document.getElementById("sellItemPrice").value = "";
+      document.getElementById("sellItemNote").value = "";
+      document.getElementById("sellRequestModal").style.display = "flex";
+    }
+
+    function closeSellRequestModal() {
+      document.getElementById("sellRequestModal").style.display = "none";
+    }
+
+    function submitSellRequest() {
+      const itemName = document.getElementById("sellItemName").value.trim();
+      const itemPrice = document.getElementById("sellItemPrice").value.trim();
+      const itemNote = document.getElementById("sellItemNote").value.trim();
+
+      if (!itemName && !itemPrice && !itemNote) {
+        alert("እባክዎ የሚሸጡትን እቃ ስም ወይም ዋጋ ይጻፉ።");
+        return;
+      }
+
+      const lines = [
+        "የእቃ ሽያጭ ጥያቄ (እቃ ሽጥ)",
+        "የእቃው ስም: " + (itemName || "አልተጠቀሰም"),
+        "የሚፈለግ ዋጋ: " + (itemPrice || "አልተጠቀሰም"),
+        "ዝርዝር: " + (itemNote || "የለም")
+      ];
+
+      const custParts = getCustomerSummaryParts();
+      if (custParts.length > 0) {
+        lines.push(custParts.join(" | "));
+      }
+
+      closeSellRequestModal();
+      openTelegramLink(TELEGRAM_USERNAME, lines.join("\n"));
+    }
+
+    function openMissingItemModal() {
+      document.getElementById("missingItemText").value = "";
+      document.getElementById("missingItemModal").style.display = "flex";
+    }
+
+    function closeMissingItemModal() {
+      document.getElementById("missingItemModal").style.display = "none";
+    }
+
+    function submitMissingItemRequest() {
+      const reqText = document.getElementById("missingItemText").value.trim();
+      if (!reqText) {
+        alert("እባክዎ የሚፈልጉትን እቃ ዝርዝር ይጻፉ።");
+        return;
+      }
+
+      const lines = [
+        "የሌለ እቃ ማዘዣ / ጥያቄ (የሌለ እቃ እዘዝ)",
+        "የሚፈለግ እቃ: " + reqText
+      ];
+
+      const custParts = getCustomerSummaryParts();
+      if (custParts.length > 0) {
+        lines.push(custParts.join(" | "));
+      }
+
+      closeMissingItemModal();
+      openTelegramLink(TELEGRAM_USERNAME, lines.join("\n"));
     }
 
     function renderCustomerInfo() {
