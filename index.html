@@ -233,7 +233,7 @@
       min-height: 60px;
     }
     .offer-card {
-      min-width: 175px;
+      min-width: 180px;
       background: #fff;
       border-radius: 14px;
       padding: 10px;
@@ -244,8 +244,8 @@
     }
     .offer-thumb {
       position: relative;
-      height: 105px;
-      background: #f1f5f9;
+      height: 125px;
+      background: #f8fafc;
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -255,10 +255,11 @@
       overflow: hidden;
       cursor: pointer;
     }
-    .offer-thumb img, .prod-thumb img, .detail-hero img {
+    .offer-thumb img, .prod-thumb img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #ffffff;
     }
     .offer-title {
       font-size: 14px;
@@ -316,8 +317,9 @@
     }
     .prod-thumb {
       position: relative;
-      height: 120px;
-      background: #ecfdf5;
+      height: 145px;
+      background: #ffffff;
+      border: 1px solid #f1f5f9;
       border-radius: 12px;
       display: flex;
       align-items: center;
@@ -458,14 +460,14 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
     .size-chip {
-      padding: 7px 12px;
+      padding: 9px 14px;
       border-radius: 10px;
       border: 1.5px solid #cbd5e1;
       background: #f8fafc;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -532,9 +534,65 @@
       max-height: 90vh;
       overflow-y: auto;
     }
+
+    /* FULL SCREEN PRODUCT DETAIL OVERLAY */
+    .fullscreen-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #ffffff;
+      z-index: 9999;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .fullscreen-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .fullscreen-body {
+      padding: 16px;
+      max-width: 600px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+    .detail-hero {
+      width: 100%;
+      min-height: 280px;
+      max-height: 55vh;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      padding: 8px;
+    }
+    .detail-hero img {
+      max-width: 100%;
+      max-height: 52vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
     .modal-box h3 { margin: 0 0 6px; font-size: 19px; }
     .modal-box p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
-    .modal-box label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .modal-box label, .fullscreen-body label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
     .modal-box input, .modal-box textarea {
       width: 100%;
       padding: 10px 12px;
@@ -548,17 +606,7 @@
       min-height: 92px;
       resize: vertical;
     }
-    .detail-hero {
-      height: 180px;
-      border-radius: 14px;
-      background: #ecfdf5;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 64px;
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
+
     .inq-item, .admin-prod-row {
       padding: 10px;
       border: 1px solid var(--border);
@@ -703,7 +751,7 @@
       <img src="A10.jpg" alt="ይርጋለም ሰርፕራይዝ ዴሊቨሪ" class="surprise-logo-banner" />
       <h2 class="section-title" style="justify-content:center; margin-bottom:6px;">🎁 ይርጋለም ሰርፕራይዝ ዴሊቨሪ</h2>
       <p style="margin:0; font-size:13px; color:var(--muted);">
-        የሚፈልጉትን የሰርፕራይዝ ፓኬጅ ከ1 እስከ 5 በጽሁፍ ይምረጡና በቀጥታ በ Telegram ትዕዛዝ ይላኩ።
+        የሚፈልጉትን የሰርፕራይዝ ፓኬጅ ከ1 እስከ 5 በጽሁፍ ይምረጡና ከተመዘገበው መረጃዎ ጋር በቀጥታ በ Telegram ትዕዛዝ ይላኩ።
       </p>
     </div>
     <div id="surprisePackagesList"></div>
@@ -737,7 +785,7 @@
     <div class="box-card">
       <h2 class="section-title" style="margin-bottom: 8px;">ትዕዛዞች (Orders)</h2>
       <p style="margin:0; font-size:13.5px; color:var(--muted);">
-        ትዕዛዝ ሲልኩ የተመዘገበው <strong>ስምዎ</strong>፣ <strong>ስልክ ቁጥርዎ</strong>፣ <strong>ቀበሌዎ</strong> እና <strong>አገር/ከተማዎ</strong> ከተመረጠው <strong>ሳይዝ</strong> ጋር በ Telegram ይላካል።
+        ትዕዛዝ ሲልኩ የተመዘገበው <strong>ስምዎ</strong>፣ <strong>ስልክ ቁጥርዎ</strong>፣ <strong>ቀበሌዎ</strong> እና <strong>አገር/ከተማዎ</strong> ከተመረጠው <strong>ሳይዝ</strong> ወይም <strong>የሰርፕራይዝ ፓኬጅ</strong> ጋር በ Telegram ይላካል።
       </p>
     </div>
   </div>
@@ -827,12 +875,17 @@
     </div>
   </div>
 
-  <!-- PRODUCT DETAIL MODAL -->
-  <div class="overlay-modal" id="detailModal">
-    <div class="modal-box">
+  <!-- FULL SCREEN PRODUCT DETAIL VIEW -->
+  <div class="fullscreen-modal" id="detailModal">
+    <div class="fullscreen-header">
+      <button type="button" class="home-pill" onclick="closeDetailModal()">← ተመለስ</button>
+      <strong style="font-size:15px;">የምርት ዝርዝር</strong>
+      <span style="width:52px;"></span>
+    </div>
+    <div class="fullscreen-body">
       <div class="detail-hero" id="detailHero"></div>
-      <h3 id="detailTitle"></h3>
-      <div class="prod-price" id="detailPrice" style="font-size:16px; margin-bottom:10px;"></div>
+      <h2 id="detailTitle" style="margin:0 0 6px; font-size:21px; font-weight:800;"></h2>
+      <div class="prod-price" id="detailPrice" style="font-size:18px; margin-bottom:14px;"></div>
       <label>ሳይዝ ይምረጡ (Size)</label>
       <div class="size-chips" id="detailSizes">
         <button type="button" class="size-chip" onclick="selectSize(this, 'S')">S</button>
@@ -841,7 +894,7 @@
         <button type="button" class="size-chip" onclick="selectSize(this, 'XL')">XL</button>
       </div>
       <button type="button" class="primary-btn" id="detailAddCartBtn">ወደ ቅርጫት ጨምር</button>
-      <button type="button" class="secondary-btn" onclick="closeDetailModal()">ዝጋ</button>
+      <button type="button" class="secondary-btn" onclick="closeDetailModal()">ተመለስ</button>
     </div>
   </div>
 
@@ -947,6 +1000,15 @@
       copyToClipboardSafe(text);
       const url = "https://t.me/" + username + "?text=" + encodeURIComponent(text);
       window.location.href = url;
+    }
+
+    function getCustomerSummaryParts() {
+      if (!customer || !customer.name) return [];
+      const parts = ["ስም: " + customer.name];
+      if (customer.phone) parts.push("ስልክ: " + customer.phone);
+      if (customer.kebele) parts.push("ቀበሌ: " + customer.kebele);
+      if (customer.country) parts.push("አገር/ከተማ: " + customer.country);
+      return parts;
     }
 
     function renderCustomerInfo() {
@@ -1125,7 +1187,7 @@
     function changeQty(productId, delta, size = "M") {
       const prod = PRODUCTS.find(p => p.id === productId);
       if (!prod) return;
-      const idx = cart.findIndex(c => c.id === productId);
+      const idx = cart.findIndex(c => c.id === productId && (c.size || "M") === size);
       if (idx > -1) {
         cart[idx].qty += delta;
         if (cart[idx].qty <= 0) cart.splice(idx, 1);
@@ -1162,7 +1224,7 @@
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); font-size:13.5px;">
             <div>
-              <strong>${item.name}</strong> (${item.size || "M"}) × ${item.qty}
+              <strong>${item.name}</strong> (ሳይዝ: ${item.size || "M"}) × ${item.qty}
             </div>
             <strong>${lineTotal.toLocaleString()} Br</strong>
           </div>
@@ -1180,19 +1242,19 @@
         alert("እባክዎ መጀመሪያ እቃ ይምረጡ።");
         return;
       }
-      const lines = ["የይርጋለም ማርኬት ትዕዛዝ"];
+      const parts = ["የይርጋለም ማርኬት ትዕዛዝ"];
       let total = 0;
       cart.forEach(item => {
         const lineTotal = item.price * item.qty;
         total += lineTotal;
-        lines.push(`${item.name} [Size: ${item.size || "M"}] x ${item.qty} = ${lineTotal.toLocaleString()} Br`);
+        parts.push(`${item.name} | ሳይዝ: ${item.size || "M"} | ብዛት: ${item.qty} | ዋጋ: ${lineTotal.toLocaleString()} Br`);
       });
-      lines.push(`ጠቅላላ ድምር: ${total.toLocaleString()} Br`);
-      if (customer && customer.name) {
-        lines.push(`ደንበኛ: ${customer.name} (${customer.phone})`);
-        lines.push(`አድራሻ: ${customer.kebele}, ${customer.country}`);
+      parts.push(`ጠቅላላ ድምር: ${total.toLocaleString()} Br`);
+      const custParts = getCustomerSummaryParts();
+      if (custParts.length > 0) {
+        parts.push(custParts.join(" | "));
       }
-      openTelegramLink(TELEGRAM_USERNAME, lines.join(" | "));
+      openTelegramLink(TELEGRAM_USERNAME, parts.join(" | "));
     }
 
     function openDetailModal(productId) {
@@ -1250,9 +1312,15 @@
       });
       saveInquiries();
       renderInquiries();
-      const text = `ጥያቄ ስለ ምርት | ምርት: ${questionProduct.name} | ጥያቄ: ${qText}`;
+      const parts = [
+        "ጥያቄ ስለ ምርት",
+        "ምርት: " + questionProduct.name,
+        "ጥያቄ: " + qText
+      ];
+      const custParts = getCustomerSummaryParts();
+      if (custParts.length > 0) parts.push(custParts.join(" | "));
       closeQuestionModal();
-      openTelegramLink(TELEGRAM_USERNAME, text);
+      openTelegramLink(TELEGRAM_USERNAME, parts.join(" | "));
     }
 
     function renderInquiries() {
@@ -1400,6 +1468,11 @@
           "ቀን/ሰዓት: " + schedule,
           "መልዕክት: " + note
         ];
+
+        const custParts = getCustomerSummaryParts();
+        if (custParts.length > 0) {
+          parts.push(custParts.join(" | "));
+        }
 
         openTelegramLink(SURPRISE_TELEGRAM_USERNAME, parts.join(" | "));
       } finally {
