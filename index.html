@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>ይርጋለም ማርኬት</title>
   <meta name="theme-color" content="#16a34a" />
   <link rel="manifest" href="manifest.json" />
@@ -18,7 +21,6 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --danger: #dc2626;
       --new-badge: #ea580c;
     }
 
@@ -419,43 +421,6 @@
       cursor: pointer;
       margin-top: 8px;
     }
-    .danger-btn {
-      background: #fee2e2;
-      color: var(--danger);
-      border: 1px solid #fecaca;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .admin-btn {
-      width: 100%;
-      padding: 11px;
-      background: #0f172a;
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-    .field-group { margin-bottom: 12px; }
-    .field-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
-    .field-group input, .field-group select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 14px;
-      background: #fff;
-    }
 
     .size-chips {
       display: flex;
@@ -656,7 +621,7 @@
       resize: vertical;
     }
 
-    .inq-item, .admin-prod-row {
+    .inq-item {
       padding: 10px;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -855,60 +820,6 @@
       <button type="button" class="primary-btn" onclick="openRegisterModal(true)">
         ስም / ስልክ / ቀበሌ / አገር ያስተካክሉ
       </button>
-      <button type="button" class="admin-btn" onclick="openAdminGate()">
-        🔐 አድሚን / እቃ ጨምር
-      </button>
-    </div>
-  </div>
-
-  <!-- ADMIN PANEL VIEW -->
-  <div id="adminView" class="view-panel">
-    <div class="box-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
-        <h2 class="section-title" style="margin:0;">🛠️ አድሚን — እቃ ጨምር</h2>
-        <button type="button" class="secondary-btn" style="width:auto; margin:0; padding:6px 10px;" onclick="lockAdmin()">ውጣ</button>
-      </div>
-
-      <form id="addProductForm">
-        <div class="field-group">
-          <label for="prodNameInput">የእቃው ስም</label>
-          <input type="text" id="prodNameInput" required placeholder="ለምሳሌ፡ ማሊያ፣ ስፖርት ጫማ፣ ቀለበት" />
-        </div>
-
-        <div class="field-group">
-          <label for="prodCatInput">ምድብ (Category)</label>
-          <select id="prodCatInput">
-            <option value="sports" selected>ስፖርት</option>
-            <option value="clothing">አልባሳት</option>
-            <option value="cosmetics">ኮስሜቲክስ</option>
-            <option value="electronics">Electronics (ኤሌክትሮኒክስ)</option>
-            <option value="jewelry">ጌጣጌጥ</option>
-            <option value="homeware">የቤት ዕቃዎች</option>
-          </select>
-        </div>
-
-        <div class="field-group">
-          <label for="prodPriceInput">ዋጋ (Br)</label>
-          <input type="number" id="prodPriceInput" required min="1" placeholder="1200" />
-        </div>
-
-        <div class="field-group">
-          <label for="prodOfferInput">ልዩ ቅናሽ / Offer (አማራጭ)</label>
-          <input type="text" id="prodOfferInput" placeholder="ለምሳሌ፡ 10% ቅናሽ" />
-        </div>
-
-        <div class="field-group">
-          <label for="prodImgInput">ፎቶ (አማራጭ)</label>
-          <input type="file" id="prodImgInput" accept="image/*" />
-        </div>
-
-        <button type="submit" class="primary-btn">እቃ ጨምር</button>
-      </form>
-    </div>
-
-    <div class="box-card">
-      <h3 style="margin:0 0 10px; font-size:15px;">የተመዘገቡ እቃዎች</h3>
-      <div id="adminProductsList"></div>
     </div>
   </div>
 
@@ -1030,7 +941,6 @@
     const TELEGRAM_USERNAME = "Yrgalem_market";
     // ወደፊት የሰርፕራይዝ ዴሊቨሪ ልጆቹ ዩዘር ሲገኝ እዚህ ብቻ እንቀይረዋለን
     const SURPRISE_TELEGRAM_USERNAME = "Yrgalem_market";
-    const ADMIN_PASSCODE = "2026";
 
     const CATEGORY_META = {
       clothing: { label: "አልባሳት", emoji: "👕" },
@@ -1049,7 +959,8 @@
       { num: "5", title: "ልዩ ሰርፕራይዝ ፓኬጅ", details: "የራስ ምርጫ / ልዩ ጥያቄ + የሰርፕራይዝ መልዕክት" }
     ];
 
-    const DEFAULT_PRODUCTS = [
+    // አዳዲስ እቃዎችን እዚህ ዝርዝር ውስጥ ስትጨምር ደንበኞች ዳታ አብርተው ወደ አፑ ሲገቡ ወዲያው ይመጣላቸዋል
+    const PRODUCTS = [
       { id: 1, name: "ማሊያ 1 — Home Kit", category: "sports", price: 1200, emoji: "👕", offer: "10% ቅናሽ", isNew: true, img: "M1.jpg" },
       { id: 2, name: "ማሊያ 2 — Away Kit", category: "sports", price: 1200, emoji: "👕", offer: "", isNew: true, img: "M2.jpg" },
       { id: 3, name: "ማሊያ 3 — Third Kit", category: "sports", price: 1250, emoji: "👕", offer: "ልዩ አቅርቦት", isNew: true, img: "M3.jpg" },
@@ -1058,7 +969,9 @@
       { id: 6, name: "ማሊያ 6 — Special Edition", category: "sports", price: 1300, emoji: "👕", offer: "", isNew: false, img: "M6.jpg" }
     ];
 
-    let PRODUCTS = JSON.parse(localStorage.getItem("ym_products") || "null") || DEFAULT_PRODUCTS;
+    // የቆየውን የምርት ካሽ ከስልኩ ላይ እናጸዳለን
+    localStorage.removeItem("ym_products");
+
     let cart = JSON.parse(localStorage.getItem("ym_cart") || "[]");
     let favorites = JSON.parse(localStorage.getItem("ym_favs") || "[]");
     let inquiries = JSON.parse(localStorage.getItem("ym_inquiries") || "[]");
@@ -1070,10 +983,6 @@
     let selectedSize = "M";
     let questionProduct = null;
     let isSendingSurprise = false;
-
-    function saveProducts() {
-      localStorage.setItem("ym_products", JSON.stringify(PRODUCTS));
-    }
 
     function saveCart() {
       localStorage.setItem("ym_cart", JSON.stringify(cart));
@@ -1575,84 +1484,6 @@
       `).join("");
     }
 
-    function openAdminGate() {
-      const pass = prompt("የአድሚን ኮድ ያስገቡ:");
-      if (pass === ADMIN_PASSCODE) {
-        switchTab("admin");
-      } else if (pass !== null) {
-        alert("የተሳሳተ የአድሚን ኮድ ነው።");
-      }
-    }
-
-    function lockAdmin() {
-      switchTab("profile");
-    }
-
-    function renderAdminProductsList() {
-      const list = document.getElementById("adminProductsList");
-      list.innerHTML = PRODUCTS.map(p => `
-        <div class="admin-prod-row">
-          <div>
-            <strong>${p.name}</strong><br/>
-            <small style="color:var(--muted);">${Number(p.price).toLocaleString()} Br • ${CATEGORY_META[p.category]?.label || p.category}</small>
-          </div>
-          <button type="button" class="danger-btn" onclick="deleteProduct(${p.id})">አጥፋ</button>
-        </div>
-      `).join("");
-    }
-
-    function deleteProduct(id) {
-      PRODUCTS = PRODUCTS.filter(p => p.id !== id);
-      seenProducts = seenProducts.filter(x => x !== id);
-      saveProducts();
-      saveSeenProducts();
-      updateNewBanner();
-      renderOffers();
-      renderProductsGrid();
-      renderAdminProductsList();
-    }
-
-    document.getElementById("addProductForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const name = document.getElementById("prodNameInput").value.trim();
-      const category = document.getElementById("prodCatInput").value;
-      const price = Number(document.getElementById("prodPriceInput").value);
-      const offer = document.getElementById("prodOfferInput").value.trim();
-      const fileInput = document.getElementById("prodImgInput");
-
-      const finishAdd = (imgData) => {
-        const catEmoji = CATEGORY_META[category]?.emoji || "🛍️";
-        const newProd = {
-          id: Date.now(),
-          name,
-          category,
-          price,
-          emoji: catEmoji,
-          offer,
-          isNew: true,
-          img: imgData || ""
-        };
-        PRODUCTS.unshift(newProd);
-        saveProducts();
-        updateNewBanner();
-        renderOffers();
-        renderProductsGrid();
-        renderAdminProductsList();
-        document.getElementById("addProductForm").reset();
-        alert(`"${name}" ተጨምሯል።`);
-      };
-
-      if (fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          finishAdd(ev.target.result);
-        };
-        reader.readAsDataURL(fileInput.files[0]);
-      } else {
-        finishAdd("");
-      }
-    });
-
     function renderSurprisePackages() {
       const list = document.getElementById("surprisePackagesList");
       if (!list) return;
@@ -1736,7 +1567,6 @@
       if (tabName === "cart") renderCartView();
       if (tabName === "orders") renderInquiries();
       if (tabName === "profile") renderCustomerInfo();
-      if (tabName === "admin") renderAdminProductsList();
     }
 
     renderCustomerInfo();
@@ -1750,9 +1580,31 @@
       openRegisterModal(true);
     }
 
+    // የቆየ Service Worker ካሽ እንዳይይዝ እና በቀጥታ ከኢንተርኔት አዲሱን ገጽ እንዲያነብ ማድረግ
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(reg => reg.unregister());
+      }).catch(() => {});
     }
+    if ("caches" in window) {
+      caches.keys().then(keys => {
+        keys.forEach(key => caches.delete(key));
+      }).catch(() => {});
+    }
+
+    // ተጠቃሚው ዳታውን አብርቶ ወደ አፑ ሲመለስ አዲስ ማሻሻያ ካለ በራስ-ሰር እንዲያመጣ ማድረግ
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && navigator.onLine) {
+        fetch(window.location.pathname + "?v=" + Date.now(), { cache: "no-store" })
+          .then(res => res.text())
+          .then(html => {
+            if (html && html.length !== document.documentElement.outerHTML.length) {
+              window.location.reload();
+            }
+          })
+          .catch(() => {});
+      }
+    });
   </script>
 </body>
 </html>
