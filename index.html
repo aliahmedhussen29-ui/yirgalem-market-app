@@ -937,8 +937,8 @@
       localStorage.setItem("ym_inquiries", JSON.stringify(inquiries));
     }
 
-    function openTelegramLink(text) {
-      const url = `https://t.me/${SURPRISE_TELEGRAM_USERNAME}?text=${encodeURIComponent(text)}`;
+    function openTelegramLink(username, text) {
+      const url = "https://t.me/" + username + "?text=" + encodeURIComponent(text);
       window.location.href = url;
     }
 
@@ -1173,19 +1173,19 @@
         alert("እባክዎ መጀመሪያ እቃ ይምረጡ።");
         return;
       }
-      const lines = ["🛒 *የይርጋለም ማርኬት ትዕዛዝ*"];
+      const lines = ["የይርጋለም ማርኬት ትዕዛዝ"];
       let total = 0;
       cart.forEach(item => {
         const lineTotal = item.price * item.qty;
         total += lineTotal;
-        lines.push(`• ${item.name} [Size: ${item.size || "M"}] × ${item.qty} = ${lineTotal.toLocaleString()} Br`);
+        lines.push(`${item.name} [Size: ${item.size || "M"}] x ${item.qty} = ${lineTotal.toLocaleString()} Br`);
       });
-      lines.push(`💰 *ጠቅላላ ድምር፡* ${total.toLocaleString()} Br`);
+      lines.push(`ጠቅላላ ድምር: ${total.toLocaleString()} Br`);
       if (customer && customer.name) {
-        lines.push(`👤 *ደንበኛ፡* ${customer.name} (${customer.phone})`);
-        lines.push(`📍 *አድራሻ፡* ${customer.kebele}, ${customer.country}`);
+        lines.push(`ደንበኛ: ${customer.name} (${customer.phone})`);
+        lines.push(`አድራሻ: ${customer.kebele}, ${customer.country}`);
       }
-      window.location.href = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(lines.join("\n"))}`;
+      openTelegramLink(TELEGRAM_USERNAME, lines.join(" | "));
     }
 
     function openDetailModal(productId) {
@@ -1243,9 +1243,9 @@
       });
       saveInquiries();
       renderInquiries();
-      const msg = encodeURIComponent(`❓ *ጥያቄ ስለ ምርት*\n• ምርት፡ ${questionProduct.name}\n• ጥያቄ፡ ${qText}`);
+      const text = `ጥያቄ ስለ ምርት | ምርት: ${questionProduct.name} | ጥያቄ: ${qText}`;
       closeQuestionModal();
-      window.location.href = `https://t.me/${TELEGRAM_USERNAME}?text=${msg}`;
+      openTelegramLink(TELEGRAM_USERNAME, text);
     }
 
     function renderInquiries() {
@@ -1354,7 +1354,7 @@
             type="button"
             class="buy-now-btn"
             style="padding:9px 14px; font-size:13px; white-space:nowrap;"
-            onclick='orderSurprisePackage(${JSON.stringify(pkg.num + ". " + pkg.title + " — " + pkg.details)})'
+            onclick='orderSurprisePackage(${JSON.stringify(pkg.num + ". " + pkg.title + " - " + pkg.details)})'
           >
             እዘዝ
           </button>
@@ -1382,21 +1382,21 @@
       isSendingSurprise = true;
 
       try {
-        const recipient = (prompt("ለማን ነው? (ለምሳሌ፡ ፍቅረኛ፣ ባል፣ ሚስት፣ ጓደኛ፣ የልደት ሰው)", "") || "").trim();
+        const recipient = (prompt("ለማን ነው? (ለምሳሌ፡ ፍቅረኛ፣ ባል፣ ሚስት፣ ጓደኛ)", "") || "").trim();
         const schedule = (prompt("የሚደርስበት ቀን እና ሰዓት?", "") || "").trim();
         const note = (prompt("የሰርፕራይዝ መልዕክት ወይም ማስታወሻ?", "") || "").trim();
 
-        const lines = [
-          "🎁 *የርጋለም ሰርፕራይዝ ዴሊቨሪ ትዕዛዝ*",
-          "📦 ፓኬጅ፡ " + packageSummary,
-          recipient ? "❤️ ለማን፡ " + recipient : null,
-          schedule ? "🕒 ቀን/ሰዓት፡ " + schedule : null,
-          note ? "💌 መልዕክት፡ " + note : null
-        ].filter(Boolean).join("\n");
+        const parts = [
+          "የርጋለም ሰርፕራይዝ ዴሊቨሪ ትዕዛዝ",
+          "ፓኬጅ: " + packageSummary
+        ];
+        if (recipient) parts.push("ለማን: " + recipient);
+        if (schedule) parts.push("ቀን/ሰዓት: " + schedule);
+        if (note) parts.push("መልዕክት: " + note);
 
-        openTelegramLink(lines);
+        openTelegramLink(SURPRISE_TELEGRAM_USERNAME, parts.join(" | "));
       } finally {
-        setTimeout(() => { isSendingSurprise = false; }, 600);
+        setTimeout(() => { isSendingSurprise = false; }, 700);
       }
     }
 
