@@ -1081,18 +1081,15 @@
     }
 
     function openTelegramLink(username, text) {
+      const cleanUser = String(username || "").replace(/^@/, "").trim();
       const encoded = encodeURIComponent(text);
-      const tgUrl = "tg://msg?text=" + encoded;
-      const webUrl = "https://t.me/" + username + "?text=" + encoded;
+      const directUserUrl = "https://t.me/" + cleanUser + "?text=" + encoded;
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).catch(() => {});
       }
 
-      window.location.href = tgUrl;
-      setTimeout(() => {
-        window.location.href = webUrl;
-      }, 450);
+      window.location.href = directUserUrl;
     }
 
     function getCustomerSummaryParts() {
