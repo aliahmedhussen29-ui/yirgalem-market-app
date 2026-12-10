@@ -834,7 +834,7 @@
     <div class="box-card">
       <h2 class="section-title" style="margin-bottom: 8px;">ትዕዛዞች (Orders)</h2>
       <p style="margin:0; font-size:13.5px; color:var(--muted);">
-        ትዕዛዝ ሲልኩ የተመዘገበው <strong>ስምዎ</strong>፣ <strong>ስልክ ቁጥርዎ</strong>፣ <strong>ቀበሌዎ</strong> እና <strong>አገር/ከተማዎ</strong> ከተመረጠው <strong>ሳይዝ</strong> ወይም <strong>የሰርፕራይዝ ፓኬጅ</strong> ጋር በ Telegram ይላካል።
+        ትዕዛዝ ሲልኩ የተመዘገበው <strong>ስምዎ</strong>፣ <strong>ስልክ ቁጥርዎ</strong>፣ <strong>ቀበሌዎ</strong> እና <strong>አገር/ከተማዎ</strong> ከተመረጠው <strong>ሳይዝ</strong>፣ <strong>የፎቶ ሊንክ</strong> ወይም <strong>የሰርፕራይዝ ፓኬጅ</strong> ጋር በ Telegram ይላካል።
       </p>
     </div>
   </div>
@@ -908,7 +908,7 @@
   <div class="overlay-modal" id="registerModal">
     <div class="modal-box">
       <h3>የደንበኛ መረጃ ያስገቡ</h3>
-      <p>ትዕዛዝ ሲልኩ መረጃዎ ከትዕዛዙ ጋር በ Telegram በራስ-ሰር ይላካል።</p>
+      <p>ትዕዛዝ ሲልኩ መረጃዎ ከትዕዛዙ እና ከፎቶ ሊንኩ ጋር በ Telegram በራስ-ሰር ይላካል።</p>
       <form id="registerForm">
         <label for="regName">ሙሉ ስም</label>
         <input type="text" id="regName" required placeholder="ስምዎን ያስገቡ" />
@@ -1027,6 +1027,7 @@
     let favorites = JSON.parse(localStorage.getItem("ym_favs") || "[]");
     let inquiries = JSON.parse(localStorage.getItem("ym_inquiries") || "[]");
     let customer = JSON.parse(localStorage.getItem("ym_customer") || "null");
+    let seenProducts = JSON.parse(localStorage.getItem("ym_seen_products") || "[]");
 
     let activeCategory = "all";
     let detailProductId = null;
@@ -1051,24 +1052,47 @@
       localStorage.setItem("ym_inquiries", JSON.stringify(inquiries));
     }
 
-    function copyToClipboardSafe(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
+    function saveSeenProducts() {
+      localStorage.setItem("ym_seen_products", JSON.stringify(seenProducts));
+    }
+
+    function isProductNew(product) {
+      return Boolean(product.isNew) && !seenProducts.includes(product.id);
+    }
+
+    function markProductAsSeen(productId) {
+      if (!seenProducts.includes(productId)) {
+        seenProducts.push(productId);
+        saveSeenProducts();
       }
+      updateNewBanner();
+      renderOffers();
+      renderProductsGrid();
+    }
+
+    function getProductPhotoUrl(productId) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod || !prod.img) return "";
+      if (prod.img.startsWith("http")) return prod.img;
+      if (prod.img.startsWith("data:")) return "";
+      const basePath = window.location.href.split("#")[0].split("?")[0];
+      const folderUrl = basePath.endsWith("/") ? basePath : basePath.substring(0, basePath.lastIndexOf("/") + 1);
+      return folderUrl + prod.img;
     }
 
     function openTelegramLink(username, text) {
-      copyToClipboardSafe(text);
-      const httpsUrl = "https://t.me/" + username + "?text=" + encodeURIComponent(text);
-      const tgUrl = "tg://msg?text=" + encodeURIComponent(text);
-      try {
-        const opened = window.open(httpsUrl, "_blank");
-        if (!opened) {
-          window.location.href = httpsUrl;
-        }
-      } catch (err) {
-        window.location.href = tgUrl;
+      const encoded = encodeURIComponent(text);
+      const tgUrl = "tg://msg?text=" + encoded;
+      const webUrl = "https://t.me/" + username + "?text=" + encoded;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
       }
+
+      window.location.href = tgUrl;
+      setTimeout(() => {
+        window.location.href = webUrl;
+      }, 450);
     }
 
     function getCustomerSummaryParts() {
@@ -1130,7 +1154,7 @@
     function updateNewBanner() {
       const banner = document.getElementById("newArrivalBanner");
       const textEl = document.getElementById("newArrivalText");
-      const newItems = PRODUCTS.filter(p => p.isNew);
+      const newItems = PRODUCTS.filter(p => isProductNew(p));
       if (newItems.length > 0) {
         banner.style.display = "flex";
         textEl.textContent = `✨ ${newItems.length} አዳዲስ እቃዎች አሉ!`;
@@ -1160,7 +1184,7 @@
       row.innerHTML = offers.map(p => `
         <div class="offer-card">
           <div class="offer-thumb" onclick="openDetailModal(${p.id})">
-            ${p.isNew ? '<span class="new-badge">NEW • አዲስ</span>' : ""}
+            ${isProductNew(p) ? '<span class="new-badge">NEW • አዲስ</span>' : ""}
             ${renderMediaContent(p, "🎁")}
           </div>
           <div class="offer-title" onclick="openDetailModal(${p.id})">${p.name}</div>
@@ -1202,7 +1226,7 @@
         return `
           <div class="prod-card">
             <div class="prod-thumb" onclick="openDetailModal(${p.id})">
-              ${p.isNew ? '<span class="new-badge">NEW • አዲስ</span>' : ""}
+              ${isProductNew(p) ? '<span class="new-badge">NEW • አዲስ</span>' : ""}
               <button type="button" class="fav-btn ${isFav ? "active" : ""}" onclick="event.stopPropagation(); toggleFav(${p.id})">♥</button>
               ${renderMediaContent(p, meta.emoji)}
             </div>
@@ -1321,19 +1345,28 @@
         alert("እባክዎ መጀመሪያ እቃ ይምረጡ።");
         return;
       }
-      const parts = ["የይርጋለም ማርኬት ትዕዛዝ"];
+
+      const lines = ["የይርጋለም ማርኬት ትዕዛዝ"];
       let total = 0;
+
       cart.forEach(item => {
         const lineTotal = item.price * item.qty;
         total += lineTotal;
-        parts.push(`${item.name} | ሳይዝ: ${item.size || "M"} | ብዛት: ${item.qty} | ዋጋ: ${lineTotal.toLocaleString()} Br`);
+        const photoUrl = getProductPhotoUrl(item.id);
+        lines.push(`${item.name} | ሳይዝ: ${item.size || "M"} | ብዛት: ${item.qty} | ዋጋ: ${lineTotal.toLocaleString()} Br`);
+        if (photoUrl) {
+          lines.push(`ፎቶ: ${photoUrl}`);
+        }
       });
-      parts.push(`ጠቅላላ ድምር: ${total.toLocaleString()} Br`);
+
+      lines.push(`ጠቅላላ ድምር: ${total.toLocaleString()} Br`);
+
       const custParts = getCustomerSummaryParts();
       if (custParts.length > 0) {
-        parts.push(custParts.join(" | "));
+        lines.push(custParts.join(" | "));
       }
-      openTelegramLink(TELEGRAM_USERNAME, parts.join("\n"));
+
+      openTelegramLink(TELEGRAM_USERNAME, lines.join("\n"));
     }
 
     function openDetailModal(productId) {
@@ -1356,6 +1389,8 @@
       const modalEl = document.getElementById("detailModal");
       modalEl.style.display = "flex";
       modalEl.scrollTop = 0;
+
+      markProductAsSeen(productId);
     }
 
     function openLightboxFromDetail() {
@@ -1406,15 +1441,21 @@
       });
       saveInquiries();
       renderInquiries();
-      const parts = [
+
+      const lines = [
         "ጥያቄ ስለ ምርት",
         "ምርት: " + questionProduct.name,
         "ጥያቄ: " + qText
       ];
+      const photoUrl = getProductPhotoUrl(questionProduct.id);
+      if (photoUrl) {
+        lines.push("ፎቶ: " + photoUrl);
+      }
       const custParts = getCustomerSummaryParts();
-      if (custParts.length > 0) parts.push(custParts.join(" | "));
+      if (custParts.length > 0) lines.push(custParts.join(" | "));
+
       closeQuestionModal();
-      openTelegramLink(TELEGRAM_USERNAME, parts.join("\n"));
+      openTelegramLink(TELEGRAM_USERNAME, lines.join("\n"));
     }
 
     function renderInquiries() {
@@ -1462,7 +1503,9 @@
 
     function deleteProduct(id) {
       PRODUCTS = PRODUCTS.filter(p => p.id !== id);
+      seenProducts = seenProducts.filter(x => x !== id);
       saveProducts();
+      saveSeenProducts();
       updateNewBanner();
       renderOffers();
       renderProductsGrid();
@@ -1555,7 +1598,7 @@
         const schedule = (prompt("የሚደርስበት ቀን እና ሰዓት?", "") || "").trim() || "አልተጠቀሰም";
         const note = (prompt("የሰርፕራይዝ መልዕክት ወይም ማስታወሻ?", "") || "").trim() || "የለም";
 
-        const parts = [
+        const lines = [
           "የርጋለም ሰርፕራይዝ ዴሊቨሪ ትዕዛዝ",
           "ፓኬጅ: " + packageSummary,
           "ለማን: " + recipient,
@@ -1565,10 +1608,10 @@
 
         const custParts = getCustomerSummaryParts();
         if (custParts.length > 0) {
-          parts.push(custParts.join(" | "));
+          lines.push(custParts.join(" | "));
         }
 
-        openTelegramLink(SURPRISE_TELEGRAM_USERNAME, parts.join("\n"));
+        openTelegramLink(SURPRISE_TELEGRAM_USERNAME, lines.join("\n"));
       } finally {
         setTimeout(() => { isSendingSurprise = false; }, 700);
       }
