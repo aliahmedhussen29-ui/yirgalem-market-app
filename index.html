@@ -536,7 +536,6 @@
       overflow-y: auto;
     }
 
-    /* FULL SCREEN PRODUCT DETAIL VIEW */
     .fullscreen-modal {
       display: none;
       position: fixed;
@@ -591,7 +590,6 @@
       display: block;
     }
 
-    /* FULL SCREEN PHOTO LIGHTBOX */
     .lightbox-modal {
       display: none;
       position: fixed;
@@ -1061,8 +1059,16 @@
 
     function openTelegramLink(username, text) {
       copyToClipboardSafe(text);
-      const url = "https://t.me/" + username + "?text=" + encodeURIComponent(text);
-      window.location.href = url;
+      const httpsUrl = "https://t.me/" + username + "?text=" + encodeURIComponent(text);
+      const tgUrl = "tg://msg?text=" + encodeURIComponent(text);
+      try {
+        const opened = window.open(httpsUrl, "_blank");
+        if (!opened) {
+          window.location.href = httpsUrl;
+        }
+      } catch (err) {
+        window.location.href = tgUrl;
+      }
     }
 
     function getCustomerSummaryParts() {
@@ -1327,7 +1333,7 @@
       if (custParts.length > 0) {
         parts.push(custParts.join(" | "));
       }
-      openTelegramLink(TELEGRAM_USERNAME, parts.join(" | "));
+      openTelegramLink(TELEGRAM_USERNAME, parts.join("\n"));
     }
 
     function openDetailModal(productId) {
@@ -1408,7 +1414,7 @@
       const custParts = getCustomerSummaryParts();
       if (custParts.length > 0) parts.push(custParts.join(" | "));
       closeQuestionModal();
-      openTelegramLink(TELEGRAM_USERNAME, parts.join(" | "));
+      openTelegramLink(TELEGRAM_USERNAME, parts.join("\n"));
     }
 
     function renderInquiries() {
@@ -1562,7 +1568,7 @@
           parts.push(custParts.join(" | "));
         }
 
-        openTelegramLink(SURPRISE_TELEGRAM_USERNAME, parts.join(" | "));
+        openTelegramLink(SURPRISE_TELEGRAM_USERNAME, parts.join("\n"));
       } finally {
         setTimeout(() => { isSendingSurprise = false; }, 700);
       }
