@@ -918,6 +918,7 @@
     let detailProductId = null;
     let selectedSize = "M";
     let questionProduct = null;
+    let isSendingSurprise = false;
 
     function saveProducts() {
       localStorage.setItem("ym_products", JSON.stringify(PRODUCTS));
@@ -934,6 +935,11 @@
 
     function saveInquiries() {
       localStorage.setItem("ym_inquiries", JSON.stringify(inquiries));
+    }
+
+    function openTelegramLink(text) {
+      const url = `https://t.me/${SURPRISE_TELEGRAM_USERNAME}?text=${encodeURIComponent(text)}`;
+      window.location.href = url;
     }
 
     function renderCustomerInfo() {
@@ -1179,8 +1185,7 @@
         lines.push(`👤 *ደንበኛ፡* ${customer.name} (${customer.phone})`);
         lines.push(`📍 *አድራሻ፡* ${customer.kebele}, ${customer.country}`);
       }
-      const msg = encodeURIComponent(lines.join("\n"));
-      window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${msg}`, "_blank");
+      window.location.href = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(lines.join("\n"))}`;
     }
 
     function openDetailModal(productId) {
@@ -1240,7 +1245,7 @@
       renderInquiries();
       const msg = encodeURIComponent(`❓ *ጥያቄ ስለ ምርት*\n• ምርት፡ ${questionProduct.name}\n• ጥያቄ፡ ${qText}`);
       closeQuestionModal();
-      window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${msg}`, "_blank");
+      window.location.href = `https://t.me/${TELEGRAM_USERNAME}?text=${msg}`;
     }
 
     function renderInquiries() {
@@ -1349,7 +1354,7 @@
             type="button"
             class="buy-now-btn"
             style="padding:9px 14px; font-size:13px; white-space:nowrap;"
-            onclick="orderSurprisePackage('${pkg.num}. ${pkg.title} — ${pkg.details}')"
+            onclick='orderSurprisePackage(${JSON.stringify(pkg.num + ". " + pkg.title + " — " + pkg.details)})'
           >
             እዘዝ
           </button>
@@ -1373,19 +1378,26 @@
     }
 
     function orderSurprisePackage(packageSummary) {
-      const recipient = prompt("ለማን ነው? (ለምሳሌ፡ ፍቅረኛ፣ ባል፣ ሚስት፣ ጓደኛ፣ የልደት ሰው)", "") || "";
-      const schedule = prompt("የሚደርስበት ቀን እና ሰዓት?", "") || "";
-      const note = prompt("የሰርፕራይዝ መልዕክት ወይም ማስታወሻ?", "") || "";
+      if (isSendingSurprise) return;
+      isSendingSurprise = true;
 
-      const lines = [
-        "🎁 *የርጋለም ሰርፕራይዝ ዴሊቨሪ ትዕዛዝ*",
-        "📦 ፓኬጅ፡ " + packageSummary,
-        recipient ? "❤️ ለማን፡ " + recipient : null,
-        schedule ? "🕒 ቀን/ሰዓት፡ " + schedule : null,
-        note ? "💌 መልዕክት፡ " + note : null
-      ].filter(Boolean).join("\n");
+      try {
+        const recipient = (prompt("ለማን ነው? (ለምሳሌ፡ ፍቅረኛ፣ ባል፣ ሚስት፣ ጓደኛ፣ የልደት ሰው)", "") || "").trim();
+        const schedule = (prompt("የሚደርስበት ቀን እና ሰዓት?", "") || "").trim();
+        const note = (prompt("የሰርፕራይዝ መልዕክት ወይም ማስታወሻ?", "") || "").trim();
 
-      window.open(`https://t.me/${SURPRISE_TELEGRAM_USERNAME}?text=${encodeURIComponent(lines)}`, "_blank");
+        const lines = [
+          "🎁 *የርጋለም ሰርፕራይዝ ዴሊቨሪ ትዕዛዝ*",
+          "📦 ፓኬጅ፡ " + packageSummary,
+          recipient ? "❤️ ለማን፡ " + recipient : null,
+          schedule ? "🕒 ቀን/ሰዓት፡ " + schedule : null,
+          note ? "💌 መልዕክት፡ " + note : null
+        ].filter(Boolean).join("\n");
+
+        openTelegramLink(lines);
+      } finally {
+        setTimeout(() => { isSendingSurprise = false; }, 600);
+      }
     }
 
     function switchTab(tabName) {
