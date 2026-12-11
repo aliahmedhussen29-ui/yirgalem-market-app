@@ -1052,25 +1052,26 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).catch(() => {});
         }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
       } catch (_) {}
     }
 
     function openTelegramLink(username, text) {
       const cleanUser = String(username || "").replace(/^@/, "").trim();
-      const safeText = String(text || "").slice(0, 1200);
+      const safeText = String(text || "").slice(0, 1000);
       copyTextFallback(safeText);
 
       const encoded = encodeURIComponent(safeText);
       const tgUrl = "https://t.me/" + cleanUser + "?text=" + encoded;
 
-      const a = document.createElement("a");
-      a.href = tgUrl;
-      a.rel = "noopener noreferrer";
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => {
-        if (a && a.parentNode) a.parentNode.removeChild(a);
-      }, 250);
+      window.location.assign(tgUrl);
     }
 
     function getCustomerSummaryParts() {
