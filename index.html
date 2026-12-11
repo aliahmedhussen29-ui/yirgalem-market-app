@@ -513,6 +513,30 @@
       overflow-y: auto;
     }
 
+    .copy-banner-alert {
+      background: #dcfce7;
+      border: 1.5px solid #86efac;
+      color: #14532d;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .order-preview-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 170px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
     .fullscreen-modal {
       display: none;
       position: fixed;
@@ -855,6 +879,27 @@
     </div>
   </div>
 
+  <!-- ORDER READY / CLIPBOARD CONFIRMATION MODAL -->
+  <div class="overlay-modal" id="orderReadyModal">
+    <div class="modal-box">
+      <h3>✅ ትዕዛዝዎ ኮፒ ተደርጓል!</h3>
+      <div class="copy-banner-alert">
+        <strong>መመሪያ፦</strong> የትዕዛዝ ዝርዝርዎ እና የፎቶ ሊንኩ <strong>ኮፒ (Copy)</strong> ተደርጓል።<br/>
+        ከታች <strong>«ወደ Telegram ግባ»</strong> ሲነኩ ጽሁፉ በራስ-ሰር ከገባ <strong>Send</strong> ይበሉ፤ <strong>ባዶ ሆኖ ከከፈተ</strong> በመልዕክት ሳጥኑ ላይ ተጭነው <strong>Paste</strong> በማለት ይላኩ።
+      </div>
+      <div class="order-preview-box" id="orderPreviewText"></div>
+      <button type="button" class="primary-btn" id="goTelegramBtn" style="margin-bottom:8px;">
+        ወደ Telegram ግባ
+      </button>
+      <button type="button" class="secondary-btn" id="copyAgainBtn" style="margin-top:0;">
+        📋 ድጋሚ ኮፒ አድርግ (Copy)
+      </button>
+      <button type="button" class="secondary-btn" onclick="closeOrderReadyModal()">
+        ዝጋ
+      </button>
+    </div>
+  </div>
+
   <!-- SELL REQUEST MODAL (እቃ ሽጥ) -->
   <div class="overlay-modal" id="sellRequestModal">
     <div class="modal-box">
@@ -1047,37 +1092,55 @@
       return origin + dir + prod.img;
     }
 
-    function copyTextSilently(text) {
+    function copyToClipboard(text) {
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).catch(() => {});
         }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
       } catch (_) {}
     }
 
-    function makeOrderTag() {
-      const now = new Date();
-      const pad = n => String(n).padStart(2, "0");
-      return `ORD-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+    function closeOrderReadyModal() {
+      document.getElementById("orderReadyModal").style.display = "none";
     }
 
     function openTelegramLink(username, text) {
       const cleanUser = String(username || "").replace(/^@/, "").trim();
-      const tag = makeOrderTag();
-      const finalText = String(text || "").trim() + "\n#" + tag;
-      copyTextSilently(finalText);
+      const finalText = String(text || "").trim();
+
+      copyToClipboard(finalText);
 
       const encoded = encodeURIComponent(finalText);
       const tgUrl = "https://t.me/" + cleanUser + "?text=" + encoded;
 
-      const link = document.createElement("a");
-      link.href = tgUrl;
-      link.rel = "noopener noreferrer";
-      document.body.appendChild(link);
-      link.click();
-      setTimeout(() => {
-        if (link && link.parentNode) link.parentNode.removeChild(link);
-      }, 200);
+      document.getElementById("orderPreviewText").textContent = finalText;
+
+      const copyBtn = document.getElementById("copyAgainBtn");
+      copyBtn.textContent = "📋 ድጋሚ ኮፒ አድርግ (Copy)";
+      copyBtn.onclick = function () {
+        copyToClipboard(finalText);
+        copyBtn.textContent = "✅ ኮፒ ተደርጓል!";
+        setTimeout(() => {
+          copyBtn.textContent = "📋 ድጋሚ ኮፒ አድርግ (Copy)";
+        }, 1800);
+      };
+
+      const goBtn = document.getElementById("goTelegramBtn");
+      goBtn.onclick = function () {
+        copyToClipboard(finalText);
+        window.location.href = tgUrl;
+      };
+
+      document.getElementById("orderReadyModal").style.display = "flex";
     }
 
     function getCustomerSummaryParts() {
