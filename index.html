@@ -1047,31 +1047,37 @@
       return origin + dir + prod.img;
     }
 
-    function copyTextFallback(text) {
+    function copyTextSilently(text) {
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).catch(() => {});
         }
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
       } catch (_) {}
+    }
+
+    function makeOrderTag() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return `ORD-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
     }
 
     function openTelegramLink(username, text) {
       const cleanUser = String(username || "").replace(/^@/, "").trim();
-      const safeText = String(text || "").slice(0, 1000);
-      copyTextFallback(safeText);
+      const tag = makeOrderTag();
+      const finalText = String(text || "").trim() + "\n#" + tag;
+      copyTextSilently(finalText);
 
-      const encoded = encodeURIComponent(safeText);
+      const encoded = encodeURIComponent(finalText);
       const tgUrl = "https://t.me/" + cleanUser + "?text=" + encoded;
 
-      window.location.assign(tgUrl);
+      const link = document.createElement("a");
+      link.href = tgUrl;
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(() => {
+        if (link && link.parentNode) link.parentNode.removeChild(link);
+      }, 200);
     }
 
     function getCustomerSummaryParts() {
