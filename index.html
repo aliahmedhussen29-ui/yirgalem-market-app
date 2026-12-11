@@ -1041,21 +1041,36 @@
       if (!prod || !prod.img) return "";
       if (prod.img.startsWith("http")) return prod.img;
       if (prod.img.startsWith("data:")) return "";
-      const basePath = window.location.href.split("#")[0].split("?")[0];
-      const folderUrl = basePath.endsWith("/") ? basePath : basePath.substring(0, basePath.lastIndexOf("/") + 1);
-      return folderUrl + prod.img;
+      const origin = window.location.origin;
+      const pathname = window.location.pathname || "/";
+      const dir = pathname.endsWith("/") ? pathname : pathname.substring(0, pathname.lastIndexOf("/") + 1);
+      return origin + dir + prod.img;
+    }
+
+    function copyTextFallback(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+      } catch (_) {}
     }
 
     function openTelegramLink(username, text) {
       const cleanUser = String(username || "").replace(/^@/, "").trim();
-      const encoded = encodeURIComponent(text);
-      const directUserUrl = "https://t.me/" + cleanUser + "?text=" + encoded;
+      const safeText = String(text || "").slice(0, 1200);
+      copyTextFallback(safeText);
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
+      const encoded = encodeURIComponent(safeText);
+      const tgUrl = "https://t.me/" + cleanUser + "?text=" + encoded;
 
-      window.location.href = directUserUrl;
+      const a = document.createElement("a");
+      a.href = tgUrl;
+      a.rel = "noopener noreferrer";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        if (a && a.parentNode) a.parentNode.removeChild(a);
+      }, 250);
     }
 
     function getCustomerSummaryParts() {
@@ -1077,11 +1092,11 @@
       const photoUrl = getProductPhotoUrl(prod.id);
 
       const lines = [
-        "ቀጥታ የእቃ ትዕዛዝ (አንድ እቃ)",
-        `${prod.name} | ሳይዝ: ${size} | ብዛት: ${qty} | ዋጋ: ${lineTotal.toLocaleString()} Br`
+        "ትዕዛዝ: " + prod.name,
+        "ሳይዝ: " + size + " | ብዛት: " + qty + " | ዋጋ: " + lineTotal.toLocaleString() + " Br"
       ];
       if (photoUrl) {
-        lines.push(`ፎቶ: ${photoUrl}`);
+        lines.push("ፎቶ: " + photoUrl);
       }
 
       const custParts = getCustomerSummaryParts();
@@ -1114,9 +1129,8 @@
       }
 
       const lines = [
-        "የእቃ ሽያጭ ጥያቄ (እቃ ሽጥ)",
-        "የእቃው ስም: " + (itemName || "አልተጠቀሰም"),
-        "የሚፈለግ ዋጋ: " + (itemPrice || "አልተጠቀሰም"),
+        "እቃ ሽጥ: " + (itemName || "አልተጠቀሰም"),
+        "ዋጋ: " + (itemPrice || "አልተጠቀሰም"),
         "ዝርዝር: " + (itemNote || "የለም")
       ];
 
@@ -1146,8 +1160,7 @@
       }
 
       const lines = [
-        "የሌለ እቃ ማዘዣ / ጥያቄ (የሌለ እቃ እዘዝ)",
-        "የሚፈለግ እቃ: " + reqText
+        "የሌለ እቃ እዘዝ: " + reqText
       ];
 
       const custParts = getCustomerSummaryParts();
@@ -1397,20 +1410,20 @@
         return;
       }
 
-      const lines = ["የይርጋለም ማርኬት ትዕዛዝ"];
+      const lines = ["ትዕዛዝ:"];
       let total = 0;
 
       cart.forEach(item => {
         const lineTotal = item.price * item.qty;
         total += lineTotal;
         const photoUrl = getProductPhotoUrl(item.id);
-        lines.push(`${item.name} | ሳይዝ: ${item.size || "M"} | ብዛት: ${item.qty} | ዋጋ: ${lineTotal.toLocaleString()} Br`);
+        lines.push(`• ${item.name} (${item.size || "M"}) ×${item.qty} = ${lineTotal.toLocaleString()} Br`);
         if (photoUrl) {
           lines.push(`ፎቶ: ${photoUrl}`);
         }
       });
 
-      lines.push(`ጠቅላላ ድምር: ${total.toLocaleString()} Br`);
+      lines.push(`ድምር: ${total.toLocaleString()} Br`);
 
       const custParts = getCustomerSummaryParts();
       if (custParts.length > 0) {
@@ -1497,9 +1510,8 @@
       renderInquiries();
 
       const lines = [
-        "ጥያቄ ስለ ምርት",
-        "ምርት: " + questionProduct.name,
-        "ጥያቄ: " + qText
+        "ጥያቄ: " + questionProduct.name,
+        qText
       ];
       const photoUrl = getProductPhotoUrl(questionProduct.id);
       if (photoUrl) {
@@ -1575,10 +1587,8 @@
         const note = (prompt("የሰርፕራይዝ መልዕክት ወይም ማስታወሻ?", "") || "").trim() || "የለም";
 
         const lines = [
-          "የርጋለም ሰርፕራይዝ ዴሊቨሪ ትዕዛዝ",
-          "ፓኬጅ: " + packageSummary,
-          "ለማን: " + recipient,
-          "ቀን/ሰዓት: " + schedule,
+          "ሰርፕራይዝ: " + packageSummary,
+          "ለማን: " + recipient + " | ቀን/ሰዓት: " + schedule,
           "መልዕክት: " + note
         ];
 
