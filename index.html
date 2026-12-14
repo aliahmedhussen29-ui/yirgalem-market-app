@@ -401,6 +401,81 @@
       cursor: pointer;
     }
 
+    /* PRIZE & CLUB RIVALRY SECTION */
+    .prize-card {
+      background: #ffffff;
+      border: 2px solid var(--green);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.12);
+    }
+    .prize-badge {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .prize-steps {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .club-standings-box {
+      margin-bottom: 14px;
+    }
+    .club-row {
+      margin-bottom: 10px;
+    }
+    .club-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .club-bar-track {
+      width: 100%;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .club-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .club-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .club-pick-btn {
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #f0fdf4;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .club-pick-btn:hover {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
     .view-panel { display: none; padding: 14px; }
     .view-panel.active { display: block; }
     .box-card {
@@ -814,12 +889,44 @@
       <div class="offers-row" id="offersRow"></div>
     </section>
 
-    <section class="section" id="allProductsSection">
+    <section class="section" id="allProductsSection" style="padding-bottom: 6px;">
       <div class="section-head">
         <h2 class="section-title" id="allProductsTitle">All Products</h2>
         <button type="button" class="section-link" onclick="selectCategory('all')">Filter / ሁሉም</button>
       </div>
       <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- CLUB JERSEY PRIZE RIVALRY SECTION (FROM THE BOTTOM AFTER PRODUCTS) -->
+    <section class="section" id="clubPrizeSection" style="padding-top: 4px;">
+      <div class="prize-card">
+        <span class="prize-badge">⚽ የክለቦች የማልያ ሽልማት ፉክክር</span>
+        <h2 class="section-title" style="margin-bottom: 6px; font-size: 18px;">
+          የክለብዎ ፐርሰንት ከፍ እንዲል ይሳተፉ!
+        </h2>
+        <p style="margin: 0 0 10px; font-size: 13px; color: var(--muted); line-height: 1.55;">
+          የይርጋለም ማርኬት ለብዙ ሰዎች እንዲዳረስ የተዘጋጀ የማልያ ሽልማት ፉክክር ነው። የራስዎን ክለብ ይምረጡና ለ3 የክለብዎ ደጋፊ ጓደኞች ያጋሩ።
+        </p>
+
+        <div class="prize-steps">
+          <strong>እንዴት ይሳተፋሉ?</strong><br/>
+          1️⃣ በመጀመሪያ የ TikTok አካውንታችንን <strong>Follow</strong> ያድርጉና <strong>Screenshot</strong> ያንሱ።<br/>
+          2️⃣ የክለብዎ ፐርሰንት እንዲጨምር የማርኬቱን ሊንክ ለ <strong>3 የክለብዎ ደጋፊ ጓደኞች</strong> ያጋሩ።<br/>
+          3️⃣ ከታች የራስዎን ክለብ ይንኩና በ Telegram ላይ <strong>Screenshot</strong> ጋር ይላኩ።
+        </div>
+
+        <div class="club-standings-box" id="clubStandingsList"></div>
+
+        <div style="font-size: 13px; font-weight: 800; margin-bottom: 8px; color: var(--green-dark);">
+          የሚደግፉትን ክለብ ይምረጡ፦
+        </div>
+        <div class="club-pick-grid">
+          <button type="button" class="club-pick-btn" onclick="selectClubForPrize('arsenal')">🔴 አርሰናል</button>
+          <button type="button" class="club-pick-btn" onclick="selectClubForPrize('united')">⚪ ማንቸስተር ዩናይትድ</button>
+          <button type="button" class="club-pick-btn" onclick="selectClubForPrize('city')">🔵 ማንቸስተር ሲቲ</button>
+          <button type="button" class="club-pick-btn" onclick="selectClubForPrize('liverpool')">🔴 ሊቨርፑል</button>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -905,10 +1012,10 @@
   <!-- ORDER READY / CLIPBOARD CONFIRMATION MODAL -->
   <div class="overlay-modal" id="orderReadyModal">
     <div class="modal-box">
-      <h3>✅ ትዕዛዝዎ ኮፒ ተደርጓል!</h3>
+      <h3>✅ መልዕክትዎ ኮፒ ተደርጓል!</h3>
       <div class="copy-banner-alert">
-        <strong>መመሪያ፦</strong> የትዕዛዝ ዝርዝርዎ እና የፎቶ ሊንኩ <strong>ኮፒ (Copy)</strong> ተደርጓል።<br/>
-        ከታች <strong>«ወደ Telegram ግባ»</strong> ሲነኩ ጽሁፉ በራስ-ሰር ከገባ <strong>Send</strong> ይበሉ፤ <strong>ባዶ ሆኖ ከከፈተ</strong> በመልዕክት ሳጥኑ ላይ ተጭነው <strong>Paste</strong> በማለት ይላኩ።
+        <strong>መመሪያ፦</strong> መልዕክትዎ <strong>ኮፒ (Copy)</strong> ተደርጓል።<br/>
+        ከታች <strong>«ወደ Telegram ግባ»</strong> ሲነኩ ጽሁፉ በራስ-ሰር ከገባ <strong>Send</strong> ይበሉ፤ <strong>ባዶ ሆኖ ከከፈተ</strong> በመልዕክት ሳጥኑ ላይ ተጭነው <strong>Paste</strong> በማለት ይላኩ። የ TikTok Follow <strong>Screenshot</strong> ማያያዝዎን አይርሱ!
       </div>
       <div class="order-preview-box" id="orderPreviewText"></div>
       <a id="goTelegramBtn" href="https://t.me/Yrgalem_market" target="_blank" rel="noopener noreferrer" class="primary-btn" style="margin-bottom:8px;">
@@ -1039,6 +1146,14 @@
     // ወደፊት የሰርፕራይዝ ዴሊቨሪ ልጆቹ ዩዘር ሲገኝ እዚህ ብቻ እንቀይረዋለን
     const SURPRISE_TELEGRAM_USERNAME = "Yrgalem_market";
 
+    // የ4 ክለቦች ፉክክር ፐርሰንት (ድምሩ 100%)
+    const CLUB_STANDINGS = {
+      arsenal: { name: "አርሰናል", percent: 34, color: "#dc2626" },
+      united: { name: "ማንቸስተር ዩናይትድ", percent: 26, color: "#475569" },
+      city: { name: "ማንቸስተር ሲቲ", percent: 22, color: "#0284c7" },
+      liverpool: { name: "ሊቨርፑል", percent: 18, color: "#e11d48" }
+    };
+
     const CATEGORY_META = {
       clothing: { label: "አልባሳት", emoji: "👕" },
       sports: { label: "ስፖርት", emoji: "⚽" },
@@ -1099,7 +1214,6 @@
       { id: 39, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E10.jpeg" }
     ];
 
-    // የቆየውን የምርት ካሽ ከስልኩ ላይ እናጸዳለን
     localStorage.removeItem("ym_products");
 
     let cart = JSON.parse(localStorage.getItem("ym_cart") || "[]");
@@ -1206,27 +1320,11 @@
 
       const goBtn = document.getElementById("goTelegramBtn");
       goBtn.setAttribute("href", tgUrl);
-      goBtn.onclick = function (e) {
+      goBtn.onclick = function () {
         copyToClipboard(finalText);
-        const opened = window.open(tgUrl, "_blank", "noopener,noreferrer");
-        if (!opened) {
-          window.location.assign(tgUrl);
-        }
       };
 
       document.getElementById("orderReadyModal").style.display = "flex";
-
-      // ሞዳሉ ሲከፈት ወዲያው ቀጥታ ወደ ቴሌግራም እንዲሞክር ማድረግ
-      setTimeout(() => {
-        try {
-          const opened = window.open(tgUrl, "_blank", "noopener,noreferrer");
-          if (!opened) {
-            window.location.assign(tgUrl);
-          }
-        } catch (_) {
-          window.location.assign(tgUrl);
-        }
-      }, 150);
     }
 
     function getCustomerSummaryParts() {
@@ -1236,6 +1334,41 @@
       if (customer.kebele) parts.push("ቀበሌ: " + customer.kebele);
       if (customer.country) parts.push("አገር/ከተማ: " + customer.country);
       return parts;
+    }
+
+    function renderClubStandings() {
+      const container = document.getElementById("clubStandingsList");
+      if (!container) return;
+      const items = Object.values(CLUB_STANDINGS);
+      container.innerHTML = items.map(club => `
+        <div class="club-row">
+          <div class="club-row-head">
+            <span>${club.name}</span>
+            <span>${club.percent}%</span>
+          </div>
+          <div class="club-bar-track">
+            <div class="club-bar-fill" style="width: ${club.percent}%; background: ${club.color};"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectClubForPrize(clubKey) {
+      const club = CLUB_STANDINGS[clubKey];
+      if (!club) return;
+
+      const lines = [
+        "የማልያ ሽልማት — የክለብ ፉክክር",
+        "የተመረጠ ክለብ: " + club.name + " (" + club.percent + "%)",
+        "የክለቤ ፐርሰንት ከፍ እንዲል ለ3 የ" + club.name + " ደጋፊ ጓደኞቼ ሊንኩን አጋርቻለሁ፣ የ TikTok Follow Screenshot-ም አያይዤ ልኬያለሁ!"
+      ];
+
+      const custParts = getCustomerSummaryParts();
+      if (custParts.length > 0) {
+        lines.push(custParts.join(" | "));
+      }
+
+      openTelegramLink(TELEGRAM_USERNAME, lines.join("\n"));
     }
 
     function orderSingleItemNow(productId, size = "M", customQty = null) {
@@ -1802,6 +1935,7 @@
     updateNewBanner();
     renderOffers();
     renderProductsGrid();
+    renderClubStandings();
     updateCartBadge();
     renderInquiries();
 
