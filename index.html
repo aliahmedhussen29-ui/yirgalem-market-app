@@ -1052,12 +1052,12 @@
 
     // አዳዲስ እቃዎችን እዚህ ዝርዝር ውስጥ ስትጨምር ደንበኞች ዳታ አብርተው ወደ አፑ ሲገቡ ወዲያው ይመጣላቸዋል
     const PRODUCTS = [
-      { id: 1, name: "ማሊያ 1 — Home Kit", category: "sports", price: 950, emoji: "👕", offer: "10% ቅናሽ", isNew: true, img: "M1.jpg" },
-      { id: 2, name: "ማሊያ 2 — Away Kit", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "M2.jpg" },
-      { id: 3, name: "ማሊያ 3 — Third Kit", category: "sports", price: 950, emoji: "👕", offer: "ልዩ አቅርቦት", isNew: true, img: "M3.jpg" },
-      { id: 4, name: "ማሊያ 4 — Training Kit", category: "sports", price: 950, emoji: "👕", offer: "", isNew: false, img: "M4.jpg" },
-      { id: 5, name: "ማሊያ 5 — Retro Edition", category: "sports", price: 950, emoji: "👕", offer: "", isNew: false, img: "M5.jpg" },
-      { id: 6, name: "ማሊያ 6 — Special Edition", category: "sports", price: 950, emoji: "👕", offer: "", isNew: false, img: "M6.jpg" },
+      { id: 1, name: "ማልያ 1 — Home Kit", category: "sports", price: 950, emoji: "👕", offer: "10% ቅናሽ", isNew: true, img: "M1.jpg" },
+      { id: 2, name: "ማልያ 2 — Away Kit", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "M2.jpg" },
+      { id: 3, name: "ማልያ 3 — Third Kit", category: "sports", price: 950, emoji: "👕", offer: "ልዩ አቅርቦት", isNew: true, img: "M3.jpg" },
+      { id: 4, name: "ማልያ 4 — Training Kit", category: "sports", price: 950, emoji: "👕", offer: "", isNew: false, img: "M4.jpg" },
+      { id: 5, name: "ማልያ 5 — Retro Edition", category: "sports", price: 950, emoji: "👕", offer: "", isNew: false, img: "M5.jpg" },
+      { id: 6, name: "ማልያ 6 — Special Edition", category: "sports", price: 950, emoji: "👕", offer: "", isNew: false, img: "M6.jpg" },
       { id: 7, name: "የገላ ሳሙና 1", category: "cosmetics", price: 70, emoji: "🧼", offer: "", isNew: true, img: "M1.webp" },
       { id: 8, name: "የገላ ሳሙና 2", category: "cosmetics", price: 290, emoji: "🧼", offer: "", isNew: true, img: "M2.png" },
       { id: 9, name: "የገላ ሳሙና 3", category: "cosmetics", price: 210, emoji: "🧼", offer: "", isNew: true, img: "M3.jpeg" },
@@ -1772,60 +1772,7 @@
       openRegisterModal(true);
     }
 
-    // የይዘት ለውጥን በትክክል ለመለየት (ርዝመት ላይ ሳይመሰረት) Hash መቁጠር
-    function computeHtmlSignature(str) {
-      let hash = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        hash ^= str.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-      return (hash >>> 0).toString(16);
-    }
-
-    const INITIAL_APP_SIGNATURE = computeHtmlSignature(document.documentElement.outerHTML);
-    let isCheckingForUpdates = false;
-
-    function checkForAppUpdates() {
-      if (isCheckingForUpdates || !navigator.onLine) return;
-      isCheckingForUpdates = true;
-
-      const cacheBustUrl =
-        window.location.pathname +
-        (window.location.search ? window.location.search + "&" : "?") +
-        "_sync=" +
-        Date.now();
-
-      fetch(cacheBustUrl, {
-        method: "GET",
-        cache: "no-store",
-        headers: {
-          "Cache-Control": "no-cache, no-store, must-revalidate",
-          "Pragma": "no-cache"
-        }
-      })
-        .then(res => {
-          if (!res.ok) throw new Error("Network response was not ok");
-          return res.text();
-        })
-        .then(freshHtml => {
-          if (!freshHtml) return;
-          const freshSignature = computeHtmlSignature(freshHtml);
-          if (freshSignature !== INITIAL_APP_SIGNATURE) {
-            window.location.replace(
-              window.location.pathname +
-                (window.location.search ? window.location.search + "&" : "?") +
-                "_r=" +
-                Date.now()
-            );
-          }
-        })
-        .catch(() => {})
-        .finally(() => {
-          isCheckingForUpdates = false;
-        });
-    }
-
-    // የቆየ Service Worker ካሽ እንዳይይዝ እና በቀጥታ ከኢንተርኔት አዲሱን ገጽ እንዲያነብ ማድረግ
+    // የቆየ Service Worker ካሽ እንዳይይዝ ማጽዳት
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistrations().then(regs => {
         regs.forEach(reg => reg.unregister());
@@ -1837,21 +1784,38 @@
       }).catch(() => {});
     }
 
-    // ዳታ ሲበራ (online)፣ አፑ ሲታይ (visibilitychange) ወይም ገጽ ሲመለስ (pageshow) ማረጋገጥ
-    window.addEventListener("online", checkForAppUpdates);
-    window.addEventListener("pageshow", function (event) {
-      if (event.persisted || navigator.onLine) {
-        checkForAppUpdates();
-      }
-    });
-    document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible" && navigator.onLine) {
-        checkForAppUpdates();
-      }
-    });
+    // ስትነካው መልሶ እንዳይወጣ እና ዳታ ሲበራ አዲስ ቅጂ እንዲያመጣ አንድ ጊዜ ብቻ የሚሠራ ማመሳሰያ
+    const APP_SESSION_RELOAD_KEY = "ym_session_reloaded_v1";
+    let isCheckingForUpdates = false;
 
+    function syncLatestAppWhenOnline() {
+      if (isCheckingForUpdates || !navigator.onLine) return;
+      if (sessionStorage.getItem(APP_SESSION_RELOAD_KEY) === "1") return;
+
+      isCheckingForUpdates = true;
+      sessionStorage.setItem(APP_SESSION_RELOAD_KEY, "1");
+
+      const url = new URL(window.location.href);
+      url.searchParams.set("_t", String(Date.now()));
+
+      fetch(url.toString(), {
+        method: "GET",
+        cache: "no-store"
+      })
+        .then(res => {
+          if (res.ok && !window.location.search.includes("_t=")) {
+            window.location.replace(url.toString());
+          }
+        })
+        .catch(() => {})
+        .finally(() => {
+          isCheckingForUpdates = false;
+        });
+    }
+
+    window.addEventListener("online", syncLatestAppWhenOnline);
     if (navigator.onLine) {
-      checkForAppUpdates();
+      syncLatestAppWhenOnline();
     }
   </script>
 </body>
