@@ -420,6 +420,9 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
+      display: block;
+      text-align: center;
+      text-decoration: none;
     }
     .secondary-btn {
       width: 100%;
@@ -432,6 +435,9 @@
       font-weight: 700;
       cursor: pointer;
       margin-top: 8px;
+      display: block;
+      text-align: center;
+      text-decoration: none;
     }
 
     .size-chips {
@@ -739,7 +745,7 @@
         type="search"
         id="searchInput"
         class="search-input"
-        placeholder="ምርት ይፈልጉ (ማሊያ፣ ታኬታ፣ AIR FORSE1፣ ጌጣጌጥ፣ የቤት ዕቃ)..."
+        placeholder="ምርት ይፈልጉ (ማልያ፣ ታኬታ፣ AIR FORSE1፣ ጌጣጌጥ፣ የቤት ዕቃ)..."
         oninput="onSearchChange()"
       />
       <button type="button" id="clearSearchBtn" class="clear-btn" onclick="resetSearch()">✕</button>
@@ -905,9 +911,9 @@
         ከታች <strong>«ወደ Telegram ግባ»</strong> ሲነኩ ጽሁፉ በራስ-ሰር ከገባ <strong>Send</strong> ይበሉ፤ <strong>ባዶ ሆኖ ከከፈተ</strong> በመልዕክት ሳጥኑ ላይ ተጭነው <strong>Paste</strong> በማለት ይላኩ።
       </div>
       <div class="order-preview-box" id="orderPreviewText"></div>
-      <button type="button" class="primary-btn" id="goTelegramBtn" style="margin-bottom:8px;">
+      <a id="goTelegramBtn" href="https://t.me/Yrgalem_market" target="_blank" rel="noopener noreferrer" class="primary-btn" style="margin-bottom:8px;">
         ወደ Telegram ግባ
-      </button>
+      </a>
       <button type="button" class="secondary-btn" id="copyAgainBtn" style="margin-top:0;">
         📋 ድጋሚ ኮፒ አድርግ (Copy)
       </button>
@@ -1080,7 +1086,17 @@
       { id: 26, name: "AIR FORSE1 4", category: "clothing", price: 3800, emoji: "👟", offer: "", isNew: true, img: "D4.jpg" },
       { id: 27, name: "AIR FORSE1 5", category: "clothing", price: 3800, emoji: "👟", offer: "", isNew: true, img: "D5.jpg" },
       { id: 28, name: "AIR FORSE1 6", category: "clothing", price: 3800, emoji: "👟", offer: "", isNew: true, img: "D6.webp" },
-      { id: 29, name: "AIR FORSE1 7", category: "clothing", price: 3800, emoji: "👟", offer: "", isNew: true, img: "D7.jpg" }
+      { id: 29, name: "AIR FORSE1 7", category: "clothing", price: 3800, emoji: "👟", offer: "", isNew: true, img: "D7.jpg" },
+      { id: 30, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E1.jpg" },
+      { id: 31, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E2.jpg" },
+      { id: 32, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E3.jpg" },
+      { id: 33, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E4.jpg" },
+      { id: 34, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E5.jpg" },
+      { id: 35, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E6.jpg" },
+      { id: 36, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E7.jpg" },
+      { id: 37, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E8.jpeg" },
+      { id: 38, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E9.png" },
+      { id: 39, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E10.jpeg" }
     ];
 
     // የቆየውን የምርት ካሽ ከስልኩ ላይ እናጸዳለን
@@ -1162,15 +1178,20 @@
       document.getElementById("orderReadyModal").style.display = "none";
     }
 
+    function buildTelegramUrl(username, text) {
+      const cleanUser = String(username || "").replace(/^@/, "").trim();
+      const finalText = String(text || "").trim();
+      const encoded = encodeURIComponent(finalText);
+      return "https://t.me/" + cleanUser + "?text=" + encoded;
+    }
+
     function openTelegramLink(username, text) {
       const cleanUser = String(username || "").replace(/^@/, "").trim();
       const finalText = String(text || "").trim();
 
       copyToClipboard(finalText);
 
-      const encoded = encodeURIComponent(finalText);
-      const tgUrl = "https://t.me/" + cleanUser + "?text=" + encoded;
-
+      const tgUrl = buildTelegramUrl(cleanUser, finalText);
       document.getElementById("orderPreviewText").textContent = finalText;
 
       const copyBtn = document.getElementById("copyAgainBtn");
@@ -1184,12 +1205,28 @@
       };
 
       const goBtn = document.getElementById("goTelegramBtn");
-      goBtn.onclick = function () {
+      goBtn.setAttribute("href", tgUrl);
+      goBtn.onclick = function (e) {
         copyToClipboard(finalText);
-        window.location.href = tgUrl;
+        const opened = window.open(tgUrl, "_blank", "noopener,noreferrer");
+        if (!opened) {
+          window.location.assign(tgUrl);
+        }
       };
 
       document.getElementById("orderReadyModal").style.display = "flex";
+
+      // ሞዳሉ ሲከፈት ወዲያው ቀጥታ ወደ ቴሌግራም እንዲሞክር ማድረግ
+      setTimeout(() => {
+        try {
+          const opened = window.open(tgUrl, "_blank", "noopener,noreferrer");
+          if (!opened) {
+            window.location.assign(tgUrl);
+          }
+        } catch (_) {
+          window.location.assign(tgUrl);
+        }
+      }, 150);
     }
 
     function getCustomerSummaryParts() {
