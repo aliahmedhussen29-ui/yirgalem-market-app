@@ -618,30 +618,6 @@
       overflow-y: auto;
     }
 
-    .copy-banner-alert {
-      background: #dcfce7;
-      border: 1.5px solid #86efac;
-      color: #14532d;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    .order-preview-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 12.5px;
-      white-space: pre-wrap;
-      word-break: break-word;
-      max-height: 170px;
-      overflow-y: auto;
-      margin-bottom: 12px;
-      color: #0f172a;
-    }
-
     .fullscreen-modal {
       display: none;
       position: fixed;
@@ -1017,27 +993,6 @@
     </div>
   </div>
 
-  <!-- ORDER READY / CLIPBOARD CONFIRMATION MODAL -->
-  <div class="overlay-modal" id="orderReadyModal">
-    <div class="modal-box">
-      <h3 id="orderModalHeading">✅ መልዕክትዎ ኮፒ ተደርጓል!</h3>
-      <div class="copy-banner-alert" id="orderModalInstruction">
-        <strong>መመሪያ፦</strong> መልዕክትዎ <strong>ኮፒ (Copy)</strong> ተደርጓል።<br/>
-        ከታች <strong>«ወደ Telegram ግባ»</strong> ሲነኩ ጽሁፉ በራስ-ሰር ከገባ <strong>Send</strong> ይበሉ፤ <strong>ባዶ ሆኖ ከከፈተ</strong> በመልዕክት ሳጥኑ ላይ ተጭነው <strong>Paste</strong> በማለት ይላኩ።
-      </div>
-      <div class="order-preview-box" id="orderPreviewText"></div>
-      <a id="goTelegramBtn" href="https://t.me/Yrgalem_market" target="_blank" rel="noopener noreferrer" class="primary-btn" style="margin-bottom:8px;">
-        ወደ Telegram ግባ
-      </a>
-      <button type="button" class="secondary-btn" id="copyAgainBtn" style="margin-top:0;">
-        📋 ድጋሚ ኮፒ አድርግ (Copy)
-      </button>
-      <button type="button" class="secondary-btn" onclick="closeOrderReadyModal()">
-        ዝጋ
-      </button>
-    </div>
-  </div>
-
   <!-- SELL REQUEST MODAL (እቃ ሽጥ) -->
   <div class="overlay-modal" id="sellRequestModal">
     <div class="modal-box">
@@ -1222,7 +1177,32 @@
       { id: 36, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E7.jpg" },
       { id: 37, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E8.jpeg" },
       { id: 38, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E9.png" },
-      { id: 39, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E10.jpeg" }
+      { id: 39, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "E10.jpeg" },
+      { id: 40, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F1.webp" },
+      { id: 41, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F2.jpg" },
+      { id: 42, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F3.jpg" },
+      { id: 43, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F4.jpeg" },
+      { id: 44, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F5.jpeg" },
+      { id: 45, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F6.jpeg" },
+      { id: 46, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F7.webp" },
+      { id: 47, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F8.webp" },
+      { id: 48, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F9.jpeg" },
+      { id: 49, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F10.jpeg" },
+      { id: 50, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F11.jpeg" },
+      { id: 51, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F12.webp" },
+      { id: 52, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F13.jpg" },
+      { id: 53, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F14.jpg" },
+      { id: 54, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F15.jpeg" },
+      { id: 55, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F16.png" },
+      { id: 56, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F17.jpeg" },
+      { id: 57, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F18.jpeg" },
+      { id: 58, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F19.jpeg" },
+      { id: 59, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F20.jpeg" },
+      { id: 60, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F21.jpg" },
+      { id: 61, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F22.jpg" },
+      { id: 62, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F23.jpg" },
+      { id: 63, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F24.jpeg" },
+      { id: 64, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F25.jpeg" }
     ];
 
     localStorage.removeItem("ym_products");
@@ -1317,27 +1297,6 @@
       }
     }
 
-    function copyToClipboard(text) {
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).catch(() => {});
-        }
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      } catch (_) {}
-    }
-
-    function closeOrderReadyModal() {
-      document.getElementById("orderReadyModal").style.display = "none";
-    }
-
     function buildTelegramUrl(username, text) {
       const cleanUser = String(username || "").replace(/^@/, "").trim();
       const finalText = String(text || "").trim();
@@ -1345,37 +1304,14 @@
       return "https://t.me/" + cleanUser + "?text=" + encoded;
     }
 
-    function openTelegramLink(username, text, customHeading = "", customInstruction = "") {
-      const cleanUser = String(username || "").replace(/^@/, "").trim();
-      const finalText = String(text || "").trim();
-
-      copyToClipboard(finalText);
-
-      const tgUrl = buildTelegramUrl(cleanUser, finalText);
-      document.getElementById("orderModalHeading").textContent = customHeading || "✅ መልዕክትዎ ኮፒ ተደርጓል!";
-      document.getElementById("orderModalInstruction").innerHTML = customInstruction || (
-        "<strong>መመሪያ፦</strong> መልዕክትዎ <strong>ኮፒ (Copy)</strong> ተደርጓል።<br/>" +
-        "ከታች <strong>«ወደ Telegram ግባ»</strong> ሲነኩ ጽሁፉ በራስ-ሰር ከገባ <strong>Send</strong> ይበሉ፤ <strong>ባዶ ሆኖ ከከፈተ</strong> በመልዕክት ሳጥኑ ላይ ተጭነው <strong>Paste</strong> በማለት ይላኩ።"
-      );
-      document.getElementById("orderPreviewText").textContent = finalText;
-
-      const copyBtn = document.getElementById("copyAgainBtn");
-      copyBtn.textContent = "📋 ድጋሚ ኮፒ አድርግ (Copy)";
-      copyBtn.onclick = function () {
-        copyToClipboard(finalText);
-        copyBtn.textContent = "✅ ኮፒ ተደርጓል!";
-        setTimeout(() => {
-          copyBtn.textContent = "📋 ድጋሚ ኮፒ አድርግ (Copy)";
-        }, 1800);
-      };
-
-      const goBtn = document.getElementById("goTelegramBtn");
-      goBtn.setAttribute("href", tgUrl);
-      goBtn.onclick = function () {
-        copyToClipboard(finalText);
-      };
-
-      document.getElementById("orderReadyModal").style.display = "flex";
+    // ኮፒ ሳያደርግ በቀጥታ ወደ Telegram መልዕክት ሊንክ የሚወስድ ተግባር
+    function openTelegramLink(username, text) {
+      const tgUrl = buildTelegramUrl(username, text);
+      try {
+        window.location.href = tgUrl;
+      } catch (_) {
+        window.open(tgUrl, "_blank", "noopener,noreferrer");
+      }
     }
 
     function getCustomerSummaryParts() {
@@ -1449,12 +1385,7 @@
         lines.push(custParts.join(" | "));
       }
 
-      openTelegramLink(
-        TELEGRAM_USERNAME,
-        lines.join("\n"),
-        "✅ አሁን ወደ Telegram ይግቡና Screenshot ይላኩ!",
-        "<strong>ቀጣይ እርምጃ፦</strong> ሊንኩን ለ3 ጓደኞች ካጋሩ በኋላ ከታች <strong>«ወደ Telegram ግባ»</strong> ይንኩ፣ መልዕክቱን ይላኩ እና የ TikTok Follow <strong>Screenshot</strong> አያይዘው ይላኩ!"
-      );
+      openTelegramLink(TELEGRAM_USERNAME, lines.join("\n"));
     }
 
     function selectClubForPrize(clubKey) {
@@ -1485,7 +1416,6 @@
             proceedToClubTelegram(club);
           });
       } else {
-        copyToClipboard(shareText);
         isClubShareBusy = false;
         proceedToClubTelegram(club);
       }
