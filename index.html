@@ -438,10 +438,10 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .size-chip {
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-radius: 10px;
       border: 1.5px solid #cbd5e1;
       background: #f8fafc;
@@ -453,6 +453,23 @@
       border-color: var(--green);
       background: var(--green-soft);
       color: var(--green-dark);
+    }
+
+    .detail-qty-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .detail-qty-input {
+      width: 84px;
+      padding: 8px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      text-align: center;
+      background: #f8fafc;
     }
 
     .bottom-nav {
@@ -569,8 +586,8 @@
     }
     .detail-hero {
       width: 100%;
-      min-height: 62vh;
-      max-height: 75vh;
+      min-height: 55vh;
+      max-height: 70vh;
       border-radius: 14px;
       background: #ffffff;
       border: 1px solid var(--border);
@@ -586,7 +603,7 @@
     .detail-hero img {
       width: 100%;
       height: 100%;
-      max-height: 72vh;
+      max-height: 68vh;
       object-fit: contain;
       display: block;
     }
@@ -722,7 +739,7 @@
         type="search"
         id="searchInput"
         class="search-input"
-        placeholder="ምርት ይፈልጉ (ማሊያ፣ ቲሸርት፣ ኤሌክትሮኒክስ፣ ጌጣጌጥ፣ የቤት ዕቃ)..."
+        placeholder="ምርት ይፈልጉ (ማሊያ፣ ታኬታ፣ AIR FORSE1፣ ጌጣጌጥ፣ የቤት ዕቃ)..."
         oninput="onSearchChange()"
       />
       <button type="button" id="clearSearchBtn" class="clear-btn" onclick="resetSearch()">✕</button>
@@ -843,7 +860,7 @@
     <div class="box-card">
       <h2 class="section-title" style="margin-bottom: 8px;">ትዕዛዞች (Orders)</h2>
       <p style="margin:0; font-size:13.5px; color:var(--muted);">
-        ትዕዛዝ ሲልኩ የተመዘገበው <strong>ስምዎ</strong>፣ <strong>ስልክ ቁጥርዎ</strong>፣ <strong>ቀበሌዎ</strong> እና <strong>አገር/ከተማዎ</strong> ከተመረጠው <strong>ሳይዝ</strong>፣ <strong>የፎቶ ሊንክ</strong> ወይም <strong>የሰርፕራይዝ ፓኬጅ</strong> ጋር በ Telegram ይላካል።
+        ትዕዛዝ ሲልኩ የተመዘገበው <strong>ስምዎ</strong>፣ <strong>ስልክ ቁጥርዎ</strong>፣ <strong>ቀበሌዎ</strong> እና <strong>አገር/ከተማዎ</strong> ከተመረጠው <strong>ሳይዝ/ቁጥር</strong>፣ <strong>የፎቶ ሊንክ</strong> ወይም <strong>የሰርፕራይዝ ፓኬጅ</strong> ጋር በ Telegram ይላካል።
       </p>
     </div>
   </div>
@@ -939,13 +956,29 @@
       <div class="detail-hero" id="detailHero" onclick="openLightboxFromDetail()"></div>
       <h2 id="detailTitle" style="margin:0 0 6px; font-size:21px; font-weight:800;"></h2>
       <div class="prod-price" id="detailPrice" style="font-size:18px; margin-bottom:14px;"></div>
-      <label>ሳይዝ ይምረጡ (Size)</label>
+
+      <label>ሳይዝ / ቁጥር ይምረጡ (Size / Number)</label>
       <div class="size-chips" id="detailSizes">
         <button type="button" class="size-chip" onclick="selectSize(this, 'S')">S</button>
         <button type="button" class="size-chip active" onclick="selectSize(this, 'M')">M</button>
         <button type="button" class="size-chip" onclick="selectSize(this, 'L')">L</button>
         <button type="button" class="size-chip" onclick="selectSize(this, 'XL')">XL</button>
+        <button type="button" class="size-chip" onclick="selectSize(this, '38')">38</button>
+        <button type="button" class="size-chip" onclick="selectSize(this, '39')">39</button>
+        <button type="button" class="size-chip" onclick="selectSize(this, '40')">40</button>
+        <button type="button" class="size-chip" onclick="selectSize(this, '41')">41</button>
+        <button type="button" class="size-chip" onclick="selectSize(this, '42')">42</button>
+        <button type="button" class="size-chip" onclick="selectSize(this, '43')">43</button>
+        <button type="button" class="size-chip" onclick="selectSize(this, '44')">44</button>
       </div>
+
+      <label for="detailQtyInput">ብዛት በቁጥር ይምረጡ (Quantity)</label>
+      <div class="detail-qty-row">
+        <button type="button" class="qty-btn" onclick="stepDetailQty(-1)">−</button>
+        <input type="number" id="detailQtyInput" class="detail-qty-input" min="1" value="1" oninput="onDetailQtyInput()" />
+        <button type="button" class="qty-btn add" onclick="stepDetailQty(1)">+</button>
+      </div>
+
       <button type="button" class="primary-btn" id="detailDirectOrderBtn" style="margin-bottom:8px;">አሁኑኑ እዘዝ (ለዚያው እቃ ብቻ)</button>
       <button type="button" class="primary-btn" id="detailAddCartBtn">ወደ ቅርጫት ጨምር</button>
       <button type="button" class="secondary-btn" onclick="closeDetailModal()">ተመለስ</button>
@@ -1040,7 +1073,14 @@
       { id: 19, name: "ታኬታ ጫማ 5", category: "sports", price: 3300, emoji: "👟", offer: "", isNew: true, img: "B5.webp" },
       { id: 20, name: "ታኬታ ጫማ 6", category: "sports", price: 3300, emoji: "👟", offer: "", isNew: true, img: "B6.jpg" },
       { id: 21, name: "ታኬታ ጫማ 7", category: "sports", price: 3300, emoji: "👟", offer: "", isNew: true, img: "B7.jpg" },
-      { id: 22, name: "ታኬታ ጫማ 8", category: "sports", price: 3300, emoji: "👟", offer: "", isNew: true, img: "B8.jpg" }
+      { id: 22, name: "ታኬታ ጫማ 8", category: "sports", price: 3300, emoji: "👟", offer: "", isNew: true, img: "B8.jpg" },
+      { id: 23, name: "AIR FORSE1 1", category: "clothing", price: 3800, emoji: "👟", offer: "", isNew: true, img: "D1.jpg" },
+      { id: 24, name: "AIR FORSE1 2", category: "clothing", price: 3800, emoji: "👟", offer: "", isNew: true, img: "D2.jpg" },
+      { id: 25, name: "AIR FORSE1 3", category: "clothing", price: 3800, emoji: "👟", offer: "", isNew: true, img: "D3.jpg" },
+      { id: 26, name: "AIR FORSE1 4", category: "clothing", price: 3800, emoji: "👟", offer: "", isNew: true, img: "D4.jpg" },
+      { id: 27, name: "AIR FORSE1 5", category: "clothing", price: 3800, emoji: "👟", offer: "", isNew: true, img: "D5.jpg" },
+      { id: 28, name: "AIR FORSE1 6", category: "clothing", price: 3800, emoji: "👟", offer: "", isNew: true, img: "D6.webp" },
+      { id: 29, name: "AIR FORSE1 7", category: "clothing", price: 3800, emoji: "👟", offer: "", isNew: true, img: "D7.jpg" }
     ];
 
     // የቆየውን የምርት ካሽ ከስልኩ ላይ እናጸዳለን
@@ -1055,6 +1095,7 @@
     let activeCategory = "all";
     let detailProductId = null;
     let selectedSize = "M";
+    let detailQty = 1;
     let questionProduct = null;
     let isSendingSurprise = false;
 
@@ -1160,18 +1201,18 @@
       return parts;
     }
 
-    function orderSingleItemNow(productId, size = "M") {
+    function orderSingleItemNow(productId, size = "M", customQty = null) {
       const prod = PRODUCTS.find(p => p.id === productId);
       if (!prod) return;
 
-      const qty = Math.max(1, getCartQty(productId));
+      const qty = customQty !== null ? Math.max(1, Number(customQty) || 1) : Math.max(1, getCartQty(productId));
       const unitPrice = Number(prod.price);
       const lineTotal = unitPrice * qty;
       const photoUrl = getProductPhotoUrl(prod.id);
 
       const lines = [
         "ትዕዛዝ: " + prod.name,
-        "ሳይዝ: " + size + " | ብዛት: " + qty + " | ዋጋ: " + lineTotal.toLocaleString() + " Br"
+        "ሳይዝ/ቁጥር: " + size + " | ብዛት: " + qty + " | ዋጋ: " + lineTotal.toLocaleString() + " Br"
       ];
       if (photoUrl) {
         lines.push("ፎቶ: " + photoUrl);
@@ -1425,15 +1466,16 @@
       renderProductsGrid();
     }
 
-    function changeQty(productId, delta, size = "M") {
+    function changeQty(productId, delta, size = "M", addQty = 1) {
       const prod = PRODUCTS.find(p => p.id === productId);
       if (!prod) return;
       if (delta > 0) {
+        const inc = Math.max(1, Number(addQty) || 1);
         const idx = cart.findIndex(c => c.id === productId && (c.size || "M") === size);
         if (idx > -1) {
-          cart[idx].qty += delta;
+          cart[idx].qty += inc;
         } else {
-          cart.push({ id: prod.id, name: prod.name, price: Number(prod.price), qty: 1, size });
+          cart.push({ id: prod.id, name: prod.name, price: Number(prod.price), qty: inc, size });
         }
       } else if (delta < 0) {
         for (let i = cart.length - 1; i >= 0; i--) {
@@ -1469,7 +1511,7 @@
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); font-size:13.5px;">
             <div>
-              <strong>${item.name}</strong> (ሳይዝ: ${item.size || "M"}) × ${item.qty}
+              <strong>${item.name}</strong> (ሳይዝ/ቁጥር: ${item.size || "M"}) × ${item.qty}
             </div>
             <strong>${lineTotal.toLocaleString()} Br</strong>
           </div>
@@ -1511,11 +1553,26 @@
       openTelegramLink(TELEGRAM_USERNAME, lines.join("\n"));
     }
 
+    function stepDetailQty(delta) {
+      const input = document.getElementById("detailQtyInput");
+      const next = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
+      detailQty = next;
+      input.value = String(next);
+    }
+
+    function onDetailQtyInput() {
+      const input = document.getElementById("detailQtyInput");
+      const val = parseInt(input.value, 10);
+      detailQty = Number.isFinite(val) && val >= 1 ? val : 1;
+    }
+
     function openDetailModal(productId) {
       const prod = PRODUCTS.find(p => p.id === productId);
       if (!prod) return;
       detailProductId = productId;
       selectedSize = "M";
+      detailQty = 1;
+      document.getElementById("detailQtyInput").value = "1";
       document.querySelectorAll("#detailSizes .size-chip").forEach(btn => {
         btn.classList.toggle("active", btn.textContent.trim() === "M");
       });
@@ -1524,10 +1581,12 @@
       document.getElementById("detailTitle").textContent = prod.name;
       document.getElementById("detailPrice").textContent = `${Number(prod.price).toLocaleString()} Br`;
       document.getElementById("detailDirectOrderBtn").onclick = function () {
-        orderSingleItemNow(detailProductId, selectedSize);
+        onDetailQtyInput();
+        orderSingleItemNow(detailProductId, selectedSize, detailQty);
       };
       document.getElementById("detailAddCartBtn").onclick = function () {
-        changeQty(detailProductId, 1, selectedSize);
+        onDetailQtyInput();
+        changeQty(detailProductId, 1, selectedSize, detailQty);
         closeDetailModal();
         switchTab("cart");
       };
