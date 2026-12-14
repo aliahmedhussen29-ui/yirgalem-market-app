@@ -475,6 +475,13 @@
       background: var(--green-soft);
       color: var(--green-dark);
     }
+    .club-status-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--green-dark);
+      font-weight: 700;
+      min-height: 16px;
+    }
 
     .view-panel { display: none; padding: 14px; }
     .view-panel.active { display: block; }
@@ -900,25 +907,25 @@
     <!-- CLUB JERSEY PRIZE RIVALRY SECTION (FROM THE BOTTOM AFTER PRODUCTS) -->
     <section class="section" id="clubPrizeSection" style="padding-top: 4px;">
       <div class="prize-card">
-        <span class="prize-badge">⚽ የክለቦች የማልያ ሽልማት ፉክክር</span>
+        <span class="prize-badge">🎁 የማልያዎች ሽልማት • የክለቦች ፉክክር</span>
         <h2 class="section-title" style="margin-bottom: 6px; font-size: 18px;">
-          የክለብዎ ፐርሰንት ከፍ እንዲል ይሳተፉ!
+          የማልያዎች ሽልማት — የክለብዎ ፐርሰንት ከፍ እንዲል ይሳተፉ!
         </h2>
         <p style="margin: 0 0 10px; font-size: 13px; color: var(--muted); line-height: 1.55;">
-          የይርጋለም ማርኬት ለብዙ ሰዎች እንዲዳረስ የተዘጋጀ የማልያ ሽልማት ፉክክር ነው። የራስዎን ክለብ ይምረጡና ለ3 የክለብዎ ደጋፊ ጓደኞች ያጋሩ።
+          የይርጋለም ማርኬት ለብዙ ሰዎች እንዲዳረስ የተዘጋጀ የማልያዎች ሽልማት ፉክክር ነው። ከታች ክለብዎን ሲነኩ መጀመሪያ ለ3 ጓደኞች ማጋሪያ ይከፈታል፣ ከዚያ ወደ Telegram ይወስድዎታል።
         </p>
 
         <div class="prize-steps">
           <strong>እንዴት ይሳተፋሉ?</strong><br/>
           1️⃣ በመጀመሪያ የ TikTok አካውንታችንን <strong>Follow</strong> ያድርጉና <strong>Screenshot</strong> ያንሱ።<br/>
-          2️⃣ የክለብዎ ፐርሰንት እንዲጨምር የማርኬቱን ሊንክ ለ <strong>3 የክለብዎ ደጋፊ ጓደኞች</strong> ያጋሩ።<br/>
-          3️⃣ ከታች የራስዎን ክለብ ይንኩና በ Telegram ላይ <strong>Screenshot</strong> ጋር ይላኩ።
+          2️⃣ ከታች የሚደግፉትን ክለብ ሲነኩ መጀመሪያ በ <strong>Telegram / መልዕክት / Imo</strong> ለ <strong>3 የክለብዎ ደጋፊ ጓደኞች</strong> ያጋሩ።<br/>
+          3️⃣ ከዚያ በ Telegram ላይ የ TikTok Follow <strong>Screenshot</strong> አያይዘው ይላኩ።
         </div>
 
         <div class="club-standings-box" id="clubStandingsList"></div>
 
         <div style="font-size: 13px; font-weight: 800; margin-bottom: 8px; color: var(--green-dark);">
-          የሚደግፉትን ክለብ ይምረጡ፦
+          የሚደግፉትን ክለብ ይንኩ (መጀመሪያ ለ3 ጓደኞች ያጋራል -> ቀጥሎ Telegram)፦
         </div>
         <div class="club-pick-grid">
           <button type="button" class="club-pick-btn" onclick="selectClubForPrize('arsenal')">🔴 አርሰናል</button>
@@ -926,6 +933,7 @@
           <button type="button" class="club-pick-btn" onclick="selectClubForPrize('city')">🔵 ማንቸስተር ሲቲ</button>
           <button type="button" class="club-pick-btn" onclick="selectClubForPrize('liverpool')">🔴 ሊቨርፑል</button>
         </div>
+        <div class="club-status-note" id="clubStatusNote"></div>
       </div>
     </section>
   </div>
@@ -1012,10 +1020,10 @@
   <!-- ORDER READY / CLIPBOARD CONFIRMATION MODAL -->
   <div class="overlay-modal" id="orderReadyModal">
     <div class="modal-box">
-      <h3>✅ መልዕክትዎ ኮፒ ተደርጓል!</h3>
-      <div class="copy-banner-alert">
+      <h3 id="orderModalHeading">✅ መልዕክትዎ ኮፒ ተደርጓል!</h3>
+      <div class="copy-banner-alert" id="orderModalInstruction">
         <strong>መመሪያ፦</strong> መልዕክትዎ <strong>ኮፒ (Copy)</strong> ተደርጓል።<br/>
-        ከታች <strong>«ወደ Telegram ግባ»</strong> ሲነኩ ጽሁፉ በራስ-ሰር ከገባ <strong>Send</strong> ይበሉ፤ <strong>ባዶ ሆኖ ከከፈተ</strong> በመልዕክት ሳጥኑ ላይ ተጭነው <strong>Paste</strong> በማለት ይላኩ። የ TikTok Follow <strong>Screenshot</strong> ማያያዝዎን አይርሱ!
+        ከታች <strong>«ወደ Telegram ግባ»</strong> ሲነኩ ጽሁፉ በራስ-ሰር ከገባ <strong>Send</strong> ይበሉ፤ <strong>ባዶ ሆኖ ከከፈተ</strong> በመልዕክት ሳጥኑ ላይ ተጭነው <strong>Paste</strong> በማለት ይላኩ።
       </div>
       <div class="order-preview-box" id="orderPreviewText"></div>
       <a id="goTelegramBtn" href="https://t.me/Yrgalem_market" target="_blank" rel="noopener noreferrer" class="primary-btn" style="margin-bottom:8px;">
@@ -1146,13 +1154,16 @@
     // ወደፊት የሰርፕራይዝ ዴሊቨሪ ልጆቹ ዩዘር ሲገኝ እዚህ ብቻ እንቀይረዋለን
     const SURPRISE_TELEGRAM_USERNAME = "Yrgalem_market";
 
-    // የ4 ክለቦች ፉክክር ፐርሰንት (ድምሩ 100%)
-    const CLUB_STANDINGS = {
+    // የ4 ክለቦች መነሻ ፐርሰንት (ድምሩ 100%)
+    const DEFAULT_CLUB_STANDINGS = {
       arsenal: { name: "አርሰናል", percent: 34, color: "#dc2626" },
       united: { name: "ማንቸስተር ዩናይትድ", percent: 26, color: "#475569" },
       city: { name: "ማንቸስተር ሲቲ", percent: 22, color: "#0284c7" },
       liverpool: { name: "ሊቨርፑል", percent: 18, color: "#e11d48" }
     };
+
+    const CLUB_STANDINGS_KEY = "ym_club_standings_v1";
+    const CLUB_PICKED_KEY = "ym_club_picked_v1";
 
     const CATEGORY_META = {
       clothing: { label: "አልባሳት", emoji: "👕" },
@@ -1222,12 +1233,37 @@
     let customer = JSON.parse(localStorage.getItem("ym_customer") || "null");
     let seenProducts = JSON.parse(localStorage.getItem("ym_seen_products") || "[]");
 
+    function loadClubStandings() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CLUB_STANDINGS_KEY) || "null");
+        if (saved && saved.arsenal && saved.united && saved.city && saved.liverpool) {
+          return saved;
+        }
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(DEFAULT_CLUB_STANDINGS));
+    }
+
+    function saveClubStandings(standings) {
+      localStorage.setItem(CLUB_STANDINGS_KEY, JSON.stringify(standings));
+    }
+
+    function getPickedClub() {
+      return localStorage.getItem(CLUB_PICKED_KEY) || "";
+    }
+
+    function setPickedClub(clubKey) {
+      localStorage.setItem(CLUB_PICKED_KEY, clubKey);
+    }
+
+    let clubStandings = loadClubStandings();
+
     let activeCategory = "all";
     let detailProductId = null;
     let selectedSize = "M";
     let detailQty = 1;
     let questionProduct = null;
     let isSendingSurprise = false;
+    let isClubShareBusy = false;
 
     function saveCart() {
       localStorage.setItem("ym_cart", JSON.stringify(cart));
@@ -1271,6 +1307,16 @@
       return origin + dir + prod.img;
     }
 
+    function getCleanAppShareUrl() {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("_t");
+        return url.toString();
+      } catch (_) {
+        return window.location.href;
+      }
+    }
+
     function copyToClipboard(text) {
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1299,13 +1345,18 @@
       return "https://t.me/" + cleanUser + "?text=" + encoded;
     }
 
-    function openTelegramLink(username, text) {
+    function openTelegramLink(username, text, customHeading = "", customInstruction = "") {
       const cleanUser = String(username || "").replace(/^@/, "").trim();
       const finalText = String(text || "").trim();
 
       copyToClipboard(finalText);
 
       const tgUrl = buildTelegramUrl(cleanUser, finalText);
+      document.getElementById("orderModalHeading").textContent = customHeading || "✅ መልዕክትዎ ኮፒ ተደርጓል!";
+      document.getElementById("orderModalInstruction").innerHTML = customInstruction || (
+        "<strong>መመሪያ፦</strong> መልዕክትዎ <strong>ኮፒ (Copy)</strong> ተደርጓል።<br/>" +
+        "ከታች <strong>«ወደ Telegram ግባ»</strong> ሲነኩ ጽሁፉ በራስ-ሰር ከገባ <strong>Send</strong> ይበሉ፤ <strong>ባዶ ሆኖ ከከፈተ</strong> በመልዕክት ሳጥኑ ላይ ተጭነው <strong>Paste</strong> በማለት ይላኩ።"
+      );
       document.getElementById("orderPreviewText").textContent = finalText;
 
       const copyBtn = document.getElementById("copyAgainBtn");
@@ -1336,10 +1387,36 @@
       return parts;
     }
 
+    function adjustClubStandingsOnPick(chosenKey) {
+      const keys = Object.keys(clubStandings);
+      if (!clubStandings[chosenKey]) return false;
+
+      if (getPickedClub() === chosenKey) {
+        return false;
+      }
+
+      // ከሌሎች ክለቦች በቅደም-ተከተል 1% ቀንሶ ለተመረጠው ክለብ 1% እንዲጨምር (ድምሩ 100% ሆኖ ይቆያል)
+      const others = keys
+        .filter(k => k !== chosenKey && clubStandings[k].percent > 1)
+        .sort((a, b) => clubStandings[b].percent - clubStandings[a].percent);
+
+      if (others.length === 0) return false;
+
+      const donorKey = others[0];
+      clubStandings[donorKey].percent -= 1;
+      clubStandings[chosenKey].percent += 1;
+
+      saveClubStandings(clubStandings);
+      setPickedClub(chosenKey);
+      return true;
+    }
+
     function renderClubStandings() {
       const container = document.getElementById("clubStandingsList");
+      const statusEl = document.getElementById("clubStatusNote");
       if (!container) return;
-      const items = Object.values(CLUB_STANDINGS);
+
+      const items = Object.values(clubStandings);
       container.innerHTML = items.map(club => `
         <div class="club-row">
           <div class="club-row-head">
@@ -1351,14 +1428,18 @@
           </div>
         </div>
       `).join("");
+
+      const picked = getPickedClub();
+      if (statusEl && picked && clubStandings[picked]) {
+        statusEl.textContent = `የመረጡት ክለብ፦ ${clubStandings[picked].name} (${clubStandings[picked].percent}%)`;
+      } else if (statusEl) {
+        statusEl.textContent = "";
+      }
     }
 
-    function selectClubForPrize(clubKey) {
-      const club = CLUB_STANDINGS[clubKey];
-      if (!club) return;
-
+    function proceedToClubTelegram(club) {
       const lines = [
-        "የማልያ ሽልማት — የክለብ ፉክክር",
+        "የማልያዎች ሽልማት — የክለቦች ፉክክር",
         "የተመረጠ ክለብ: " + club.name + " (" + club.percent + "%)",
         "የክለቤ ፐርሰንት ከፍ እንዲል ለ3 የ" + club.name + " ደጋፊ ጓደኞቼ ሊንኩን አጋርቻለሁ፣ የ TikTok Follow Screenshot-ም አያይዤ ልኬያለሁ!"
       ];
@@ -1368,7 +1449,46 @@
         lines.push(custParts.join(" | "));
       }
 
-      openTelegramLink(TELEGRAM_USERNAME, lines.join("\n"));
+      openTelegramLink(
+        TELEGRAM_USERNAME,
+        lines.join("\n"),
+        "✅ አሁን ወደ Telegram ይግቡና Screenshot ይላኩ!",
+        "<strong>ቀጣይ እርምጃ፦</strong> ሊንኩን ለ3 ጓደኞች ካጋሩ በኋላ ከታች <strong>«ወደ Telegram ግባ»</strong> ይንኩ፣ መልዕክቱን ይላኩ እና የ TikTok Follow <strong>Screenshot</strong> አያይዘው ይላኩ!"
+      );
+    }
+
+    function selectClubForPrize(clubKey) {
+      if (isClubShareBusy) return;
+      const club = clubStandings[clubKey];
+      if (!club) return;
+
+      isClubShareBusy = true;
+
+      adjustClubStandingsOnPick(clubKey);
+      renderClubStandings();
+
+      const shareUrl = getCleanAppShareUrl();
+      const shareText =
+        "⚽ የማልያዎች ሽልማት — የክለቦች ፉክክር!\n" +
+        "የ" + club.name + " ደጋፊ ነኝ፤ ክለባችን እንዲቀድም ለ3 የ" + club.name + " ደጋፊ ጓደኞቼ ልኬዋለሁ። አንተም/አንቺም ተሳተፉ!\n" +
+        shareUrl;
+
+      if (navigator.share) {
+        navigator.share({
+          title: "ይርጋለም ማርኬት — የማልያዎች ሽልማት",
+          text: shareText,
+          url: shareUrl
+        })
+          .catch(() => {})
+          .finally(() => {
+            isClubShareBusy = false;
+            proceedToClubTelegram(club);
+          });
+      } else {
+        copyToClipboard(shareText);
+        isClubShareBusy = false;
+        proceedToClubTelegram(club);
+      }
     }
 
     function orderSingleItemNow(productId, size = "M", customQty = null) {
