@@ -760,26 +760,16 @@
       margin: 0 auto 10px;
       display: block;
     }
-    .surprise-pkg-card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 15px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      margin-bottom: 10px;
-      border-left: 4px solid var(--green);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .surprise-pkg-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-    .surprise-pkg-desc {
+    .coming-soon-pill {
+      display: inline-block;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1.5px solid #fdba74;
       font-size: 13px;
-      color: var(--muted);
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin: 8px 0 12px;
     }
   </style>
 </head>
@@ -880,7 +870,7 @@
       <div class="products-grid" id="productsGrid"></div>
     </section>
 
-    <!-- CLUB JERSEY PRIZE RIVALRY SECTION (FROM THE BOTTOM AFTER PRODUCTS) -->
+    <!-- CLUB JERSEY PRIZE RIVALRY SECTION -->
     <section class="section" id="clubPrizeSection" style="padding-top: 4px;">
       <div class="prize-card">
         <span class="prize-badge">🎁 የማልያዎች ሽልማት • የክለቦች ፉክክር</span>
@@ -914,19 +904,17 @@
     </section>
   </div>
 
-  <!-- SURPRISE DELIVERY PORTAL VIEW -->
+  <!-- SURPRISE DELIVERY PORTAL VIEW (COMING SOON) -->
   <div id="surprisePortalView" class="view-panel">
-    <div class="box-card" style="text-align:center;">
-      <div style="display:flex; justify-content:flex-start; margin-bottom:10px;">
-        <button type="button" class="home-pill" onclick="closeSurprisePortal()">← ተመለስ / Home</button>
-      </div>
+    <div class="box-card" style="text-align:center; padding: 28px 18px;">
       <img src="A10.jpg" alt="ይርጋለም ሰርፕራይዝ ዴሊቨሪ" class="surprise-logo-banner" />
-      <h2 class="section-title" style="justify-content:center; margin-bottom:6px;">🎁 ይርጋለም ሰርፕራይዝ ዴሊቨሪ</h2>
-      <p style="margin:0; font-size:13px; color:var(--muted);">
-        የሚፈልጉትን የሰርፕራይዝ ፓኬጅ ከ1 እስከ 5 በጽሁፍ ይምረጡና ከተመዘገበው መረጃዎ ጋር በቀጥታ በ Telegram ትዕዛዝ ይላኩ።
+      <div class="coming-soon-pill">⏳ Coming Soon • በመምጣት ላይ</div>
+      <h2 class="section-title" style="margin-bottom:8px;">🎁 ይርጋለም ሰርፕራይዝ ዴሊቨሪ</h2>
+      <p style="margin:0 0 20px; font-size:14px; color:var(--muted); line-height:1.6;">
+        ይህ አገልግሎት በቅርቡ ይጀምራል። አዳዲስ የሰርፕራይዝ ፓኬጆች ሲዘጋጁ እዚህ ላይ ይፋ ይሆናሉ።
       </p>
+      <button type="button" class="primary-btn" onclick="closeSurprisePortal()">← ተመለስ</button>
     </div>
-    <div id="surprisePackagesList"></div>
   </div>
 
   <!-- CART VIEW -->
@@ -957,7 +945,7 @@
     <div class="box-card">
       <h2 class="section-title" style="margin-bottom: 8px;">ትዕዛዞች (Orders)</h2>
       <p style="margin:0; font-size:13.5px; color:var(--muted);">
-        ትዕዛዝ ሲልኩ የተመዘገበው <strong>ስምዎ</strong>፣ <strong>ስልክ ቁጥርዎ</strong>፣ <strong>ቀበሌዎ</strong> እና <strong>አገር/ከተማዎ</strong> ከተመረጠው <strong>ሳይዝ/ቁጥር</strong>፣ <strong>የፎቶ ሊንክ</strong> ወይም <strong>የሰርፕራይዝ ፓኬጅ</strong> ጋር በ Telegram ይላካል።
+        ትዕዛዝ ሲልኩ የተመዘገበው <strong>ስምዎ</strong>፣ <strong>ስልክ ቁጥርዎ</strong>፣ <strong>ቀበሌዎ</strong> እና <strong>አገር/ከተማዎ</strong> ከተመረጠው <strong>ሳይዝ/ቁጥር</strong> እና <strong>የፎቶ ሊንክ</strong> ጋር በ Telegram ይላካል።
       </p>
     </div>
   </div>
@@ -1106,8 +1094,6 @@
 
   <script>
     const TELEGRAM_USERNAME = "Yrgalem_market";
-    // ወደፊት የሰርፕራይዝ ዴሊቨሪ ልጆቹ ዩዘር ሲገኝ እዚህ ብቻ እንቀይረዋለን
-    const SURPRISE_TELEGRAM_USERNAME = "Yrgalem_market";
 
     // የ4 ክለቦች መነሻ ፐርሰንት (ድምሩ 100%)
     const DEFAULT_CLUB_STANDINGS = {
@@ -1128,14 +1114,6 @@
       jewelry: { label: "ጌጣጌጥ", emoji: "💍" },
       homeware: { label: "የቤት ዕቃዎች", emoji: "🏠" }
     };
-
-    const SURPRISE_PACKAGES = [
-      { num: "1", title: "ፉል ፓኬጅ", details: "ኬክ + ቸኮሌት + አበባ + የሰርፕራይዝ መልዕክት" },
-      { num: "2", title: "ኬክ እና ቸኮሌት ፓኬጅ", details: "ኬክ + ቸኮሌት + የሰርፕራይዝ መልዕክት" },
-      { num: "3", title: "ኬክ እና አበባ ፓኬጅ", details: "ኬክ + አበባ + የሰርፕራይዝ መልዕክት" },
-      { num: "4", title: "የልደት / የፍቅር ኬክ ፓኬጅ", details: "ልዩ የልደት ወይም የፍቅር ኬክ (ለፍቅረኛ፣ ለባል/ሚስት፣ ለጓደኛ) + የሰርፕራይዝ መልዕክት" },
-      { num: "5", title: "ልዩ ሰርፕራይዝ ፓኬጅ", details: "የራስ ምርጫ / ልዩ ጥያቄ + የሰርፕራይዝ መልዕክት" }
-    ];
 
     // አዳዲስ እቃዎችን እዚህ ዝርዝር ውስጥ ስትጨምር ደንበኞች ዳታ አብርተው ወደ አፑ ሲገቡ ወዲያው ይመጣላቸዋል
     const PRODUCTS = [
@@ -1203,11 +1181,11 @@
       { id: 62, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F23.jpg" },
       { id: 63, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F24.jpeg" },
       { id: 64, name: "ማልያ", category: "sports", price: 950, emoji: "👕", offer: "", isNew: true, img: "F25.jpeg" },
-      { id: 65, name: "የእህልና ቅመም መፍጫ ማሽን (MF-400G)", category: "homeware", price: 7500, emoji: "⚙️", offer: "", isNew: true, img: "G1.jpg" },
-      { id: 66, name: "ብሌንደር 3-በ-1 (AFRAN)", category: "homeware", price: 6500, emoji: "🫙", offer: "", isNew: true, img: "G2.jpg" },
-      { id: 67, name: "ብሌንደር 2-በ-1 (IPCONE)", category: "homeware", price: 4000, emoji: "🫙", offer: "", isNew: true, img: "G3.jpg" },
-      { id: 68, name: "የሽንኩርትና ስጋ መፍጫ (ቾፐር)", category: "homeware", price: 4000, emoji: "🔪", offer: "", isNew: true, img: "G4.jpg" },
-      { id: 69, name: "የውሃ ማጣሪያ ማሽን (Korea King)", category: "homeware", price: 7000, emoji: "💧", offer: "", isNew: true, img: "G5.jpg" },
+      { id: 65, name: "የእህልና ቅመም መፍጫ ማሽን", category: "homeware", price: 7500, emoji: "⚙️", offer: "", isNew: true, img: "G1.jpg" },
+      { id: 66, name: "ብሌንደር 3-በ-1", category: "homeware", price: 6500, emoji: "🫙", offer: "", isNew: true, img: "G2.jpg" },
+      { id: 67, name: "ብሌንደር 2-በ-1", category: "homeware", price: 4000, emoji: "🫙", offer: "", isNew: true, img: "G3.jpg" },
+      { id: 68, name: "የሽንኩርትና ስጋ መፍጫ", category: "homeware", price: 4000, emoji: "🔪", offer: "", isNew: true, img: "G4.jpg" },
+      { id: 69, name: "የውሃ ማጣሪያ ማሽን", category: "homeware", price: 7000, emoji: "💧", offer: "", isNew: true, img: "G5.jpg" },
       { id: 70, name: "ትልቅ የስጋና ሽንኩርት መፍጫ", category: "homeware", price: 7000, emoji: "🥩", offer: "", isNew: true, img: "G6.jpg" }
     ];
 
@@ -1248,7 +1226,6 @@
     let selectedSize = "M";
     let detailQty = 1;
     let questionProduct = null;
-    let isSendingSurprise = false;
     let isClubShareBusy = false;
 
     function saveCart() {
@@ -1337,7 +1314,6 @@
         return false;
       }
 
-      // ከሌሎች ክለቦች በቅደም-ተከተል 1% ቀንሶ ለተመረጠው ክለብ 1% እንዲጨምር (ድምሩ 100% ሆኖ ይቆያል)
       const others = keys
         .filter(k => k !== chosenKey && clubStandings[k].percent > 1)
         .sort((a, b) => clubStandings[b].percent - clubStandings[a].percent);
@@ -1904,29 +1880,7 @@
       `).join("");
     }
 
-    function renderSurprisePackages() {
-      const list = document.getElementById("surprisePackagesList");
-      if (!list) return;
-      list.innerHTML = SURPRISE_PACKAGES.map(pkg => `
-        <div class="surprise-pkg-card">
-          <div>
-            <div class="surprise-pkg-title">${pkg.num}. ${pkg.title}</div>
-            <div class="surprise-pkg-desc">${pkg.details}</div>
-          </div>
-          <button
-            type="button"
-            class="buy-now-btn"
-            style="padding:9px 14px; font-size:13px; white-space:nowrap;"
-            onclick='orderSurprisePackage(${JSON.stringify(pkg.num + ". " + pkg.title + " - " + pkg.details)})'
-          >
-            እዘዝ
-          </button>
-        </div>
-      `).join("");
-    }
-
     function openSurprisePortal() {
-      renderSurprisePackages();
       document.querySelectorAll(".view-panel").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("searchSection").style.display = "none";
@@ -1938,32 +1892,6 @@
       document.getElementById("surprisePortalView").classList.remove("active");
       document.getElementById("searchSection").style.display = "";
       switchTab("home");
-    }
-
-    function orderSurprisePackage(packageSummary) {
-      if (isSendingSurprise) return;
-      isSendingSurprise = true;
-
-      try {
-        const recipient = (prompt("ለማን ነው? (ለምሳሌ፡ ፍቅረኛ፣ ባል፣ ሚስት፣ ጓደኛ)", "") || "").trim() || "አልተጠቀሰም";
-        const schedule = (prompt("የሚደርስበት ቀን እና ሰዓት?", "") || "").trim() || "አልተጠቀሰም";
-        const note = (prompt("የሰርፕራይዝ መልዕክት ወይም ማስታወሻ?", "") || "").trim() || "የለም";
-
-        const lines = [
-          "ሰርፕራይዝ: " + packageSummary,
-          "ለማን: " + recipient + " | ቀን/ሰዓት: " + schedule,
-          "መልዕክት: " + note
-        ];
-
-        const custParts = getCustomerSummaryParts();
-        if (custParts.length > 0) {
-          lines.push(custParts.join(" | "));
-        }
-
-        openTelegramLink(SURPRISE_TELEGRAM_USERNAME, lines.join("\n"));
-      } finally {
-        setTimeout(() => { isSendingSurprise = false; }, 700);
-      }
     }
 
     function switchTab(tabName) {
